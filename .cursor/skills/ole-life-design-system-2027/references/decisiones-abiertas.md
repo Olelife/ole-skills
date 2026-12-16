@@ -1,0 +1,45 @@
+# Lo que el sistema todavía no resuelve
+
+Huecos del sistema, no del producto. Los pendientes de cada pantalla están en su flujo. Cada punto dice qué cambia según la respuesta.
+
+## Color
+
+**Falta el color de éxito.** El rojo de error ya existe (30/10) pero el verde no. Por eso "Verificado" es un tilde negro, "Link copiado" es un tilde con fondo lima suave y "Vencido" es gris. Hace falta decidir si el éxito lleva color. Quien diseñe el rechazo de un documento también tiene que decidir si reutiliza el rojo de error o define uno propio.
+
+## Componentes
+
+**No hay estado de error de servidor.** Un error de campo está resuelto. Lo que no existe es el aviso de bloque cuando falla algo que no es de un campo: sin conexión, un correo ya invitado, un servicio caído. `error-fondo` está pensado para eso, pero no está diseñado.
+
+**El login sobre oscuro es una exploración.** Hay una versión del login con el panel en `ink` y la malla animada detrás. Si se adopta, la regla "el color vive en la oscuridad" pasa a valer también para la entrada al portal, y los campos sobre oscuro (vidrio) necesitan sus estados de foco y error, que hoy no existen.
+
+**Las banderas representan países, no idiomas.** Español con la de España e inglés con la de Estados Unidos es una convención, no una verdad: a un asesor mexicano o británico puede no representarlo. Si molesta, la alternativa es el nombre del idioma solo, sin bandera.
+
+## Tour
+
+**Cuándo aparece solo.** El diseño supone que la bienvenida se ofrece la primera vez que el asesor entra al Home y que después solo se abre a pedido. No está definido si "la primera vez" es la primera sesión o la primera con contrato, ni dónde se guarda que ya lo vio (en el dispositivo o en la cuenta). Si es en el dispositivo, un asesor que cambia de celular lo ve otra vez.
+
+**El tour de la tarea.** El alta desplegada es una tarea, no una sección, y no lleva tour. Si algún día hace falta explicar un paso del alta, no es este componente: sería una ayuda dentro de la pantalla.
+
+## Recupero de contraseña
+
+**Cuántos códigos se pueden pedir.** Se asumió el mismo comportamiento que al verificar la cuenta: reenvío tras 0:45 y vencimiento a los 10 minutos. Si hay un límite de pedidos (por hora o por día), hace falta diseñar el aviso, que sería un bloque de error de servidor, hoy sin diseñar.
+
+**Qué pasa con las sesiones abiertas.** No está definido si cambiar la contraseña cierra la sesión en los demás dispositivos. Si lo hace, el paso 7 tiene que decirlo.
+
+**Si la contraseña nueva puede ser igual a la anterior.** El sistema no lo valida hoy: `RequisitosContrasena` tiene tres ítems fijos. Si se valida, hace falta un cuarto ítem o un mensaje propio.
+
+**El correo con el código.** Existe el del alta (`Email-OTP`); el del recupero tiene que decir que alguien pidió cambiar la contraseña y qué hacer si no fue la persona. No está dibujado.
+
+## Invitación por formulario
+
+**Cuándo se crea la invitación.** Con las tres acciones desde el principio, se asumió que se crea al tocar la primera (copiar o mandar). Si el sistema necesita crearla antes, cambia el orden de los estados.
+
+**Qué pasa si se editan los datos después de mandar.** El formulario sigue editable tras "Link copiado" o "Enviado a …". No está definido si el link anterior sigue valiendo o se regenera.
+
+## Imágenes
+
+**Hay una foto repetida.** La del login y la de la tarjeta "Crea tu primer prospecto" son la misma. Conviene cambiar una.
+
+**Las dos del Modo D comparten vestuario** (campera ocre sobre denim) porque la plantilla lo pide. Si van juntas, fijar un color distinto por imagen.
+
+**Falta regenerar** algunas del Modo D con la línea de casting y de clase.
