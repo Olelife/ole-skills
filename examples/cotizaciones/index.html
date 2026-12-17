@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="color">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cotizaciones · Olé Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap">
+  <link rel="stylesheet" href="../../.cursor/skills/ole-life-design-system-2027/references/tokens.css">
+  <link rel="stylesheet" href="screen.css">
+</head>
+<body>
+  <div class="shell">
+    <nav class="mn" id="mn" aria-label="Navegación principal">
+      <span class="halo halo-a" aria-hidden="true"></span>
+      <span class="halo halo-b" aria-hidden="true"></span>
+      <div class="mn-top">
+        <img class="mn-logo" src="../../.cursor/skills/ole-life-design-system-2027/assets/ole-logo.webp" alt="Olé Life">
+        <img class="mn-iso" src="../../.cursor/skills/ole-life-design-system-2027/assets/ole-isotipo.webp" alt="">
+        <button type="button" class="mn-toggle" id="mn-toggle" aria-expanded="true" aria-label="Contraer menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+          <span class="mn-tip">Ampliar menú</span>
+        </button>
+      </div>
+      <p class="mn-kicker">MENÚ</p>
+      <div class="mn-list">
+        <a class="mn-item" href="#inicio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+          <span class="mn-t">Inicio</span><span class="mn-tip">Inicio</span>
+        </a>
+        <a class="mn-item is-current" href="#cartera" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5h6v2"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18"/></svg>
+          <span class="mn-t">Mi cartera</span><span class="mn-tip">Mi cartera</span>
+        </a>
+        <a class="mn-item" href="#agencia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 7V4h6v3M9 12h6M9 16h6"/></svg>
+          <span class="mn-t">Mi agencia</span><span class="mn-tip">Mi agencia</span>
+        </a>
+        <a class="mn-item" href="#comisiones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
+          <span class="mn-t">Comisiones</span><span class="mn-tip">Comisiones</span>
+        </a>
+        <a class="mn-item" href="#incentivos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M10 20h4M12 13v7"/></svg>
+          <span class="mn-t">Incentivos</span><span class="mn-tip">Incentivos</span>
+        </a>
+        <a class="mn-item" href="#academia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c0 1 2.5 2.5 5 2.5s5-1.5 5-2.5v-5"/></svg>
+          <span class="mn-t">Academia</span><span class="mn-tip">Academia</span>
+        </a>
+      </div>
+      <div class="mn-foot">
+        <a class="mn-cot" id="mn-cot" href="#nueva-cotizacion">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="mn-t">Nueva cotización</span><span class="mn-tip">Nueva cotización</span>
+        </a>
+        <button type="button" class="mn-user" id="mn-user" aria-haspopup="menu" aria-expanded="false" aria-controls="mn-account">
+          <span class="avatar" aria-hidden="true">VR</span>
+          <span class="mn-t"><b>Valentina Ruiz</b><small>Asesora · OLE-0910</small></span>
+        </button>
+        <div class="mn-account" id="mn-account" role="menu" hidden>
+          <div class="mn-account-h"><b>Valentina Ruiz</b><span>OLE-0910</span></div>
+          <button type="button" role="menuitem" id="mn-logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main" id="main">
+      <section class="band">
+        <div class="orb" aria-hidden="true"></div>
+        <div class="glass">
+          <p class="volanta">TU LISTA</p>
+          <p class="dato" id="stat-count">0</p>
+          <p class="cuerpo-chico">Cotizaciones en esta cartera, con lo más reciente arriba.</p>
+        </div>
+      </section>
+      <section class="work">
+        <div class="head">
+          <div>
+            <h1 class="titulo-1 grad">Cotizaciones</h1>
+            <p class="cuerpo lede">Elige una para continuar, o crea una nueva.</p>
+          </div>
+          <button type="button" class="btn-primary" id="btn-new">Nueva cotización</button>
+        </div>
+        <div class="status-row" id="status-row" role="group" aria-label="Estado"></div>
+        <div class="applied" id="applied" hidden></div>
+        <div class="tools">
+          <div class="field search">
+            <label for="q">Buscar</label>
+            <input id="q" type="search" placeholder="Nombre o correo" autocomplete="off">
+          </div>
+          <button type="button" class="btn-filter" id="btn-filters" aria-haspopup="dialog" aria-expanded="false" aria-controls="dlg-filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            <span class="btn-filter-label">Filtros</span>
+            <span class="fcount" id="fcount" hidden>0</span>
+          </button>
+          <div class="view" role="group" aria-label="Vista">
+            <button type="button" id="view-tabla" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>
+              <span>Tabla</span>
+            </button>
+            <button type="button" id="view-pipeline" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 4h4v16h-4z"/></svg>
+              <span>Pipeline</span>
+            </button>
+          </div>
+        </div>
+        <div class="list" id="table-view">
+          <div class="scroller cols" role="table" aria-label="Cotizaciones">
+            <div class="thead" role="row">
+              <span role="columnheader">Persona</span>
+              <button type="button" id="sort-created" aria-sort="descending">Número <span class="sort-mark" aria-hidden="true"></span></button>
+              <span role="columnheader">Estado</span>
+              <button type="button" id="sort-premium">Prima <span class="sort-mark" aria-hidden="true"></span></button>
+              <span role="columnheader">Origen</span>
+              <span class="sr" role="columnheader">Acciones</span>
+            </div>
+            <div id="rows"></div>
+          </div>
+          <div class="empty" id="empty" hidden>
+            <h2>No encontramos cotizaciones</h2>
+            <p class="cuerpo">Prueba otro nombre o quita un filtro.</p>
+            <button type="button" class="btn-secondary" id="btn-clear-filters">Limpiar filtros</button>
+          </div>
+          <div class="foot" id="foot">
+            <div class="pages">
+              <button type="button" id="page-prev" aria-label="Página anterior" disabled>‹</button>
+              <button type="button" aria-current="page">1</button>
+              <button type="button" id="page-next" aria-label="Página siguiente" disabled>›</button>
+            </div>
+            <p id="foot-count">Mostrando 0 de 0 cotizaciones</p>
+            <label class="per">Por página
+              <select id="per-page" aria-label="Por página">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="pipe" id="pipe-view" hidden></div>
+        <div class="cards" id="cards"></div>
+      </section>
+    </main>
+
+    <nav class="mb" aria-label="Navegación principal">
+      <a class="mb-item" href="#inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Inicio
+      </a>
+      <a class="mb-item is-current" href="#cartera" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5h6v2"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18"/></svg>
+        Cartera
+      </a>
+      <a class="mb-cot" id="mb-cot" href="#nueva-cotizacion" aria-label="Cotizar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Cotizar</span>
+      </a>
+      <a class="mb-item" href="#comisiones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
+        Comisiones
+      </a>
+      <button type="button" class="mb-item" id="btn-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet-more">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+        Más
+      </button>
+    </nav>
+  </div>
+
+  <div class="veil" id="veil" hidden></div>
+
+  <div class="modal" id="dlg-new" role="dialog" aria-modal="true" aria-labelledby="new-title" hidden>
+    <div class="modal-top">
+      <div>
+        <h2 class="titulo-2" id="new-title">Nueva cotización</h2>
+        <p class="cuerpo">Escribe el nombre y el correo. La cotización queda en tu lista.</p>
+      </div>
+      <button type="button" class="x" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <form id="form-new" novalidate>
+      <div class="field" id="field-name">
+        <label for="f-name">Nombre <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" required autocomplete="name" placeholder="Ana Pérez">
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field" id="field-email">
+        <label for="f-email">Correo <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nombre@correo.com">
+        <p class="field-error" hidden></p>
+      </div>
+      <button type="submit" class="btn-primary" id="btn-save" disabled>Crear cotización</button>
+    </form>
+  </div>
+
+  <div class="modal" id="dlg-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal-top">
+      <div>
+        <h2 class="titulo-2" id="detail-title">Detalle</h2>
+        <p class="cuerpo" id="detail-email"></p>
+      </div>
+      <button type="button" class="x" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="detail" id="detail-body"></div>
+  </div>
+
+  <div class="panel" id="dlg-filters" role="dialog" aria-modal="true" aria-labelledby="filters-title" hidden>
+    <div class="panel-top">
+      <div>
+        <h2 class="titulo-3" id="filters-title">Filtros</h2>
+        <p class="cuerpo">Se suman al estado que elegiste arriba.</p>
+      </div>
+      <button type="button" class="x" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="panel-body">
+      <section class="fsec">
+        <h3>Origen <button type="button" class="linkish" id="origen-clear" hidden>Quitar</button></h3>
+        <div id="origen-pills"></div>
+      </section>
+    </div>
+    <div class="panel-foot">
+      <button type="button" class="btn-secondary" id="draft-clear" aria-disabled="true">Limpiar todo</button>
+      <button type="button" class="btn-primary" id="btn-apply">Ver 0 resultados</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-more" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="sheet-top">
+      <button type="button" class="x" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-user">
+      <span class="avatar" aria-hidden="true">VR</span>
+      <span><b>Valentina Ruiz</b><small class="sheet-role">Asesora · OLE-0910</small></span>
+    </div>
+    <a class="sheet-item" href="#agencia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 7V4h6v3M9 12h6M9 16h6"/></svg>
+      Mi agencia
+    </a>
+    <a class="sheet-item" href="#incentivos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M10 20h4M12 13v7"/></svg>
+      Incentivos
+    </a>
+    <a class="sheet-item" href="#academia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c0 1 2.5 2.5 5 2.5s5-1.5 5-2.5v-5"/></svg>
+      Academia
+    </a>
+    <button type="button" class="sheet-out" id="sheet-logout">Cerrar sesión</button>
+  </div>
+
+  <div id="row-menu" class="menu" role="menu" hidden></div>
+  <div id="toasts"></div>
+  <script src="screen.js"></script>
+</body>
+</html>

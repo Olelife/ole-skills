@@ -1,0 +1,204 @@
+:root, [data-theme="color"] {
+  --marca-1: #6776c3;
+  --marca-2: #98b2ac;
+  --acento: #d9ff96;
+  --sobre-acento: #0a0f18;
+  --marca-logo: #01172c;
+  --ink: #070b12;
+  --ink-sidebar: #0d1422;
+  --ink-bajo: #080d16;
+  --ink-medio: #0b1119;
+  --ink-alto: #141b2b;
+  --ink-hueco: #0a0c12;
+  --papel: #ffffff;
+  --borde: #dfe1ec;
+  --fondo-1: #e3e6f3;
+  --fondo-2: #eff3f1;
+  --fondo-3: #f9ffee;
+  --fondo-4: #ffffff;
+  --texto: #0a0e16;
+  --texto-2: #565b70;
+  --placeholder: #aaadb8;
+  --inerte-texto: #8c909f;
+  --volanta: #3f4a9e;
+  --enlace: #0565c5;
+  --foco: var(--tipo-4);
+  --error: #b3213f;
+  --error-fondo: #fcecef;
+  --tipo-1: #010508;
+  --tipo-2: #01172c;
+  --tipo-3: #033465;
+  --tipo-4: #0351a0;
+  --tipo-5: #0565c5;
+  --malla-linea: #8fa0e0;
+  --malla-punto: #bfc7e8;
+  --malla-hub: #d9ff96;
+  --velo-1: #04567d;
+  --velo-2: #271242;
+  --velo-3: #02b9a8;
+  --sombra: #18252c;
+  --sombra-tarjeta: 0 1px 3px rgba(24,37,44,0.05);
+  --sombra-panel: 0 14px 40px rgba(24,37,44,0.12);
+  --sombra-modulo: 0 10px 30px rgba(24,37,44,0.18);
+  --sombra-vidrio: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 32px rgba(0,0,0,0.45);
+  --sombra-cta: 0 10px 28px rgba(217,255,150,0.26);
+  --sombra-foco: 0 0 0 3px rgba(103,118,195,0.28);
+  --sombra-error: 0 0 0 1px #b3213f;
+}
+[data-theme="gris"] {
+  --marca-1: #7b7b7b;
+  --marca-2: #acacac;
+  --acento: #f2f2f2;
+  --sobre-acento: #0f0f0f;
+  --marca-logo: #181818;
+  --ink: #0b0b0b;
+  --ink-sidebar: #141414;
+  --ink-bajo: #0d0d0d;
+  --ink-medio: #111111;
+  --ink-alto: #1b1b1b;
+  --ink-hueco: #0c0c0c;
+  --papel: #ffffff;
+  --borde: #e1e1e1;
+  --fondo-1: #e6e6e6;
+  --fondo-2: #f2f2f2;
+  --fondo-3: #fdfdfd;
+  --fondo-4: #ffffff;
+  --texto: #0e0e0e;
+  --texto-2: #5c5c5c;
+  --placeholder: #adadad;
+  --inerte-texto: #8f8f8f;
+  --volanta: #525252;
+  --enlace: #666666;
+  --foco: var(--tipo-4);
+  --error: #5d5d5d;
+  --error-fondo: #f0f0f0;
+  --tipo-1: #040404;
+  --tipo-2: #161616;
+  --tipo-3: #343434;
+  --tipo-4: #525252;
+  --tipo-5: #666666;
+  --malla-linea: #a2a2a2;
+  --malla-punto: #c8c8c8;
+  --malla-hub: #f2f2f2;
+  --velo-1: #515151;
+  --velo-2: #1d1d1d;
+  --velo-3: #a5a5a5;
+  --sombra: #232323;
+  --sombra-cta: 0 10px 28px rgba(242,242,242,0.26);
+  --sombra-foco: 0 0 0 3px rgba(123,123,123,0.28);
+  --sombra-error: 0 0 0 1px #5d5d5d;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 26px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 52px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 17px;
+  --radius-2xl: 20px;
+  --radius-full: 999px;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --text-display: 700 40px/1.04 var(--font-sans);
+  --text-titulo-1: 700 30px/1.14 var(--font-sans);
+  --text-titulo-2: 700 26px/1.12 var(--font-sans);
+  --text-titulo-3: 700 20px/1.2 var(--font-sans);
+  --text-titulo-4: 700 16px/1.25 var(--font-sans);
+  --text-cuerpo: 400 14.5px/1.55 var(--font-sans);
+  --text-cuerpo-chico: 400 13px/1.45 var(--font-sans);
+  --text-dato: 700 14px/1.3 var(--font-sans);
+  --text-etiqueta: 600 12px/1.4 var(--font-sans);
+  --text-legal: 400 11.5px/1.5 var(--font-sans);
+  --text-volanta: 700 10.5px/1 var(--font-sans);
+  --text-volanta-chica: 700 10px/1 var(--font-sans);
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.titulo-1 {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.titulo-2 {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.titulo-3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.titulo-4 {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.cuerpo {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.cuerpo-chico {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.dato {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.etiqueta {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.legal {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.volanta {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.volanta-chica {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
