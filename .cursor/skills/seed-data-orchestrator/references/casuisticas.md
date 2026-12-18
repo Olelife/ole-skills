@@ -55,7 +55,7 @@ Etapas que los seeders de Playwright distinguen, y que el seed de Goose tiene qu
 - BR: firma en `/signature`. "Em avaliação" llega después de firma y pago. El seeder por API de Playwright se detiene en `enviada`.
 - INT: el intake proyecta la cotización. Sin esa proyección la cotización puede quedar `registered`.
 
-Dueño: `ole-api-client`. La cotización previa vive en quotation.
+Dueño: `ole-api-client`. La cotización previa vive en quotation. El runner de client también deja en S3Mock el PDF de requisitos de underwriting y el PNG de identidad, sintéticos y sin PII ni datos de salud.
 
 ## Underwriting
 
@@ -81,7 +81,7 @@ Feature Map: `advisor-portfolio`. Playwright: cartera, período de gracia, notas
 - MX: pago de pólizas en portal interno.
 - La póliza INT listada necesita `approved` y el join con la cotización.
 
-Dueño: `ole-api-policy`. Cotización y solicitud previas en quotation y client.
+Dueño: `ole-api-policy`. Cotización y solicitud previas en quotation y client. El runner de policy también deja en S3Mock el PDF de certificado de póliza, sintético y sin PII.
 
 ## Pagos y checkout
 

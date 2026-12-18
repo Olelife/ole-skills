@@ -55,6 +55,8 @@ El flag `OLE_GOOSE_SEED=1` es obligatorio. Sin él, o apagado, el script no siem
 
 Corre el seed dos veces. La segunda pasada tiene que terminar bien y dejar el mismo estado.
 
+En `ole-api-client` y `ole-api-policy`, el mismo runner también siembra documentos sintéticos, sin PII ni datos de salud: PDF de requisitos de underwriting, PNG de identidad y PDF de certificado de póliza. En `FullStack_v2` esos archivos van a S3Mock en `http://127.0.0.1:9090`, bucket `files-application`. La guía de ese ambiente vive en `.cursor/cloud-env/` de `ole-api-client`. El detalle de qué archivo sube cada repo está en la skill de ese backend.
+
 ## Convenciones descubiertas en FullStack_v2
 
 - El ID de cotización sembrado mide 11 caracteres: `SEEDMX00001`, `SEEDBR00001`, `SEEDINT0001`. La columna FDW es `varchar(11)`.
@@ -85,6 +87,7 @@ Levanta y valida en `FullStack_v2`. Sin este gate no se abre PR de seed, ni de u
 3. Corre el mismo seed una segunda vez y confirma idempotencia.
 4. Corre `scripts/goose-seed_test.sh` en cada backend. Tiene que rechazar flag ausente, flag apagado y `ENV` en `prod`, `production` o `prd`.
 5. Recorre los tres portales (`ole-web-advisorportal`, `ole-web-internalportal`, `ole-web-application`) en MX, en BR y en INT. El login usa un usuario sintético del seed. Comprueba que la cotización, la solicitud o la póliza sembrada aparece en la pantalla del journey.
-6. Si un paso falla, corrige el seed del repo dueño y repite el gate. No abras el PR con el gate en rojo.
+6. En `FullStack_v2`, confirma que S3Mock en `http://127.0.0.1:9090`, bucket `files-application`, tiene los documentos sintéticos del seed de `ole-api-client` y `ole-api-policy`.
+7. Si un paso falla, corrige el seed del repo dueño y repite el gate. No abras el PR con el gate en rojo.
 
 `ole-qa-stack` no forma parte de este gate.
