@@ -1,0 +1,40 @@
+---
+name: endpoint-auth-check
+description: Chequeo simple y de alto valor al crear o tocar endpoints, rutas de API, webhooks o acciones de servidor en Olé Life. Revisa autenticación, autorización por recurso (IDOR/BOLA), webhooks y validación de entrada según las reglas de seguridad de Olé. Usar al agregar o modificar un endpoint o cuando se pregunta si una API controla el acceso. No cambia comportamiento de código que solo se mueve o migra.
+---
+
+# Chequeo de endpoints y APIs
+
+Revisar **solo los endpoints que el cambio crea o modifica**, con las reglas de autenticación, autorización y validación de Olé Life.
+El resultado es un reporte corto con fixes concretos; no frena el trabajo.
+
+## Primero: ¿nuevo o movido?
+
+- **Endpoint nuevo o con lógica modificada:** aplicar los chequeos y corregir lo que falle.
+- **Endpoint que solo se movió, renombró o migró:** conservar el comportamiento. Si se ve algo inseguro, decirlo en una línea y dejarlo en el PR como recomendación. No agregar autenticación, validaciones ni límites por cuenta propia.
+- Si el pedido dice explícitamente que el endpoint es público (por ejemplo, un cotizador sin login), no exigir login; sí revisar que no exponga datos de otros clientes ni permita escrituras.
+
+## Chequeos
+
+1. **Autenticación.** ¿El endpoint exige una sesión o token verificado en el servidor? Revisar que el JWT se verifique (firma, emisor, audiencia, vencimiento),
+   que no se use `jwt.decode()` sin verificar y que no se acepte `alg: none`. Un flag tipo `*_AUTH_ENFORCE` tiene que estar seguro por defecto.
+2. **Identidad confiable.** La identidad, el tenant o el rol no pueden salir de headers del cliente (`x-user`, `x-tenant`, `x-account`, `x-role`...) ni de campos del body o la query.
+3. **Autorización por recurso (IDOR/BOLA).** Si recibe un ID (`user_id`, `account_id`, `quote_id`, ID de póliza, siniestro), comprobar en el servidor que el recurso pertenece
+   a quien llama o a su tenant, en cada lectura, modificación y borrado. Un UUID difícil de adivinar no es control de acceso.
+4. **Autorización por función.** Acciones de administración o de otros roles verifican el rol en el servidor.
+5. **Webhooks.** Verificar la firma del proveedor antes de procesar (librería oficial, HMAC con comparación en tiempo constante).
+6. **Validación de entrada.** Body, query, headers y archivos validados con un esquema estricto (Zod, Pydantic, Joi, class-validator). Consultas parametrizadas u ORM. Montos, primas, coberturas y descuentos calculados en el servidor.
+7. **Respuesta.** Devolver solo los campos que el cliente necesita y errores genéricos, sin stack traces ni datos de otros clientes (ver `client-data-hygiene`).
+
+## Verificación mínima sugerida
+
+- Llamar sin credenciales → 401.
+- Llamar con un usuario válido pidiendo un recurso de otro usuario o tenant → 403 o 404, sin datos.
+- Mandar un body inválido o un monto negativo → 400, sin procesar.
+
+Usar cuentas y datos de prueba, nunca de producción.
+
+## Resultado
+
+Por cada endpoint revisado: **OK** o **hallazgo** con archivo:línea, el riesgo en una línea y el fix mínimo.
+Si todo está bien: **"Endpoints OK: sin hallazgos relevantes."**
