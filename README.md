@@ -22,7 +22,7 @@ The skill coordinates synthetic Goose seeds across the five Olé backends. `SKIL
 
 Path: `.cursor/skills/pr-security-precheck/`
 
-The skill runs a short security precheck on the PR diff against the v4 pipeline. `SKILL.md` is the procedure.
+The skill runs a standalone security precheck on the PR diff: secrets, dependencies, auth/IDOR/webhook/JWT risk patterns, Docker/workflows, and the frontend bundle. `SKILL.md` is the procedure.
 
 To use it in an application repo, copy that folder into the app's `.cursor/skills/` and open the app.
 
