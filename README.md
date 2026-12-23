@@ -28,16 +28,22 @@ The skill coordinates synthetic Goose seeds across the five Olé backends. `SKIL
 
 Path: `skills/pr-security-precheck/`
 
-The skill runs a standalone security precheck on the PR diff: secrets, dependencies, auth/IDOR/webhook/JWT risk patterns, Docker/workflows, and the frontend bundle. `SKILL.md` is the procedure.
+The skill runs a standalone security precheck on the PR diff: secrets, dependencies, auth/IDOR/webhook/JWT risk patterns, Docker/workflows, and the frontend bundle. `SKILL.md` is the procedure. It still runs on request ("revisá antes del PR"). After the team automation in `automations/pr-security-pass.md` is enabled, it also runs by itself when a pull request is opened or updated, and posts an informative comment. That comment does not block the merge.
 
 ## endpoint-auth-check
 
 Path: `skills/endpoint-auth-check/`
 
-The skill checks authentication, resource authorization, webhooks, and input validation on endpoints the change creates or modifies. `SKILL.md` is the procedure.
+The skill checks authentication, resource authorization, webhooks, and input validation on endpoints the change creates or modifies. `SKILL.md` is the procedure. On request it still runs when an endpoint is added or changed. In the automatic PR pass it runs only when the diff creates or touches an endpoint, API, or webhook.
 
 ## client-data-hygiene
 
 Path: `skills/client-data-hygiene/`
 
-The skill looks for client and health data in logs, errors, oversized API responses, URLs, analytics, screenshots, and test data. `SKILL.md` is the procedure.
+The skill looks for client and health data in logs, errors, oversized API responses, URLs, analytics, screenshots, and test data. `SKILL.md` is the procedure. On request it still runs when a change handles client data. In the automatic PR pass it runs only when the diff touches logs, errors, or responses that can carry client data.
+
+## Automatic pass on pull requests
+
+Path: `automations/pr-security-pass.md`
+
+The three security skills can run without anyone asking, when a GitHub pull request is opened or updated. The trigger is a team Cursor Automation. It comments on the PR and does not block the merge. Application repositories do not need a workflow, a local hook, or a copy of the skills. Enabling the automation is a team-admin step after this version is on the default branch; merging the skills alone does not start the pass. Do not turn the comment into a required check.
