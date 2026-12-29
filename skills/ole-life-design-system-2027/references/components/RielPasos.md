@@ -1,8 +1,8 @@
 # RielPasos
 
-Fuente: Figma, Forms · 08 Primitivos, **Stepper** [579:478]; Hero de onboarding, lista de pasos [1148:3285]. El componente «Paso» [7:102] del riel oscuro con lima es anterior al rebranding.
+Fuente: Figma, Forms · 08 Primitivos, **Stepper** [579:478]; lista de pasos [1148:3285]. El componente «Paso» [7:102] del riel oscuro con lima es anterior al rebranding.
 
-El indicador de los pasos de un flujo, por ejemplo el alta del asesor.
+El indicador de los pasos de cualquier proceso secuencial, sin el contenido de cada paso. Para mostrar el contenido de cada paso se usa `PasoAcordeon.md`.
 
 ## Anatomía
 
@@ -19,7 +19,6 @@ El indicador de los pasos de un flujo, por ejemplo el alta del asesor.
 ## Reglas
 
 - El riel oscuro con círculos lima del sistema anterior no tiene fuente en el Figma rebrandeado: se usa el Stepper claro.
-- En la Home, el avance del alta se muestra dentro del Hero de onboarding (`ModuloAlta.md`). [1148:3285]
 
 ## Accesibilidad
 
@@ -28,7 +27,7 @@ El indicador de los pasos de un flujo, por ejemplo el alta del asesor.
 
 ## Responsive
 
-En mobile el riel se acuesta o se resume en «Paso 1 de 4 · Tus datos personales». [1148:3285]
+En mobile el riel se acuesta o se resume en «Paso 1 de 4 · Nombre del paso». [1148:3285]
 
 ## Ejemplo
 

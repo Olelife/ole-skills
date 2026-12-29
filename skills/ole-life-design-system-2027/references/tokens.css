@@ -20,7 +20,7 @@
   --brand-indigo-dark: #1e78e0;  /* hover Indigo del PillButton [93:151] */
   --brand-indigo-tint: #e8f3ff;  /* hover Outline Indigo; ítem activo del menú [93:156] [53:32] */
   --brand-plum-light: #53268f;   /* hover Ciruela del PillButton [93:159] */
-  --brand-plum-tint: #f1ebf8;    /* hover Outline Ciruela; badge En cotización [93:162] [20:126] */
+  --brand-plum-tint: #f1ebf8;    /* hover Outline Ciruela; badge lila [93:162] [20:126] */
   --brand-deep-indigo: #1a0830;  /* fondo oscuro citado en Reglas de uso [1282:182] */
   --brand-deep-alt: #1e1330;     /* fondo oscuro citado en Reglas de uso [1282:182] */
 
@@ -90,7 +90,7 @@
   --type-h1: 400 100px/108px var(--font-display);           /* −3% */
   --type-h2: 400 75px/68px var(--font-display);             /* −3% */
   --type-h3: 400 60px/65px var(--font-display);             /* −3% */
-  --type-modal-title: 600 32px/36px var(--font-display);    /* −2% · modal, hoja inferior y login [188:2739] */
+  --type-modal-title: 600 32px/36px var(--font-display);    /* −2% · modal, hoja inferior y paneles [188:2739] */
   --type-caption: 400 20px/28px var(--font-display);
   --type-document-title: 400 28px/32px var(--font-display); /* Tittles-Documents [1352:46209] */
   --type-h4: 400 36px/44px var(--font-sans);                /* −3% */

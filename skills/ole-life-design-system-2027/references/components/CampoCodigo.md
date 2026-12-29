@@ -1,8 +1,8 @@
 # CampoCodigo
 
-Fuente: Figma, Forms · 02 Código de verificación: **Campo de código** [6:75] y **Casilla de código** [6:14]. Flujo: Guías 04 [54:13].
+Fuente: Figma, Forms, **Campo de código** [6:75] y **Casilla de código** [6:14].
 
-Las seis casillas donde la persona escribe el código que le llegó por correo para verificar su cuenta. [54:13]
+Las seis casillas donde la persona escribe un código de verificación de un solo uso. [6:75]
 
 ## Anatomía
 
@@ -18,7 +18,7 @@ Las seis casillas donde la persona escribe el código que le llegó por correo p
 | Recién enviado | la primera en foco (borde índigo + anillo `Olé v1/Foco`), las demás vacías con «0» en negro al 60 % | — [6:15] |
 | Escribiendo | las completas con su dígito, la siguiente en foco | — [6:30] |
 | Incorrecto | las seis con fondo `#FDEEF3`, borde `#C41E56` y anillo de error | «El código no es correcto. Revísalo e inténtalo de nuevo.» en `#C41E56` [6:45] [6:59] |
-| Vencido | las seis con fondo `#F6F6F3` y dígito al 50 % | «Este código venció. Pide uno nuevo para activar tu cuenta.» en negro [6:60] [6:74] |
+| Vencido | las seis con fondo `#F6F6F3` y dígito al 50 % | «Este código venció. Pide uno nuevo.» en negro [6:60] [6:74] |
 | Verificado | las seis con borde `#4AAB87` de 1,5 px y dígito `#3C9171` | «Código verificado» en `#3C9171` [163:125] [163:133] |
 
 Estados de la casilla: Vacío, Foco, Lleno, Incorrecto, Vencido, Correcto. [6:14]

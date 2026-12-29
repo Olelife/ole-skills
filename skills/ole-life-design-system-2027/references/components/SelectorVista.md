@@ -1,8 +1,8 @@
 # SelectorVista
 
-Fuente: Figma, Mi cartera · Vista, **Selector de vista** [19:261]. Pipeline [20:173] [20:142].
+Fuente: Figma, **Selector de vista** [19:261]. Pipeline [20:173] [20:142].
 
-El control para cambiar entre la vista Tabla y la vista Pipeline de Mi cartera.
+El control para cambiar la presentación de una misma colección entre la vista Tabla y la vista Pipeline.
 
 ## Anatomía
 

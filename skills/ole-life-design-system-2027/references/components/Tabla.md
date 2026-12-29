@@ -1,8 +1,8 @@
 # Tabla
 
-Fuente: Figma, Mi cartera · Tabla: **Tabla** [34:191], **Encabezado de tabla** [32:187], fila [32:277], **Menú de acciones** [32:278], **Pie de tabla** [32:295], **Tarjeta de tabla · mobile** [34:460], vacío [34:429], carga [51:1511], **Paginador numérico** [1006:1864], totales [1281:1060], **Tarjeta de movimiento · Mobile** [1290:1152], Pipeline [20:173] [20:142], badges [20:141]. Reglas [1282:186].
+Fuente: Figma, **Tabla** [34:191], **Encabezado de tabla** [32:187], fila [32:277], **Menú de acciones** [32:278], **Pie de tabla** [32:295], **Tarjeta de tabla · mobile** [34:460], vacío [34:429], carga [51:1511], **Paginador numérico** [1006:1864], totales [1281:1060], **Tarjeta de detalle · Mobile** [1290:1152], Pipeline [20:173] [20:142], badges [20:141]. Reglas [1282:186].
 
-La tabla de listados de Mi cartera (Cotizaciones, Prospectos, Pólizas). Se usa con Filtros, Selector de columnas y Selector de vista. [34:191]
+La tabla para listar una colección de registros con las mismas columnas. Se usa con Filtros, Selector de columnas y Selector de vista. [34:191]
 
 ## Anatomía
 
@@ -25,7 +25,7 @@ Se abre debajo del ⋮, alineado a la derecha: mínimo 180 px, opciones de 40 px
 
 | Estado | Qué muestra |
 |---|---|
-| Vacío | «No encontramos cotizaciones», «Prueba con otro nombre o número, cambia el estado o limpia los filtros.» y «Limpiar filtros» [34:429] |
+| Vacío | «No encontramos resultados», «Prueba con otro nombre o número, cambia el estado o limpia los filtros.» y «Limpiar filtros» [34:429] |
 | Carga | barras esqueleto `#F6F6F3` que se desvanecen [51:1511] |
 | Totales | fila de totales en piedra `#E0E1DC`, nunca negra [1281:1060] [1282:186] |
 
@@ -35,20 +35,20 @@ Píldora de 26 px. [20:141]
 
 | Estado | Fondo | Texto |
 |---|---|---|
-| En cotización | `#F1EBF8` | `#53268F` |
-| En solicitud | `#E6F2FF` | `#0A5BC0` |
-| En evaluación | `#FFF6DD` | `#7A4A00` |
-| Aprobada | `#EEFEF5` | `#3C9171` |
-| Rechazada | `#FDEEF3` | `#C41E56` |
-| Depositado | `#E7FDF1`, tilde `#16A34A` | negro en negrita |
+| Lila (categoría) | `#F1EBF8` | `#53268F` |
+| Azul (inicial o enviado) | `#E6F2FF` | `#0A5BC0` |
+| Ámbar (pendiente) | `#FFF6DD` | `#7A4A00` |
+| Verde (aprobado o exitoso) | `#EEFEF5` | `#3C9171` |
+| Frambuesa (rechazado o error) | `#FDEEF3` | `#C41E56` |
+| Verde con tilde (completado) | `#E7FDF1`, tilde `#16A34A` | negro en negrita |
 
 ## Mobile
 
-En mobile la tabla pasa a tarjetas: blancas, borde, radio 14, padding 16, 12 px entre tarjetas. Arriba: avatar, nombre y dato secundario (abre el detalle) y el ⋮. Debajo, pares dato / valor fijos. Sin selector de columnas; la paginación pasa a «Ver más». [34:460] La tarjeta de movimiento de Comisiones usa filas clave-valor y un pie de total en piedra. [1290:1152]
+En mobile la tabla pasa a tarjetas: blancas, borde, radio 14, padding 16, 12 px entre tarjetas. Arriba: avatar, nombre y dato secundario (abre el detalle) y el ⋮. Debajo, pares dato / valor fijos. Sin selector de columnas; la paginación pasa a «Ver más». [34:460] Variante de tarjeta de detalle mobile: filas clave-valor y un pie de total en piedra `surface/block`; se usa cuando la fila tiene un total que hay que destacar. [1290:1152]
 
 ## Pipeline
 
-Tarjeta de pipeline, de mayor a menor peso: nombre subrayado (15 px), número de cotización en negrita con la fecha, la prima como dato más grande (18 px) con «/mes», el asesor y «Ver cotización →». Marcas opcionales: PRUEBA y «Corrección requerida». Hover: sube 2 px, oscurece el borde y gana sombra. Menú ⋮ arriba a la derecha. [20:142]
+Tarjeta de pipeline, de mayor a menor peso: nombre subrayado (15 px), identificador en negrita con la fecha, el valor principal como dato más grande (18 px) con su unidad («/mes»), la persona responsable y «Ver detalle →». Marcas opcionales: una etiqueta y «Corrección requerida». Hover: sube 2 px, oscurece el borde y gana sombra. Menú ⋮ arriba a la derecha. [20:142]
 
 ## Accesibilidad
 

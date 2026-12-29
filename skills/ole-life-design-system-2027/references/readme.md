@@ -4,22 +4,19 @@
 
 Un solo sistema para toda la web de Olé Life.
 
-Este es el sistema de diseño de la web de Olé Life: el color, la tipografía, los componentes y las reglas que comparten todas las pantallas. El primer flujo que se diseñó con él es el alta del asesor, y por eso casi todos los ejemplos salen de ahí, pero el sistema no es del alta: es de la web entera. Está pensado para que quien retome el trabajo no tenga que preguntarle a nadie por qué algo se ve como se ve.
+Este es el sistema de diseño de la web de Olé Life: el color, la tipografía, los componentes y las reglas que comparten todas las pantallas. Esto es el design system; el diseño de pantallas se toma del handoff de Figma de cada pantalla. Está pensado para que quien retome el trabajo no tenga que preguntarle a nadie por qué algo se ve como se ve.
 
 ## Cómo leerlo
 
-Este documento es la puerta de entrada. El resto se lee en este orden:
+La entrada principal es `../SKILL.md`. Después se leen los fundamentos y los tokens, las guías de uso y el componente que corresponda:
 
-1. **Este README.** La voz, las reglas visuales y por qué existen.
-2. **Tokens.** El color en dos temas (color y escala de grises), la tipografía, los espacios, los radios y las sombras. Es la fuente de verdad: ningún valor de color vive fuera de ahí.
-3. **Flujos de referencia.** Cómo se aplica el sistema en pantallas reales: el alta del asesor (`flujo-del-alta.md`), la invitación por formulario (`flujo-de-invitacion.md`), la invitación con QR (`flujo-de-qr.md`) y el acceso: login, contraseña y verificación (`flujo-de-login.md`). Cada uno lleva sus propias decisiones y sus pendientes. Los flujos que vengan se suman al lado.
-4. **Navegación** (`navegacion.md`). El menú del portal: uno solo, obligatorio en todas las pantallas nuevas, en escritorio (`MenuLateral`) y en mobile (`MenuMobile`), con y sin contrato.
-5. **Componentes.** Los que se repiten, con vista previa. Incluye `MenuLateral` y `MenuMobile`, la navegación de todo el portal. Incluye `Modal`, el patrón para cualquier ventana sobre la pantalla, y `Tour`, el recorrido guiado de una pantalla. Incluye también los del acceso: `CampoFormulario` con sus cinco estados, `CampoCodigo`, `RequisitosContrasena`, `SelectorIdioma` y `ChipInvitacion`. Y los controles de lista que nacieron en Mi cartera: `Filtros` (botón, panel y filtros aplicados), `SelectorColumnas` y `SelectorVista` (Tabla / Pipeline, con la tarjeta de Pipeline y los colores de estado).
-6. **Movimiento** (`movimiento.md`). Las tres animaciones y qué dice cada una.
-7. **Fotografía** (`fotografia.md`). Los cuatro modos de imagen y los prompts para generarlas.
-8. **Decisiones del sistema** (`decisiones.md`) y **lo que el sistema todavía no resuelve** (`decisiones-abiertas.md`). Las decisiones de producto de cada pantalla no están acá: están en su flujo.
+1. **Tokens** (`tokens.css`, `tokens.json`). El color, la tipografía, los espacios, los radios y las sombras.
+2. **Guías de uso** (`guias-de-uso.md`). Cuándo usar cada componente y variante.
+3. **Componentes** (`components/`). Los que se repiten entre pantallas.
+4. **Navegación** (`navegacion.md`), **movimiento** (`movimiento.md`) y **fotografía** (`fotografia.md`, `fotografia-usos.md`).
+5. **Decisiones abiertas** (`decisiones-abiertas.md`). Lo que el sistema todavía no resuelve.
 
-Las pantallas y los lineamientos vigentes viven en el Figma «Olé Life New Design System 2027» ([abrir el Figma](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/Ol%C3%A9-Life-New-Design-System-2027)), con el rebranding Olé v1 de diciembre 2026. Si hay diferencia, el Figma es lo más reciente. El índice de nodos está en `fuentes.md` y las guías de uso por componente en `guias-de-uso.md`. La fuente anterior, el canvas de Claude Design «New Onboarding flow — Petra», queda solo como historia.
+Los lineamientos vigentes viven en el Figma «Olé Life New Design System 2027» ([abrir el Figma](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/Ol%C3%A9-Life-New-Design-System-2027)), con el rebranding Olé v1 de diciembre 2026. Si hay diferencia, el Figma es lo más reciente. El índice de nodos está en `fuentes.md` y las guías de uso por componente en `guias-de-uso.md`. La fuente anterior, el canvas de Claude Design «New Onboarding flow — Petra», queda solo como historia.
 
 ## La regla que sostiene todo
 
@@ -61,9 +58,9 @@ Un cambio de superficie es la forma más barata de avisar un cambio de modo. No 
 
 **Radios.** De 10 a 20px según el tamaño del objeto, y `radius-full` para todo lo que es píldora: el CTA, los chips y los círculos de paso.
 
-**Navegación.** Todas las pantallas del portal llevan el mismo menú, con el mismo logo, los mismos íconos y el mismo comportamiento. En escritorio es `MenuLateral`, sobre `ink`, a la izquierda: ampliado (248px) o contraído (76px). En mobile es `MenuMobile`: una barra inferior de cinco posiciones con Cotizar al centro y "Más", que abre una hoja con las secciones que no caben en la barra y "Cerrar sesión". Cada uno tiene dos variantes, con contrato y sin contrato (en alta). No se dibujan menús a medida. Detalle en `navegacion.md`.
+**Navegación.** Todas las pantallas del portal llevan el mismo menú, con el mismo logo, los mismos íconos y el mismo comportamiento. En escritorio es `MenuLateral`, sobre `ink`, a la izquierda: ampliado (248px) o contraído (76px). En mobile es `MenuMobile`: una barra inferior de cinco posiciones con la acción principal al centro y "Más", que abre una hoja con las secciones que no caben en la barra y "Cerrar sesión". Cada uno tiene dos variantes, acceso completo y acceso limitado. No se dibujan menús a medida. Detalle en `navegacion.md`.
 
-**Mobile no es escritorio achicado.** El menú lateral pasa a la barra inferior con la hoja "Más", el riel de pasos se acuesta y las tarjetas pasan a carrusel. Cuando el módulo se despliega en mobile, la nav bar se esconde: es una tarea, no una sección. Con el teclado abierto, el contenido sube hasta que el campo activo queda visible; ver `flujo-de-login.md`.
+**Mobile no es escritorio achicado.** El menú lateral pasa a la barra inferior con la hoja "Más", el riel de pasos se acuesta y las tarjetas pasan a carrusel. Cuando el módulo se despliega en mobile, la nav bar se esconde: es una tarea, no una sección. Con el teclado abierto, el contenido sube hasta que el campo activo queda visible.
 
 ## Los dos temas
 
@@ -85,19 +82,13 @@ El resto no usa un filtro `grayscale()`. Cada gris es el neutro con la **misma l
 
 El wordmark es **una sola imagen con transparencia**, blanca. Sobre oscuro se usa tal cual. Sobre claro se pinta con CSS `mask`, usando el token `marca-logo` como color de relleno, así que **no hay una segunda versión del archivo** y un cambio de marca es un solo reemplazo.
 
-| Dónde | Ancho |
-|---|---|
-| Login, escritorio | 235px |
-| Login, mobile | 180px |
-| Menú lateral | 26px de alto; oculto con el menú contraído |
-
-El logo lleva siempre 32px de aire respecto de lo que tenga arriba. En mobile, donde la hoja se monta 24px sobre la foto, el padding superior tiene que sumar esos 24: de lo contrario quedan 2px de aire y el logo parece pegado.
+Los tamaños vigentes del logo están en `marca.md`.
 
 ## Iconografía
 
 Trazo de 1,7 a 2,4px según el tamaño, puntas y uniones redondeadas, sobre una grilla de 24×24, siempre `currentColor`. No se usan emoji ni íconos rellenos.
 
-Cada sección del portal tiene un solo ícono, el mismo en el menú lateral, en la barra mobile y en la hoja "Más": casa para Inicio, hoja con renglones para Cotizador, maletín para Mi cartera, edificio para Mi agencia, pila de monedas para Comisiones, copa para Incentivos y birrete para Academia. Los trazados están en `navegacion.md`.
+Cada sección del portal tiene un solo ícono, el mismo en el menú lateral, en la barra mobile y en la hoja "Más". Ver `navegacion.md`.
 
 ## Contraste
 
@@ -124,7 +115,7 @@ Se definió el 30/10 para el primer formulario con validación. Son dos tokens, 
 - **Cómo es:** un carmín que tira a magenta (`#B3213F`), no el rojo de semáforo. Convive con el periwinkle y no compite con el lima.
 - **Nunca solo.** En la escala de grises `error` cae al mismo gris que `texto-2`. Por eso el error siempre lleva ícono, un borde de 2px y un mensaje que dice qué escribir. La persona que no distingue el rojo ve lo mismo.
 - **El mensaje corrige, no culpa:** "Escribe un correo válido, como nombre@correo.com". Se valida al salir del campo, no mientras se escribe.
-- **Estados cerrados sin éxito:** desde el 18/11, "Rechazada" (Mi cartera) usa este mismo rojo: badge con `error-fondo` y texto `error`, y la marca "Corrección requerida" va en `error` con ícono de bandera. Los demás colores de estado están en `components/SelectorVista`. "Vencido" sigue sin diseñar.
+- **Estados cerrados sin éxito:** desde el 18/11, el estado rechazado usa este mismo rojo: badge con `error-fondo` y texto `error`, y la marca "Corrección requerida" va en `error` con ícono de bandera. Los demás colores de estado están en `components/SelectorVista`. "Vencido" sigue sin diseñar.
 
 
 ## Reglas que costaron una iteración cada una

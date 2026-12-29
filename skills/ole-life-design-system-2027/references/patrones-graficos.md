@@ -30,13 +30,12 @@ Los verdes `#00A33D` y `#5CDCAE` solo aparecen en estas tramas; no son tokens de
 
 ## Dónde se usan
 
-- **Tarjeta de novedades**, fondo «Patrón»: Rayos · Indigo Blue / Night Garden sobre ciruela, con scrim para que se lea el texto. [408:860]
-- **Portada del kit de póliza**: franja inferior con Rayos · Indigo Blue / Night Garden. [1352:36022]
-- **Login**: panel de marca con textura Rayos · Night Garden / Sea Salt. [469:3750]
-- Las propuestas del módulo de comisiones usan otro patrón, «vector-patron», como acento recortado. Son propuestas. [1098:3719]
+- **Tarjeta destacada**, fondo «Patrón»: Rayos · Indigo Blue / Night Garden sobre ciruela, con scrim para que se lea el texto. [408:860]
+- **Franja inferior** de un documento o portada: Rayos · Indigo Blue / Night Garden. [1352:36022]
+- **Panel de marca**: textura Rayos · Night Garden / Sea Salt. [469:3750]
 
 ## Reglas
 
-- La trama es fondo: el texto encima necesita contraste. Donde hay texto, la pieza lleva scrim (novedades) o el texto va en la zona lisa (portada del kit).
+- La trama es fondo: el texto encima necesita contraste. Donde hay texto, la pieza lleva scrim (tarjeta destacada) o el texto va en la zona lisa (franja inferior).
 - No se recolorea a mano: se elige una de las variantes.
 - No reemplaza a la fotografía del Imaginario [70:6] ni a la spark como ornamento [70:10].

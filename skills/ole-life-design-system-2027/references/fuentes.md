@@ -21,7 +21,7 @@ Si un valor de esta skill no coincide con el Figma, vale el Figma y hay que actu
 | Guías · 01 Navegación | [1099:593](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1099-593) | Un solo menú, orden, mobile, escritorio, logo, iconografía |
 | Guías · 02 Movimiento | [1099:594](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1099-594) | Animaciones de ambiente, microanimaciones, movimiento reducido |
 | Guías · 03 Fotografía | [1099:595](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1099-595) | Los cuatro modos anteriores y el casting |
-| Guías · 04 Flujos | [1099:596](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1099-596) | Login, recupero, invitación con QR, vocabulario |
+| Guías · 04 Flujos | [1099:596](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1099-596) | Solo el comportamiento genérico de formularios, teclado mobile y código QR |
 | Guías · 05 Decisiones del sistema | [1099:597](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1099-597) | Decisiones fechadas |
 | Guías · 06 Pendientes | [1099:598](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1099-598) | Huecos del sistema |
 | Guías · 07 Reglas de uso · Olé v1 | [1282:186](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1282-186) | Tablas, totales, cabeceras, popups, títulos, colores y contraste |
@@ -40,26 +40,23 @@ Si un valor de esta skill no coincide con el Figma, vale el Figma y hay que actu
 | Sidebar / Nav bar | [4:36](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=4-36) |
 | Tables | [4:37](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=4-37) |
 | Íconos | [1279:28125](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1279-28125) |
-| Cotizador | [36:2](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=36-2) |
-| Cotizador cliente | [36:3](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=36-3) |
+| Cotizador (solo controles reutilizables) | [36:2](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=36-2) |
+| Cotizador cliente (solo componentes reutilizables) | [36:3](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=36-3) |
 | Emails | [25:2](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=25-2) |
 | MISC (Rayos, Cortes) | [339:8739](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=339-8739) |
 
 Muchos componentes tienen su guía en el campo de descripción de Figma (Botón, PillButton, Logo, ProductCard, StatBlock, TestimonialCard, Footer, ClosingSection, Eyebrow, íconos Icon/*, paginador, breadcrumb, tabs, top bar, menús y piezas de tabla). El resto de las guías está escrito como texto dentro de los frames. Las variables del archivo no se pueden leer con el token disponible (la API pide el permiso `file_variables:read`): los nombres de variables salen de Fundamentos y de las descripciones.
 
-## Páginas de producto con documentación o patrones reutilizables
+## Páginas de producto con componentes reutilizables
+
+De estas páginas esta skill solo toma componentes y reglas que sirven en más de una pantalla. El diseño de cada pantalla se toma de su propio handoff de Figma.
 
 | Página | Nodo | Qué se tomó |
 |---|---|---|
-| Home ✅ | [253:16](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=253-16) | Módulos, carruseles y temas de la Home |
-| Mi cartera ✅ · 08 Documentación y exploraciones | [1334:3237](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1334-3237) | Comportamiento de tabla [303:437] (orden y filtros por columna; anterior al rebranding en colores) |
-| Incentivos ✅ · 05 Documentación interna | [1311:1804](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1311-1804) | Reglas de la tarjeta de incentivo y estados vacíos; usa tokens anteriores |
-| Configuración ✅ · 06 Documentación | [1070:3493](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1070-3493) | Menú de cuenta, hoja Más con «Tu cuenta», interruptor de pago de comisiones |
-| Policy Kit ✅ | [1352:30349](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1352-30349) | `documentos-pdf.md` |
-| Invoice Cliente ✅ | [1352:40775](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1352-40775) | `documentos-pdf.md` |
-| Recibo Comisiones ✅ | [1352:40132](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1352-40132) | `documentos-pdf.md` |
-| Reportes 🚧, Advisor App 🚧, Landing Ofertas Cliente 🚧 | | En construcción: no se toman como referencia |
-| Link de Asesor ⛔️, Cotizador Cliente ⛔️, Payments ⛔️, Solicitud de Cliente ⛔️ | | Bloqueadas: pantallas de producto, sin patrones nuevos |
+| Documentación de tablas | [1334:3237](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1334-3237) | Comportamiento de tabla [303:437] (orden y filtros por columna; anterior al rebranding en colores) |
+| Documentación de tarjetas | [1311:1804](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1311-1804) | Reglas de `components/TarjetaProgreso.md` y estados vacíos; usa tokens anteriores |
+| Documentación de cuenta | [1070:3493](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1070-3493) | Menú de cuenta y hoja Más |
+| Documentos PDF | [1352:30349](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1352-30349), [1352:40775](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1352-40775), [1352:40132](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1352-40132) | Reglas comunes de `documentos-pdf.md` |
 
 ## Estilos del archivo
 
@@ -70,4 +67,4 @@ Muchos componentes tienen su guía en el campo de descripción de Figma (Botón,
 
 ## Fuente anterior
 
-Hasta esta actualización, la skill citaba como fuente el canvas de Claude Design «New Onboarding flow — Petra» (https://claude.ai/artifact/Aua43fkAVDoaguWjo4gABR) y frames de ese canvas. Ese canvas es anterior al rebranding: de ahí vienen el lima, el periwinkle, el `ink` oscuro, Plus Jakarta Sans y el logo viejo. Queda solo como historia. Las referencias a ese canvas en los archivos de componentes indican de dónde salió cada pieza, no la fuente vigente.
+Hasta esta actualización, la skill citaba como fuente el canvas de Claude Design «New Onboarding flow — Petra» (https://claude.ai/artifact/Aua43fkAVDoaguWjo4gABR) y frames de ese canvas. Ese canvas es anterior al rebranding: de ahí vienen el lima, el periwinkle, el `ink` oscuro, Plus Jakarta Sans y el logo viejo. Queda solo como historia; no es una fuente vigente.

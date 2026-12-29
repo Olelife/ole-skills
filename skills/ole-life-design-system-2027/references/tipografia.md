@@ -12,7 +12,7 @@ Fuente: Fundamentos 03 · Tipografía [75:222], estilos de texto «Olé v1/…»
 | H1 | `type/h1` | 100 / 108 · −3 % |
 | H2 | `type/h2` | 75 / 68 · −3 % |
 | H3 | `type/h3` | 60 / 65 · −3 % |
-| Modal title | `type/modal-title` | 32 / 36 · −2 % · SemiBold · modal, hoja inferior y login [188:2742] |
+| Modal title | `type/modal-title` | 32 / 36 · −2 % · SemiBold · modal, hoja inferior y paneles [188:2742] |
 | Caption | `type/caption` | 20 / 28 · 0 |
 | Tittles-Documents | `type/document-title` | 28 / 32 · 0 · títulos de PDFs [1352:46209] |
 

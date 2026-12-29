@@ -1,6 +1,6 @@
 # SelectorCodigoPais
 
-Fuente: Figma, Cotizador · 03 Código de país: **Botón de código de país** [38:204], **Lista de códigos de país** [38:205] y **Bandera** [38:187].
+Fuente: Figma, **Botón de código de país** [38:204], **Lista de códigos de país** [38:205] y **Bandera** [38:187].
 
 El selector de código telefónico que va a la izquierda del campo de teléfono.
 

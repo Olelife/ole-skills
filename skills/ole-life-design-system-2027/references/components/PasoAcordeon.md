@@ -1,8 +1,8 @@
-# PasoCotizador
+# PasoAcordeon
 
-Fuente: Figma, Cotizador · 04 Paso del cotizador, **Paso del cotizador** [39:307].
+Fuente: Figma, **Paso de formulario** [39:307].
 
-Los bloques numerados del cotizador. **Un solo paso abierto a la vez.** [39:307]
+Los bloques numerados de un formulario dividido en pasos. Para solo indicar en qué paso está la persona se usa `RielPasos.md`. **Un solo paso abierto a la vez.** [39:307]
 
 ## Anatomía
 
@@ -26,7 +26,7 @@ Los bloques numerados del cotizador. **Un solo paso abierto a la vez.** [39:307]
 ## Accesibilidad
 
 - Cada paso es una `<section>` con su título; el estado se dice en texto oculto («Completado», «En curso», «Pendiente»).
-- «Editar» con nombre accesible que incluya el paso («Editar Información del asegurado»).
+- «Editar» con nombre accesible que incluya el paso («Editar Datos personales»).
 
 ## Responsive
 
@@ -35,7 +35,7 @@ En mobile los pasos ocupan todo el ancho; «Continuar» puede ir a ancho complet
 ## Ejemplo
 
 ```tsx
-export function PasoCotizador({ numero, titulo, estado, resumen, children }: {
+export function PasoAcordeon({ numero, titulo, estado, resumen, children }: {
   numero: number; titulo: string; estado: "completado" | "en-curso" | "pendiente"; resumen?: string; children?: React.ReactNode;
 }) {
   return (

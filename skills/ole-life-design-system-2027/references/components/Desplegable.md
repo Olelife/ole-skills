@@ -1,8 +1,8 @@
 # Desplegable
 
-Fuente: Figma, Cotizador · 02 Desplegable: **Botón de desplegable** [37:26], **Lista desplegable** [37:96] y **Opción de lista** [37:39].
+Fuente: Figma, **Botón de desplegable** [37:26], **Lista desplegable** [37:96] y **Opción de lista** [37:39].
 
-El campo que abre una lista de opciones para elegir una. Se usa en el cotizador (por ejemplo, «Selecciona un país»).
+El campo que abre una lista de opciones para elegir una. Se usa cuando hay varias opciones y conviene ocultarlas hasta que la persona las necesite (por ejemplo, «Selecciona un país»).
 
 ## Anatomía
 
@@ -19,7 +19,7 @@ El campo que abre una lista de opciones para elegir una. Se usa en el cotizador 
 | Abierto | borde índigo + anillo `Olé v1/Foco`, chevron hacia arriba [37:13] |
 | Placeholder | texto en negro al 60 % («Selecciona un país») [37:20] |
 | Error | fondo `#FDEEF3`, borde `#C41E56` [37:23] |
-| Tema oscuro | sobre la caja de prima, fondo blanco [37:26] |
+| Tema oscuro | sobre una caja oscura, fondo blanco [37:26] |
 
 ## Estados de la opción
 
@@ -29,7 +29,7 @@ El campo que abre una lista de opciones para elegir una. Se usa en el cotizador 
 
 ## Reglas
 
-- La lista se mantiene clara aunque se abra sobre la caja oscura de prima. [37:96]
+- La lista se mantiene clara aunque se abra sobre la caja oscura. [37:96]
 - Entra con un pop de 160 ms. [37:96]
 
 ## Accesibilidad

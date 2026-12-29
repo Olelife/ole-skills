@@ -1,15 +1,15 @@
 # CargaRedireccion
 
-Fuente: Figma, Cotizador · 08 Edición y carga, **Carga de redirección** [42:32].
+Fuente: Figma, **Carga de redirección** [42:32].
 
-La pantalla de espera mientras el sistema lleva a la persona de la cotización a la solicitud.
+El estado de espera mientras el sistema lleva automáticamente a la persona a otro destino.
 
 ## Anatomía
 
 - Tarjeta de 440 px, radio 20, fondo blanco, sombra elevada. [42:32]
 - Spinner de 56 px: aro `#E0E1DC` con arcos negro e índigo. [42:32]
-- Título «Te estamos llevando a la solicitud». [42:32]
-- Chip de contexto en arena `#F6F6F3` con el número de cotización. [42:32]
+- Título «Te estamos llevando al siguiente paso». [42:32]
+- Chip de contexto en arena `#F6F6F3` con un identificador o dato breve. [42:32]
 
 ## Reglas
 
@@ -32,7 +32,7 @@ export function CargaRedireccion({ contexto }: { contexto: string }) {
   return (
     <div className="ole-carga" role="status" aria-live="polite">
       <span className="ole-carga__spinner" aria-hidden="true" />
-      <p className="ole-carga__titulo">Te estamos llevando a la solicitud</p>
+      <p className="ole-carga__titulo">Te estamos llevando al siguiente paso</p>
       <span className="ole-carga__contexto">{contexto}</span>
     </div>
   );

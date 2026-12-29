@@ -1,18 +1,18 @@
 # TarjetaAcceso
 
-Fuente: Figma, Home · Tarjeta de acceso, **Tarjeta de acceso** [8:32].
+Fuente: Figma, Cards, **Tarjeta de acceso** [8:32].
 
-La tarjeta de la Home que lleva a una sección del portal.
+La tarjeta con foto que lleva a otra sección o recurso. Se usa para ofrecer accesos directos a destinos distintos.
 
 ## Anatomía
 
 - Tarjeta de 260×252, radio 12, fondo blanco, borde 1 px `#E0E1DC`. [8:32]
 - Foto de 104 px de alto arriba. [8:32]
-- Volanta, título, descripción y enlace «Cotizar ahora →» en `#0A5BC0`. [8:32]
+- Volanta, título, descripción y enlace «Conocer más →» en `#0A5BC0`. [8:32]
 
 ## Variantes
 
-Cotizador, Academia y Comisiones; cambian la foto, la volanta, el título, la descripción y el enlace. [8:32]
+Cada destino cambia la foto, la volanta, el título, la descripción y el enlace; la estructura se mantiene. [8:32]
 
 ## Reglas
 

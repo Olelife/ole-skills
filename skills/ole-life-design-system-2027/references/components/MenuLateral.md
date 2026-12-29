@@ -10,7 +10,7 @@ El menú del portal en escritorio. Es uno solo y va en todas las pantallas nueva
 - Logo Black de 96×48,4 px expandido; spark de 31×31 px contraído. [347:1602] [53:32]
 - Botón para contraer de 28×28, radio 8, Fantasma. [158:230]
 - Ítems con ícono y texto; grupos con etiqueta en volanta. [347:1547]
-- Abajo, «Nueva cotización» en índigo, 46 px. [347:1602]
+- Abajo, la acción principal global en índigo, 46 px. [347:1602]
 - Bloque de usuario al pie, que abre el menú de cuenta. [1088:1753]
 
 ## Estados del ítem
@@ -24,12 +24,14 @@ El menú del portal en escritorio. Es uno solo y va en todas las pantallas nueva
 
 ## Variantes
 
-- **Con contrato**: Inicio, Mi cartera, Mi agencia, Comisiones, Reportes, Incentivos, Academia. [347:1602] La guía [53:20] no lista Reportes; queda como decisión abierta.
-- **Sin contrato**: grupo «DISPONIBLE AHORA» con Inicio y Academia Olé; grupo «AL TERMINAR TU ALTA» con los demás bloqueados. [347:1602]
+- **Acceso completo**: una sola lista de secciones. [347:1602]
+- **Acceso limitado**: dos grupos con etiqueta, uno con las secciones disponibles y otro con las bloqueadas. [347:1602]
+
+Los destinos y su orden salen del handoff de Figma y son los mismos en todas las pantallas.
 
 ## Menú de cuenta
 
-Popover con encabezado negro y spark sutil al 30 %; opciones Mi perfil, Mi link de asesor, Configuración y Cerrar sesión. Activo y hover en `#E8F3FF`. [1088:1753]
+Popover con encabezado negro y spark sutil al 30 %; opciones de la cuenta, con Cerrar sesión al final. Activo y hover en `#E8F3FF`. [1088:1753]
 
 ## Reglas
 
@@ -65,8 +67,8 @@ export function MenuLateral({ items, actual, contraido }: {
           </li>
         ))}
       </ul>
-      <button className="ole-boton ole-boton--principal-oscuro ole-boton--mediano ole-menu__cotizar">
-        {contraido ? "+" : "Nueva cotización"}
+      <button className="ole-boton ole-boton--principal-oscuro ole-boton--mediano ole-menu__accion">
+        {contraido ? "+" : "Acción principal"}
       </button>
     </nav>
   );
@@ -86,7 +88,7 @@ export function MenuLateral({ items, actual, contraido }: {
 .ole-menu__item[aria-current="page"] { background: var(--action-indigo-tint); color: var(--text-link); }
 .ole-menu__item[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--brand-indigo); }
 .ole-menu__item.es-bloqueado { opacity: .5; pointer-events: none; }
-.ole-menu__cotizar { margin-top: auto; }
+.ole-menu__accion { margin-top: auto; }
 ```
 
 ## Tokens

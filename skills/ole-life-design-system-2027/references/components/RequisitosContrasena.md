@@ -1,14 +1,14 @@
 # RequisitosContrasena
 
-Fuente: Figma, Forms · 03 Contraseña e invitación, **Requisito de contraseña** [6:89]. Flujo: Guías 04 [54:12].
+Fuente: Figma, Forms, **Requisito de contraseña** [6:89].
 
-La lista que acompaña a «Crea tu contraseña» y dice, mientras la persona escribe, qué le falta a la contraseña. «Crear cuenta» se habilita al cumplir los tres requisitos. [54:12]
+La lista que acompaña a los campos de una contraseña nueva y dice, mientras la persona escribe, qué requisitos cumple. La acción de enviar se habilita al cumplir todos los requisitos. [6:89]
 
 ## Anatomía
 
 - Lista debajo de los dos campos de contraseña, dentro de un contenedor blanco con borde 1 px `#E0E1DC`, radio 12 y padding 14/16. [6:89]
 - Cada ítem: indicador circular de 18 px + texto Geist Regular 12/16 (`Olé v1/Helper`), con 10 px de separación y 9 px entre ítems. [6:76]
-- Ítems del flujo: «Mínimo 8 caracteres» [6:78], «Al menos un número» y «Las contraseñas coinciden».
+- Ítems de ejemplo: «Mínimo 8 caracteres» [6:78], «Al menos un número» y «Las contraseñas coinciden».
 
 ## Estados de cada ítem
 
@@ -22,7 +22,7 @@ La lista que acompaña a «Crea tu contraseña» y dice, mientras la persona esc
 
 - La lista se evalúa en vivo; los campos se validan al salir.
 - El ítem no cumplido va acompañado del mensaje del campo: «Agrega al menos un número.» [5:24]
-- Si se valida que la contraseña nueva no sea igual a la anterior, falta definir cómo se muestra (pendiente del Figma). [54:143]
+- El Figma no define cómo mostrar una validación que depende del servidor, por ejemplo que la contraseña coincida con una anterior. [54:143]
 
 ## Accesibilidad
 
