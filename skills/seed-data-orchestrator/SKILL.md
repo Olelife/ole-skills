@@ -62,6 +62,7 @@ En `ole-api-client` y `ole-api-policy`, el mismo runner también siembra documen
 - El ID de cotización sembrado mide 11 caracteres: `SEEDMX00001`, `SEEDBR00001`, `SEEDINT0001`. La columna FDW es `varchar(11)`.
 - En INT, `country_origin` es `US`. El intake rechaza `INT` como código de país.
 - Un mercado se siembra completo (MX, BR o INT). No reutilices el ID de un mercado en otro.
+- Mi cartera INT (GROWTH-253): `GET /api-advisor-portal/v1/portfolio` lee el seed `db/goose-seed/20261229130000_portfolio_casuisticas.sql` de `ole-api-advisorportal`. Cubre los `required_action` `contact`, `continue_quote`, `complete_application`, `sign_application`, `respond_requirement` y `collect_payment`, y el filtro `required_action`. La ruta responde solo en INT y solo con `/growth/<env>/int/portfolio` en `true`. Fuera de prod, `GROWTH_INT_PORTFOLIO_ENABLED=true` prende esa flag sin SSM.
 
 ## Fuentes de casuísticas
 
