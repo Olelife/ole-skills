@@ -1,3 +1,5 @@
+> **Rebranding Olé v1 (diciembre 2026).** Este documento conserva la voz y las reglas de contenido, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 # Olé Life New Design System 2027
 
 Un solo sistema para toda la web de Olé Life.
@@ -17,7 +19,7 @@ Este documento es la puerta de entrada. El resto se lee en este orden:
 7. **Fotografía** (`fotografia.md`). Los cuatro modos de imagen y los prompts para generarlas.
 8. **Decisiones del sistema** (`decisiones.md`) y **lo que el sistema todavía no resuelve** (`decisiones-abiertas.md`). Las decisiones de producto de cada pantalla no están acá: están en su flujo.
 
-Las pantallas diseñadas viven en el canvas de Claude Design, "New Onboarding flow — Petra" ([abrir el canvas](https://claude.ai/artifact/Aua43fkAVDoaguWjo4gABR)). Este sistema documenta lo que ese canvas decidió; si hay diferencia, el canvas es lo más reciente y este documento hay que actualizarlo. El canvas es privado: pedí acceso a quien lo comparte.
+Las pantallas y los lineamientos vigentes viven en el Figma «Olé Life New Design System 2027» ([abrir el Figma](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/Ol%C3%A9-Life-New-Design-System-2027)), con el rebranding Olé v1 de diciembre 2026. Si hay diferencia, el Figma es lo más reciente. El índice de nodos está en `fuentes.md` y las guías de uso por componente en `guias-de-uso.md`. La fuente anterior, el canvas de Claude Design «New Onboarding flow — Petra», queda solo como historia.
 
 ## La regla que sostiene todo
 

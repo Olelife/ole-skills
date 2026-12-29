@@ -1,5 +1,7 @@
 # CampoFormulario
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Un campo de texto con su etiqueta y sus cinco estados, y el bloque de entrada con Google que lo acompaña en el login.
 
 ## Reglas

@@ -1,5 +1,35 @@
 # Prompts de fotografía
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
+## Rebranding Olé v1 · Imaginario de ocho líneas [70:6]
+
+La página · Fotografía del Figma [70:6] amplía el Imaginario a **ocho líneas**: 01 Close to life, 02 Feeling alive, 03 Touches of life, 04 Life in bloom, 05 Life together, 06 Sparks of life, 07 Life untamed y 08 Human scale. Las cuatro de abajo (A–D) siguen siendo válidas como modos de trabajo, pero las líneas nuevas mandan cuando hay diferencia.
+
+Cada pedido se arma con cuatro piezas: la base, la línea del Imaginario, un pedido concreto y el formato. [77:39]
+
+**Prompt base** [77:55]:
+
+> Candid documentary photograph shot on 35mm film, natural available light, warm and intimate. Real people caught in a genuine moment, unposed and spontaneous. Slightly soft focus, fine film grain, gentle halation, natural skin texture with real imperfections, rich but not oversaturated color with warm highlights. Close, human-scale framing. Nature appears only as the setting where life happens, never as the protagonist. No text, no logos, no watermark, no studio lighting, no stock-photo look, no posed smiles, no HDR, no plastic skin, no distorted hands or extra fingers.
+
+| Línea | Idea | Sí | Evitar |
+|---|---|---|---|
+| 01 Close to life [77:72] | Texturas y detalles vivos vistos de muy cerca | Agua, reflejos y destellos desde arriba; azules intensos; poca profundidad de campo | Rostros completos; planos generales; elementos de piscina de catálogo |
+| 02 Feeling alive [77:95] | Expresiones de plenitud en el momento exacto | Retratos muy cercanos; luz dorada; fondos azules o teal; ojos cerrados, risa abierta | Poses de catálogo; luz de estudio; mirada fija a cámara |
+| 03 Touches of life [77:118] | Gestos y detalles de conexión | Manos, pies; contacto entre edades; contraluz suave | Rostros completos; manos deformes; anillos, relojes o marcas |
+| 04 Life in bloom [77:140] | Horizontes abiertos, campos y cielos | Aire en la composición; paleta natural; algo de movimiento | Paisajes postal saturados; drones; personas en primer plano |
+| 05 Life together [77:162] | Vínculos y momentos compartidos | Escenas cotidianas; luz cálida; personas en su contexto, de espaldas o perfil | Familias posando; casas de catálogo; una sola persona |
+| 06 Sparks of life [77:184] | La spark en el mundo real, eco fotográfico de la marca | Destellos en estrella; puntos de luz sobre tonos oscuros; contraluz | Brillos artificiales; glitter; lens flare de colores en exceso |
+| 07 Life untamed [77:206] | La vida libre, instintiva y en movimiento | Animales en movimiento; espontaneidad; desenfoque de movimiento | Safari o catálogo de fauna; animales posando; cautiverio |
+| 08 Human scale [77:228] | Detalles muy cercanos de una persona | Ojo, pestañas, pecas; luz suave y cálida; profundidad mínima | Piel retocada; maquillaje evidente; ojos irreales |
+
+**Formatos** [77:58]: vertical 3:4 (portadas de línea y momentos de la landing), vertical 4:5 (retratos y escenas con personas), horizontal 3:2 (paisajes, se recorta a vertical).
+
+**Consejos** [77:63]: un pedido concreto por prompt; varias variantes y elegir la menos «de stock»; revisar manos, dientes y ojos; si sale muy limpia, «visible film grain, slight motion blur, imperfect framing»; si sale muy saturada, «muted, natural color»; no pedir texto ni logos; personas reales y de la región, diversas, sin personas reales identificables.
+
+Las descripciones de Close to life y Human scale están deducidas de las imágenes y el Figma pide validarlas con Marca. [77:76] [77:232]
+
+
 Plantillas reutilizables para generar imágenes con el lenguaje visual de las
 referencias (ver `referencias-visuales.md`, referencias 03 y 04).
 

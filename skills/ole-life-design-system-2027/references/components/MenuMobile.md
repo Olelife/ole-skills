@@ -1,5 +1,7 @@
 # MenuMobile
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 La navegación principal del portal en mobile: una barra fija abajo con las cuatro secciones más usadas y "Más", que abre una hoja con las secciones que no están en la barra, el usuario y "Cerrar sesión".
 
 Es obligatorio: toda pantalla nueva del portal en mobile lleva esta barra y esta hoja. No hay menú superior ni menú hamburguesa. Las reglas que valen para escritorio y mobile están en `navegacion.md`; la versión de escritorio es `MenuLateral`.

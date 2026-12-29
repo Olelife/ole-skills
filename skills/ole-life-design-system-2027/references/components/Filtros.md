@@ -1,5 +1,7 @@
 # Filtros
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Los filtros acotan una lista por atributos que no son su estado. Se eligen en un panel lateral, se aplican de una vez y quedan a la vista como chips que se quitan uno por uno.
 
 El primer uso es Mi cartera › Cotizaciones (tipo, cobertura, origen, término y fecha de creación). Está dibujado en el canvas de "New Onboarding flow — Petra": página "[WIP] Mi Cartera", frames "Mi cartera · Cotizaciones" y "Documentación · Cotizaciones · Filtros". El patrón sirve para cualquier lista del portal: cambian las secciones, no las piezas ni las reglas.

@@ -1,5 +1,7 @@
 # Tour
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Un recorrido guiado de una pantalla: oscurece todo, deja a la vista una sola parte y la explica en una tarjeta, de a una por vez. Sirve para que quien llega por primera vez entienda qué es cada cosa de una pantalla con mucho contenido.
 
 Hoy lo usa el Home del asesor, en mobile y en escritorio: una bienvenida y siete paradas. Está dibujado en el canvas, en la página "[WIP] HOMES": los boards "Home — tour · N de 7" (mobile) y "Home — tour escritorio" (escritorio). Cualquier otra pantalla densa puede usarlo con las mismas piezas.

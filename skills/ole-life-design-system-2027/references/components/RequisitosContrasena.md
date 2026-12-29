@@ -1,5 +1,7 @@
 # RequisitosContrasena
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 La lista que acompaña a "Crea tu contraseña" y dice, mientras la persona escribe, qué le falta a la contraseña.
 
 ## Anatomía

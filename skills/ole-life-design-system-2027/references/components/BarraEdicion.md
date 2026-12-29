@@ -1,5 +1,7 @@
 # BarraEdicion
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Avisa que la cotización está en modo edición y concentra las acciones para salir de él. Aparece arriba de los bloques al tocar "Editar cotización" y se repite como pie al final.
 
 Está dibujado en el canvas de "New Onboarding flow — Petra": páginas "[Handoff] Mi Cartera" (frames "Cotizador · escritorio" y sus estados) y "[Handoff] Cotizador cliente".

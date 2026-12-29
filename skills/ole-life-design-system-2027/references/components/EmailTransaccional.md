@@ -1,5 +1,7 @@
 # EmailTransaccional
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 La plantilla de los correos que el portal envía al asesor: códigos de verificación (OTP), invitaciones, accesos a equipo, recuperación de contraseña y usuario. Todos comparten la misma estructura, así que un correo nuevo se arma cambiando el contenido del cuerpo, no el marco.
 
 La guía completa vive en el canvas, en el frame "Documentación · Maquetación de mailings" (página Mails). Los ejemplos están en los frames "Email · Recupero de contraseña", "Email OTP" (opción 2, marca fuerte), "Email invitación", "Email invitación · equipo administrativo" y "Email · Olvidé mi usuario".

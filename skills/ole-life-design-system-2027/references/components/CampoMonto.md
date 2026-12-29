@@ -1,5 +1,7 @@
 # CampoMonto
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Campo para un monto en dólares con botones para restar y sumar. Se usa en el valor asegurado de la cobertura principal y, sin botones, en ingreso anual y en el valor de la cobertura por accidente.
 
 Está dibujado en el canvas de "New Onboarding flow — Petra": páginas "[Handoff] Mi Cartera" (frames "Cotizador · escritorio" y sus estados) y "[Handoff] Cotizador cliente".

@@ -1,5 +1,7 @@
 # TarjetaIncentivo
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 La card de un incentivo en las listas de Incentivos: qué se puede ganar, cuánto lleva la persona y qué le falta para la próxima meta.
 
 Se usa en la vista asesor, en "Mis incentivos" de la vista agencia y en sus versiones mobile. Está dibujada en el canvas, página "[Handoff] Incentivos", con su documentación en el frame "6 · Reglas de diseño de la card de incentivo".

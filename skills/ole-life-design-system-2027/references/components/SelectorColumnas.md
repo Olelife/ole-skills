@@ -1,5 +1,7 @@
 # SelectorColumnas
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Deja elegir qué columnas muestra una tabla: las que vienen por defecto cubren lo necesario para decidir, y las opcionales suman datos cuando hacen falta.
 
 El primer uso es la vista Tabla de Mi cartera › Cotizaciones. Está dibujado en el canvas de "New Onboarding flow — Petra": página "[WIP] Mi Cartera", frame "Documentación · Cotizaciones · Columnas".

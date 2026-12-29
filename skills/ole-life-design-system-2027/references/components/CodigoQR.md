@@ -1,5 +1,7 @@
 # CodigoQR
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 El código que la persona escanea con su celular para verificar su identidad, y los cuatro estados por los que pasa.
 
 ## Los cuatro estados

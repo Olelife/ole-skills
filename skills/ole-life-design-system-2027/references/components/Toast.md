@@ -1,5 +1,7 @@
 # Toast
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Un aviso breve que confirma el resultado de una acción que la persona acaba de hacer: se guardó o no se pudo guardar. Aparece arriba a la derecha, no interrumpe y se va solo.
 
 Hoy lo usan las 14 pantallas de Comisiones que abren "Editar información bancaria", en escritorio y en mobile, con y sin cuenta bancaria. Está dibujado en el canvas de "New Onboarding flow — Petra": página "[Handoff] Comisiones", frame "Documentación · Toasts de información bancaria", y en la sección "Design system", frame "Design system · Toast".

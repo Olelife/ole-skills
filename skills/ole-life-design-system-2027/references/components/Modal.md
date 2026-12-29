@@ -1,5 +1,7 @@
 # Modal
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 El patrón para cualquier ventana que se abre encima de la pantalla: un formulario corto, una confirmación, una elección. Es el mismo patrón en toda la web; lo que cambia es el contenido.
 
 Hoy lo usan la invitación por formulario (`flujo-de-invitacion.md`) y la invitación con QR (`flujo-de-qr.md`). Están dibujados en el canvas, en "Crear invitación" y en "Invitar con QR", en escritorio y mobile.

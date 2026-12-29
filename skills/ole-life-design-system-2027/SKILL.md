@@ -1,107 +1,85 @@
 ---
 name: ole-life-design-system-2027
-description: "Implements and reviews Olé Life web UI against the 2027 design system, including tokens, Plus Jakarta Sans, color and grayscale themes, spacing, components, portal navigation, motion, photography, and Spanish copy. Use when building or reviewing portal screens, onboarding, alta, quotes, emails, or when someone mentions the design system, tokens, lima, ink, papel, or the 2027 visual language."
+description: "Implements and reviews Olé Life web UI against the 2027 design system after the Olé v1 rebranding: brand colors (indigo, plum, lilac, mint, sand, stone), Geist and Editorial Today typography, the new Olé logo with the spark inside the O, spacing, and usage guides for buttons, fields, cards, tables, badges, tabs, toast, modal, navigation, icons, footer, motion and photography. Use when building or reviewing portal screens, onboarding, alta, quotes, emails, or when someone mentions the design system, tokens, índigo, ciruela, spark or the 2027 visual language."
 ---
 
-# Sistema de diseño Olé Life 2027
+# Sistema de diseño Olé Life 2027 · rebranding Olé v1
 
-Implementa la web de Olé Life con este sistema y comprueba el resultado antes de dar la pantalla por terminada.
+Implementa la web de Olé Life con el sistema del rebranding (Olé v1, diciembre 2026) y comprueba el resultado antes de dar la pantalla por terminada.
+
+**Fuente de verdad:** Figma «Olé Life New Design System 2027», https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/Ol%C3%A9-Life-New-Design-System-2027. El índice de nodos está en `references/fuentes.md`. Cada dato de esta skill cita su nodo entre corchetes, por ejemplo [75:10].
 
 ## Cuándo usarlo
 
-Úsalo al crear o revisar una pantalla del portal, el alta, el login, el cotizador, un correo del portal, o cualquier UI que tenga que verse como Olé Life. También cuando el pedido nombre tokens, lima, ink, papel o el sistema 2027.
+Al crear o revisar una pantalla del portal, el alta, el login, el cotizador, un correo del portal, o cualquier UI que tenga que verse como Olé Life. También cuando el pedido nombre tokens, índigo, ciruela, menta, spark, Geist o el sistema 2027.
 
 ## Dónde está cada cosa
 
-Los textos de `references/` conservan el nombre del sistema. `components/Modal` es `references/components/Modal.md`. `Marca/ole-logo.webp` es `assets/ole-logo.webp`. `Marca/ole-isotipo.webp` es `assets/ole-isotipo.webp`.
-
-Lee solo el archivo de la tarea.
-
 | Tarea | Archivo |
 | --- | --- |
+| Fuentes y nodos de Figma | `references/fuentes.md` |
 | Color, tipo, espacio, radio y sombra | `references/tokens.css` |
-| El uso de cada token | `references/tokens.json` |
-| Voz, superficies, contraste y las reglas ya repetidas | `references/readme.md` |
-| La familia y cómo cargarla | `references/tipografia.md` |
+| El uso de cada token y su nodo | `references/tokens.json` |
+| Guías de uso por componente (cuándo usar cada variante, estados, tamaños, sí/no, accesibilidad) | `references/guias-de-uso.md` |
+| Logo y spark | `references/marca.md` |
+| Familias y escala tipográfica | `references/tipografia.md` |
+| Voz y reglas de contenido | `references/readme.md` |
 | El menú del portal | `references/navegacion.md`, más `references/components/MenuLateral.md` o `references/components/MenuMobile.md` |
 | Animación | `references/movimiento.md` |
-| Una foto o un prompt | `references/fotografia.md` y `references/fotografia-usos.md` |
-| El logo sobre claro u oscuro | `references/marca.md` |
+| Fotografía | `references/fotografia.md` y `references/fotografia-usos.md` |
 | Login, contraseña, verificación y recupero | `references/flujo-de-login.md` |
 | Invitación con QR | `references/flujo-de-qr.md` |
-| Un componente | `references/components/<Nombre>.md` |
-| Un hueco que el sistema no cerró | `references/decisiones-abiertas.md` |
+| Un componente | `references/components/<Nombre>.md`, contrastado con `references/guias-de-uso.md` |
+| Huecos y contradicciones abiertas del Figma | `references/decisiones-abiertas.md` |
 
-`flujo-del-alta.md` y `flujo-de-invitacion.md` no están en este paquete. Para el alta lee `ModuloAlta`, `RielPasos`, `PasoCotizador` y `CampoFormulario`. Para la invitación por formulario lee `Modal` y `CampoFormulario`.
+Componentes: BarraEdicion, BotonPrimario, CabeceraCotizacion, CampoCodigo, CampoFormulario, CampoMonto, CargaRedireccion, ChipInvitacion, CodigoQR, CompartirCotizacion, Desplegable, EmailTransaccional, Filtros, MenuLateral, MenuMobile, Modal, ModuloAlta, PasoCotizador, RequisitosContrasena, ResumenCotizacion, ResumenPrima, RielPasos, SelectorCodigoPais, SelectorColumnas, SelectorIdioma, SelectorSegmentado, SelectorVista, Tabla, TablaDatos, TarjetaAcceso, TarjetaCobertura, TarjetaIncentivo, Toast, Tour.
 
-Los componentes están en `references/components/`. Si el nombre no está en esta lista, no inventes la pieza. Parte del componente más cercano y anota qué faltó.
+Los archivos de `components/`, `navegacion.md`, `movimiento.md` y los flujos conservan medidas y comportamientos del sistema anterior al rebranding. Sus colores, tipografía, logo y variantes se leen contra `guias-de-uso.md` y `tokens.css`: si hay diferencia, mandan estos dos.
 
-BarraEdicion, BotonPrimario, CabeceraCotizacion, CampoCodigo, CampoFormulario, CampoMonto, CargaRedireccion, ChipInvitacion, CodigoQR, CompartirCotizacion, Desplegable, EmailTransaccional, Filtros, MenuLateral, MenuMobile, Modal, ModuloAlta, PasoCotizador, RequisitosContrasena, ResumenCotizacion, ResumenPrima, RielPasos, SelectorCodigoPais, SelectorColumnas, SelectorIdioma, SelectorSegmentado, SelectorVista, Tabla, TablaDatos, TarjetaAcceso, TarjetaCobertura, TarjetaIncentivo, Toast, Tour.
+## Fundamentos en una línea cada uno
+
+- **Color** [75:5]: Indigo `#2C90FF`, Ciruela `#2C104D`, Lila `#BA9FDC`, Menta `#6FF4AE`, Arena `#F6F6F3`, Piedra `#E0E1DC`, Negro, Blanco. Se usan por la capa semántica (`surface/*`, `action/*`, `text/*`, `border/*`, `ui/*`). Texto solo negro o blanco con opacidad. Ya no hay lima, periwinkle, `ink` azulado ni tema gris.
+- **Tipografía** [75:222]: Editorial Today para titulares y caption; Geist para la interfaz. Mientras Editorial Today no esté cargada, los titulares van en Geist (en PDFs se usó Geist Serif).
+- **Logo** [1379:10769]: «Olé» con la spark dentro de la O, cuatro variantes (Black, White, MonoBlack, MonoWhite), proporción 120:60,5. Nunca en lima.
+- **Forma** [75:340]: radios 20 panel, 18 tarjeta, 16 bloque, 999 píldora; espaciado 4, 8, 12, 16, 24, 32, 40; grilla de 12 columnas.
 
 ## Implementar
 
-1. Enlaza `references/tokens.css` o copia sus custom properties. Un color, un espacio, un radio o una sombra nuevos salen de ese archivo.
-2. Pon `data-theme="color"` o `data-theme="gris"` en un solo contenedor. Los dos temas usan los mismos nombres. En una foto, `filter: grayscale(1)` es la única excepción al tema.
-3. Carga Plus Jakarta Sans como dice `references/tipografia.md`. Cada texto usa un estilo de `tokens.css`. Si un número de `tipografia.md` no coincide con `tokens.css`, implementa `tokens.css`.
-4. Abre el archivo del componente y sigue sus medidas, sus estados y sus textos.
-5. Si la pantalla necesita un color de éxito, un aviso de error de servidor, el login sobre `ink` como versión final, o el correo de recupero, no lo inventes. Anota el hueco de `references/decisiones-abiertas.md` en la nota de verificación.
-6. Una pantalla nueva del portal lleva el menú de `references/navegacion.md`, con ese logo, esos íconos y ese orden.
-7. Sobre claro, el logo se pinta con `mask` y `--marca-logo`, usando `assets/ole-logo.webp`. Sobre oscuro se usa el archivo blanco. Hay un solo archivo por marca.
-8. Un correo no lee variables CSS. Sigue `references/components/EmailTransaccional.md`. El archivo de implementación lleva `email` en el path.
-9. El copy de la interfaz es español neutro de Latinoamérica, con tú. No nombra un país, una moneda ni un documento nacional. El botón dice qué pasa. Varios documentos del sistema le hablan a quien diseña en voseo. Ese voseo queda en el documento.
-
-## Excepciones de color
-
-Los literales de los chips de estado viven en `references/components/Tabla.md` y `references/components/SelectorVista.md`. Ahí se quedan.
-
-El correo usa los literales de `references/components/EmailTransaccional.md`.
-
-La G de Google, en el login, conserva los colores de esa marca. En el tema gris queda en color.
-
-El script acepta los hex de `tokens.css`, los de esos dos archivos de estado, los del correo cuando el path contiene `email`, y los cuatro de la G cuando el archivo nombra a Google.
-
-## Errores que ya ocurrieron
-
-Un botón `--acento` (`#d9ff96`) sobre blanco no llega a 4,5:1. Sobre `papel`, el botón primario es tinta (`--tipo-2` o `--texto`), en píldora (`--radius-full`). El lima va sobre `ink`.
-
-Un "Verificado" en `#22c55e` cierra un hueco que sigue abierto. En este sistema, verificado es un tilde negro.
-
-Una foto de gente sin la línea de casting de `references/fotografia.md` sale con personas del norte de Europa. Una escena rural sale con un entorno que el asesor no reconoce. El prompt nombra el casting y un entorno residencial. Los JPG de ejemplo no están en este skill.
+1. Enlaza `references/tokens.css`. Un color, un espacio, un radio o una sombra nuevos salen de ese archivo, con los nombres vigentes (no los alias anteriores).
+2. Carga Geist como dice `references/tipografia.md`. Cada texto usa un estilo `--type-*`.
+3. Abre `references/guias-de-uso.md` en la sección del componente y sigue cuándo usar cada variante, sus estados, tamaños y reglas de sí/no. Después lee `references/components/<Nombre>.md` para medidas y comportamiento.
+4. Usa el logo según el fondo con los SVG de `assets/`: `ole-logo-black.svg` sobre claro, `ole-logo-white.svg` sobre oscuro, `ole-logo-monoblack.svg` sobre índigo, lila o menta, `ole-logo-monowhite.svg` a una tinta sobre oscuro. En el menú contraído, `ole-spark.svg` de 31 × 31 px.
+5. Una pantalla nueva del portal lleva el menú Light de `references/guias-de-uso.md`, con ese logo, esos íconos y ese orden.
+6. Un correo no lee variables CSS. Sigue `references/components/EmailTransaccional.md` con la variante Editorial de [1099:592].
+7. Si falta una definición (ver `references/decisiones-abiertas.md`), no la inventes: anótala en la nota de verificación.
+8. El copy de la interfaz es español neutro de Latinoamérica, con tú. No nombra un país, una moneda ni un documento nacional. El botón dice qué pasa. «Asesor», no «agente».
 
 ## Verificar
 
-Ejecuta el script sobre el directorio de la UI. La ruta del skill es la carpeta que contiene este archivo.
-
 ```bash
 python <ruta-del-skill>/scripts/check_implementation.py <directorio-de-la-ui>
-```
-
-El script lee `.css`, `.scss`, `.less`, `.html`, `.js`, `.jsx`, `.ts`, `.tsx`, `.vue` y `.svelte`. Ignora `node_modules`, `dist` y archivos de secretos. Sale con código 0 cuando no hay errores. Un warning no cambia el código de salida. Corrígelo, o anota qué excepción de arriba lo cubre.
-
-Comprueba el script antes de fiarte de un directorio vacío de hallazgos.
-
-```bash
 python <ruta-del-skill>/scripts/check_implementation.py --self-test
 ```
 
-Tiene que imprimir `self-test ok`.
+El script marca colores fuera de `tokens.css`, tipografías que no sean Geist, Geist Mono o Editorial Today, Plus Jakarta Sans, Outfit, voseo y emoji. Un warning no cambia el código de salida.
 
-El script no ve el layout. Recorre esta lista sobre la pantalla. Si la pantalla todavía no existe, escribe qué ítem quedó sin mirar.
+El script no ve el layout. Recorre esta lista sobre la pantalla:
 
-1. Hay un solo botón primario, en píldora. El deshabilitado usa `--fondo-1` y `--inerte-texto`, mide lo mismo y es un `button` con `disabled`.
-2. Cada campo muestra la etiqueta arriba. El placeholder es un ejemplo en `--placeholder`. Lo obligatorio lleva `*` en `--error` y el atributo `required`. La validación corre al salir del campo. El error lleva ícono, `--sombra-error`, `--error-fondo` y un mensaje que dice qué escribir.
-3. El lima no es texto ni relleno sobre claro. El foco es `--foco` más `--sombra-foco`, en un solo campo.
-4. El borde mide 1px y usa `--borde`. El campo inválido suma el anillo y se ve de 2px sin mover el layout.
-5. Las sombras usan `--sombra-*`.
-6. El gradiente de un título de sección cubre el bloque ajustado al texto, de `--tipo-1` a `--tipo-5`, a 135°.
-7. Un panel de vidrio tiene detrás el orbe `--marca-1` o la malla.
-8. En mobile el menú es `MenuMobile`, el riel de pasos se acuesta y las tarjetas pueden ir en carrusel. Con el teclado abierto, el campo activo queda visible.
-9. El copy usa tú. El botón dice qué pasa. No hay emoji.
-10. Una animación de ambiente es una de las tres de `references/movimiento.md`, queda detrás del contenido y escucha `prefers-reduced-motion`. Una transición de interfaz dura como máximo 320ms. Con movimiento reducido, el cambio es instantáneo.
-11. Una foto usa un solo modo. Antes de llevar una imagen generada a producción, una persona del equipo confirma que sirve para una aseguradora.
-12. Un toast solo confirma el resultado de una acción. El error de un campo queda en el campo. Entra un toast a la vez.
-13. Una ventana sobre la pantalla es `Modal`. En mobile se cierra con la X, el velo o Escape.
+1. Hay un solo botón primario, en píldora: negro sobre claro, índigo sobre oscuro. El no disponible es negro al 40 %, mide lo mismo y es un `button` con `disabled`. [135:116]
+2. La secundaria es blanca con borde piedra; la espera tiene borde negro al 40 %. Acento Ahorro nunca sobre blanco o arena. [135:143]
+3. Un botón de solo ícono tiene nombre accesible. [158:174]
+4. Cada campo muestra la etiqueta arriba, alto 48 y radio 16. Foco con borde índigo y anillo `Olé v1/Foco`. Inválido con fondo `#FDEEF3`, borde `#C41E56` y mensaje que dice qué escribir. [5:85]
+5. Los títulos de pantalla van en la cabecera; los de modal, hoja y login usan Modal title 32/36. [1282:151]
+6. El logo es una de las cuatro variantes oficiales, según el fondo, con respiro de media altura. [1379:11024]
+7. Fondo de página arena; tarjetas y tablas blancas con borde piedra. Encabezado de tabla negro; totales en piedra, nunca negro. [1282:186]
+8. Sobre fondos oscuros el texto es blanco puro. Barras de progreso en índigo. [1282:182]
+9. Menú lateral Light, activo con fondo `#E8F3FF` y barra índigo. [53:32]
+10. Modal centrado de 440 px en escritorio; hoja inferior en mobile. Toast negro, uno a la vez. [1282:143]
+11. En mobile el menú es la barra inferior, el riel de pasos se acuesta y las tarjetas pueden ir en carrusel.
+12. El copy usa tú. El botón dice qué pasa. No hay emoji.
+13. Ninguna transición dura más de 320 ms; con movimiento reducido, el cambio es instantáneo. [53:76]
+14. Una foto sigue una línea del Imaginario de [70:6]. Antes de llevar una imagen generada a producción, una persona del equipo confirma que sirve para una aseguradora.
 
 ## Cambiar la marca
 
-Edita el valor en el tema color de `references/tokens.json` y el mismo valor en `references/tokens.css`. El tema gris conserva la luminosidad percibida del color que reemplaza. Si cambia el logo, reemplaza el archivo en `assets/`. Sigue siendo blanco, con transparencia.
+Edita el valor en `references/tokens.json` y el mismo valor en `references/tokens.css`, y anota el nodo de Figma. Si cambia el logo, reemplaza los SVG de `assets/` exportándolos del componente oficial Logo [70:15].

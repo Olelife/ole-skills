@@ -1,5 +1,7 @@
 # Tabla
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 La tabla de listados de Mi cartera (Cotizaciones, Prospectos y Pólizas): una fila por registro, con lo necesario para decidir a qué entrar, y el detalle a un clic.
 
 Está dibujada en el canvas de "New Onboarding flow — Petra", página "[Handoff] Mi Cartera": frames "Cotizaciones · escritorio", "Pólizas · escritorio", "Prospectos · escritorio" y la documentación "Cotizaciones · Columnas" y "Cotizaciones · Vista". Se usa junto con `Filtros`, `SelectorColumnas` y `SelectorVista`.

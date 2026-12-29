@@ -1,5 +1,7 @@
 # El flujo de invitación con QR
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Cómo un asesor o una agencia comparte un QR para que otras personas se registren en la red de Olé rápidamente. La misma función existe en el onshore de México; acá se trae a internacional con la misma lógica y la interfaz nueva.
 
 **La historia:** como agente o agencia, quiero compartir un QR para que las personas que invito a mi red lo escaneen y se registren rápido en la plataforma.

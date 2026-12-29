@@ -1,5 +1,7 @@
 # SelectorSegmentado
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Elige una opción entre dos y cuatro, todas visibles a la vez. Se usa en el cotizador para género, fumador, cotización de prueba (Sí / No) y término (10, 15, 20, 30 años).
 
 Está dibujado en el canvas de "New Onboarding flow — Petra": páginas "[Handoff] Mi Cartera" (frames "Cotizador · escritorio" y sus estados) y "[Handoff] Cotizador cliente".

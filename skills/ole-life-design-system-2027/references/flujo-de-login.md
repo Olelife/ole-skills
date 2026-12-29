@@ -1,5 +1,7 @@
 # Flujo de acceso: login, contraseña y verificación
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Cómo se arma la entrada al portal de quien llega invitado: escribe su correo, crea su contraseña y verifica la cuenta con un código. Las pantallas están en el canvas, fila "Crear cuenta — alta fidelidad (color)", en escritorio y mobile.
 
 ## Las pantallas

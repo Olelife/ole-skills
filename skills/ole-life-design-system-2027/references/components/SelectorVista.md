@@ -1,5 +1,7 @@
 # SelectorVista
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 Cambia una lista entre Tabla, para comparar muchas filas y elegir columnas, y Pipeline, para ver cuántas hay en cada etapa y cuáles piden acción. Cambiar de vista no cambia qué registros se ven.
 
 El primer uso es Mi cartera › Cotizaciones. Está dibujado en el canvas de "New Onboarding flow — Petra": página "[WIP] Mi Cartera", frames "Mi cartera · Cotizaciones · escritorio · vista tablero" y "Documentación · Cotizaciones · Tabla y Pipeline".

@@ -1,5 +1,7 @@
 # MenuLateral
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 La navegación principal del portal en escritorio: vive a la izquierda de todas las pantallas, sobre `ink`, y se amplía o se contrae con el botón de tres líneas.
 
 Es obligatorio: toda pantalla nueva del portal en escritorio lleva este menú, con este logo, estos íconos y este comportamiento. No se dibujan menús a medida. Las reglas que valen para escritorio y mobile están en `navegacion.md`; la versión mobile es `MenuMobile`.

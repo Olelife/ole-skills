@@ -1,5 +1,7 @@
 # BotonPrimario
 
+> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+
 La acción principal de una pantalla. **Lima sobre superficie oscura, tinta sobre superficie blanca**: mismo peso y jerarquía, color opuesto. Desde el login (30/10) es **siempre una píldora**, en escritorio y en mobile.
 
 ## Cuándo usar cada uno
