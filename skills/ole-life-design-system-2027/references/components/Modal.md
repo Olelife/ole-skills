@@ -1,44 +1,75 @@
 # Modal
 
-El patrón para cualquier ventana que se abre encima de la pantalla: un formulario corto, una confirmación, una elección. Es el mismo patrón en toda la web; lo que cambia es el contenido.
+Fuente: Figma, Popups · 01 Modal: **Modal · Escritorio** [10:2] y **Hoja inferior · Mobile** [10:128]; reglas de navegación [1282:143]. Modales de Comisiones: [1290:1662].
 
-Hoy lo usan la invitación por formulario (`flujo-de-invitacion.md`) y la invitación con QR (`flujo-de-qr.md`). Están dibujados en el canvas, en "Crear invitación" y en "Invitar con QR", en escritorio y mobile.
+El patrón para cualquier ventana sobre la pantalla: un formulario corto, una confirmación, una elección. En mobile se convierte en Hoja inferior. [10:2]
 
-## Escritorio: modal centrado
+## Anatomía · escritorio
 
-- Ancho de **440px**, centrado en la pantalla, sobre un velo de `ink` al 62%.
-- Fondo `papel`, `radius-2xl` (20px) y `sombra-panel`. Relleno de 28px arriba y 32px a los lados.
-- **Cabecera:** el título en `titulo-2` pintado con `tipo-2`, y debajo una bajada de una o dos líneas en `cuerpo` y `texto-2`. A la derecha, una X de 44px de zona táctil.
-- Entre la cabecera y el contenido, 24px. Entre los campos, 16px.
+- Ventana de 440 px, fondo blanco, radio 20, sombra elevada, padding 28 arriba y 32 a los lados y abajo. [10:2]
+- Título en Modal title (Editorial Today SemiBold 32/36), negro. [10:2] [1282:151]
+- Descripción en Geist Regular 15/20, negro al 75 %. [10:2]
+- Botón cerrar de 44×44, radio 12, Fantasma. [10:2] [158:218]
+- Acciones: botones de 52 px, radio 12 en el ejemplo de invitación («Copiar link», «Enviar por mail», «Enviar por WhatsApp», blancos con borde). [10:2]
+- Fondo de la pantalla: negro al 62 %. [10:2]
 
-## Mobile: hoja inferior
+## Hoja inferior · Mobile
 
-- Ancho completo de la pantalla, pegada abajo, con esquinas superiores de **24px**. **Nunca lleva línea de agarre arriba:** se cierra con la X (44px de zona táctil, arriba a la derecha) o tocando el velo.
-- Alto máximo de 780px. **La cabecera y las acciones no se mueven; lo que scrollea es el contenido.** Así las acciones siempre están a la vista.
-- El pie lleva las acciones, un `borde` arriba de 1px y 24px de margen inferior.
-- Los campos van en una sola columna.
+- Sube desde abajo, a todo el ancho, con radio de 24 px arriba; alto máximo 780 px; el contenido hace scroll. [10:128]
+- La opción elegida va en negro con tilde. [10:128]
 
-## Desplegable con búsqueda
+## Variantes de Comisiones
 
-- **Escritorio:** una lista flotante bajo el campo, a su mismo ancho, con una caja de búsqueda arriba y las opciones abajo. La opción resaltada va en `fondo-3` y en 700. La elegida lleva un tilde.
-- **Mobile:** el desplegable se convierte en una hoja propia con la búsqueda y la lista. Una lista flotante sobre el teclado no se puede tocar bien.
-- Un desplegable sin búsqueda (una lista corta y cerrada) se abre igual, pero sin la caja.
+- **Calculadora de comisiones**: estado inicial y con resultado proyectado. [1290:1758]
+- **Editar información bancaria**: modal en escritorio y hoja inferior en mobile, con selector de tipo de cuenta en negro. [1290:2042]
+- **Informativo**: explicaciones (fecha de cierre, fecha de depósito, información bancaria). [1290:1834]
 
-## Botones
+## Reglas
 
-- **Las acciones están desde el principio.** Si el modal termina en varias formas de salir (copiar el link, mandarlo por mail, mandarlo por WhatsApp), las tres se ven desde que se abre, deshabilitadas. No hay un paso intermedio de "crear" y después "elegir": el formulario y las acciones viven en la misma pantalla (04/11, "Crear invitación").
-- **Mientras falten datos** las acciones quedan en gris (`borde` de fondo y `texto-2` de texto), con `aria-disabled`. No llevan texto de ayuda: los asteriscos de los campos ya dicen qué falta (ver `CampoFormulario`). No cambian de color para avisar: cambian cuando se puede.
-- **Con los datos completos** la acción principal pasa a `tipo-2` ("Copiar link") y las alternativas a `papel` con `borde` de 1px, apiladas debajo y con el mismo alto. Una sola principal.
-- **Alto:** 52px en escritorio y 48px en mobile. En mobile, con el teclado abierto, bajan a 44px (el mínimo táctil) para que la hoja no quede aplastada.
-- **Una acción que se completó** pasa a un tilde con fondo `fondo-3` y un texto en pasado ("Link copiado", "Enviado a …"). Si es reversible, vuelve sola a los 2 segundos. El formulario no se cierra ni se reemplaza.
-- **Un vínculo de salida** va centrado y en `enlace`, sin botón. "Crear otra invitación" se quitó (04/11): la invitación se manda desde el mismo formulario.
+- Un solo botón principal por ventana. [135:116]
+- En mobile, siempre hoja inferior en lugar de modal centrado. [1282:143]
+- Los títulos de modal, hoja y login usan Modal title 32/36. [1282:151]
 
-## Estados
+## Accesibilidad
 
-- **Enfocado:** borde `tipo-4` y un anillo suave de `marca-1`.
-- **Inválido:** ver `CampoFormulario`. Borde y anillo en `error`, fondo `error-fondo`, ícono y mensaje.
-- **Cerrar:** la X, tocar el velo o la tecla Escape cierran el modal. Si hay datos cargados, no se cierra sin avisar (pendiente de definir).
+- `role="dialog"`, `aria-modal="true"`, `aria-labelledby` al título.
+- Foco atrapado; Esc y el fondo cierran; al cerrar, el foco vuelve al origen.
+- Cerrar con `aria-label` «Cerrar». [158:218]
+
+## Responsive
+
+Escritorio: modal centrado. Mobile: hoja inferior. [10:128]
+
+## Ejemplo
+
+```tsx
+export function Modal({ titulo, descripcion, onClose, children }: { titulo: string; descripcion?: string; onClose: () => void; children: React.ReactNode }) {
+  return (
+    <div className="ole-modal__fondo" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-titulo" className="ole-modal" onClick={(e) => e.stopPropagation()}>
+        <button type="button" aria-label="Cerrar" className="ole-boton ole-boton--fantasma ole-modal__cerrar" onClick={onClose}>✕</button>
+        <h2 id="modal-titulo">{titulo}</h2>
+        {descripcion && <p className="ole-modal__desc">{descripcion}</p>}
+        {children}
+      </div>
+    </div>
+  );
+}
+```
+
+```css
+.ole-modal__fondo { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.62); }
+.ole-modal { position: relative; width: 440px; max-width: calc(100% - 32px); padding: 28px 32px 32px;
+  background: var(--surface-base); border-radius: var(--radius-panel); box-shadow: var(--shadow-raised); }
+.ole-modal h2 { margin: 0 44px 8px 0; font: var(--type-modal-title); color: var(--text-primary); }
+.ole-modal__desc { margin: 0 0 var(--space-24); font: var(--type-body); color: var(--text-secondary); }
+.ole-modal__cerrar { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: var(--radius-fantasma-md); }
+@media (max-width: 767px) {
+  .ole-modal__fondo { place-items: end stretch; }
+  .ole-modal { width: 100%; max-width: none; max-height: min(780px, 92vh); overflow: auto; border-radius: 24px 24px 0 0; }
+}
+```
 
 ## Tokens
 
-`papel`, `borde`, `fondo-3`, `texto`, `texto-2`, `tipo-2`, `tipo-4`, `enlace`, `error`, `error-fondo`, `ink`, `marca-1`, `radius-md`, `radius-2xl`, `sombra-panel`, y los estilos `titulo-2`, `cuerpo`, `etiqueta` y `legal`.
+`--surface-base`, `--radius-panel`, `--radius-fantasma-md`, `--shadow-raised`, `--type-modal-title`, `--type-body`, `--text-secondary`.

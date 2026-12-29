@@ -1,24 +1,73 @@
 # ModuloAlta
 
-El módulo del alta en el Home, cerrado: la única superficie oscura de la pantalla y por eso lo primero que se mira.
+Fuente: Figma, Onboarding, **Hero de onboarding** [1148:3285] (Modules 10 [1148:3286]). Las propuestas de módulos de alta [1098:3718] son propuestas.
 
-## Las capas, de atrás hacia adelante
+El módulo de la Home que acompaña el alta del asesor: saludo, título, botón para empezar y el avance de «Tu alta». Reemplaza al módulo oscuro con vidrio del sistema anterior, que no tiene fuente en el Figma rebrandeado.
 
-1. `ink` plano.
-2. Un radial que lo levanta hacia la derecha: de `ink-alto` a `ink-medio` a `ink`.
-3. **La malla animada**, que ocupa el 70% derecho, donde no hay texto. Ver `movimiento.md`.
-4. Un velo que va de opaco a transparente de izquierda a derecha, para que el titular tenga contraste sin tapar la malla.
-5. Un orbe difuminado de `marca-1` abajo a la izquierda. Es lo que le da algo que refractar al vidrio.
-6. El contenido: saludo, titular, una línea, "Comenzar" y el **RielPasos**.
+## Anatomía · escritorio
+
+- Tarjeta blanca de 1128×298, radio 20, sombra editorial, con la spark. [1148:3285]
+- Volanta «HOLA, MARIANO» en `#0A5BC0`. [1148:3285]
+- Título en Editorial Today 44/48. [1148:3285]
+- «Comenzar»: Botón Principal · fondo oscuro, Mediano. [1148:3285]
+- Tarjeta «Tu alta» con «1 de 4», 4 segmentos de progreso y la lista de pasos. [1148:3285]
+
+## Mobile
+
+- Tarjeta de 358 px. [1148:3285]
+- Progreso en texto: «Paso 1 de 4 · Tus datos personales». [1148:3285]
+- «Comenzar» a ancho completo, 52 px. [1148:3285]
 
 ## Reglas
 
-- **Es el único titular de 40px de la pantalla** (`display`).
-- **El CTA es lima**, porque está sobre `ink`. Es el único lugar donde el lima es el botón principal.
-- **Se despliega en el mismo lugar**, sin abrir otra pantalla, y pasa a blanco: oscuro es Olé hablándote, blanco es vos trabajando. Al desplegarse se van el saludo, el CTA, la malla y el riel. El botón principal pasa a tinta.
-- Alto cerrado: unos 300px. Desplegado: unos 600. Lo de abajo baja, no desaparece.
-- En mobile la nav bar se esconde al desplegarse: es una tarea, no una sección.
+- La descripción del componente dice «Negro profundo, Editorial blanco» [1148:3285], pero el componente dibujado es blanco; manda lo dibujado.
+
+## Accesibilidad
+
+- El título es el `<h1>` de la Home.
+- El progreso con `role="progressbar"` o texto «1 de 4».
+
+## Responsive
+
+Ver escritorio y mobile. [1148:3285]
+
+## Ejemplo
+
+```tsx
+export function ModuloAlta({ nombre, titulo, paso, total, pasos }: { nombre: string; titulo: string; paso: number; total: number; pasos: string[] }) {
+  return (
+    <section className="ole-alta">
+      <div>
+        <span className="ole-alta__volanta">HOLA, {nombre.toUpperCase()}</span>
+        <h1>{titulo}</h1>
+        <button className="ole-boton ole-boton--principal-oscuro ole-boton--mediano">Comenzar</button>
+      </div>
+      <aside className="ole-alta__progreso" aria-label="Tu alta">
+        <header><strong>Tu alta</strong><span>{paso} de {total}</span></header>
+        <div className="ole-alta__segmentos" role="progressbar" aria-valuenow={paso} aria-valuemin={0} aria-valuemax={total}>
+          {Array.from({ length: total }, (_, i) => <span key={i} className={i < paso ? "hecho" : ""} />)}
+        </div>
+        <ol>{pasos.map((p) => <li key={p}>{p}</li>)}</ol>
+      </aside>
+    </section>
+  );
+}
+```
+
+```css
+.ole-alta { display: grid; grid-template-columns: 1fr auto; gap: var(--space-32); padding: var(--space-32);
+  background: var(--surface-base); border: 1px solid var(--border-default); border-radius: var(--radius-panel); box-shadow: var(--shadow-soft); }
+.ole-alta__volanta { font: var(--type-eyebrow); letter-spacing: .08em; color: var(--text-link); }
+.ole-alta h1 { margin: 8px 0 24px; font: 600 44px/48px var(--font-display); }
+.ole-alta__segmentos { display: flex; gap: 6px; margin: 12px 0; }
+.ole-alta__segmentos span { flex: 1; height: 6px; border-radius: 3px; background: var(--border-default); }
+.ole-alta__segmentos .hecho { background: var(--brand-indigo); }
+@media (max-width: 767px) {
+  .ole-alta { grid-template-columns: 1fr; padding: var(--space-24); }
+  .ole-alta .ole-boton { width: 100%; height: 52px; }
+}
+```
 
 ## Tokens
 
-`ink`, `ink-alto`, `ink-medio`, `marca-1`, `acento`, `sobre-acento`, `malla-linea`, `malla-punto`, `malla-hub`, `sombra-modulo`, `sombra-cta`, `radius-2xl`, y el estilo `display`.
+`--surface-base`, `--border-default`, `--text-link`, `--brand-indigo`, `--radius-panel`, `--shadow-soft`, `--font-display`.

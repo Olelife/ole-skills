@@ -43,3 +43,17 @@ Huecos del sistema, no del producto. Los pendientes de cada pantalla están en s
 **Las dos del Modo D comparten vestuario** (campera ocre sobre denim) porque la plantilla lo pide. Si van juntas, fijar un color distinto por imagen.
 
 **Falta regenerar** algunas del Modo D con la línea de casting y de clase.
+
+
+## Abierto después del rebranding Olé v1
+
+- **Editorial Today no está cargada en el repo** [75:226]. Mientras tanto los titulares van en Geist, y en los PDFs se usó Geist Serif. Falta definir cuándo se carga la fuente de marca.
+- **Hover del CTA negro:** Fundamentos define `action/cta-hover` → ciruela [75:151] y el PillButton Black pasa a ciruela en hover [93:142]; el componente Botón «Principal · fondo claro» pasa a `#2A2A2A` [615:12700]. La skill usa el valor del componente Botón para el portal y deja ciruela para las piezas de marca con PillButton.
+- **Sombras:** Fundamentos dice que el sistema no usa sombras de elevación [75:441], pero los componentes usan `Sombra suave` y `Sombra elevada`. Se usan solo donde el componente las tiene.
+- **Contraste del índigo:** la guía del PillButton marca que la etiqueta blanca sobre índigo da 3,21:1, debajo de AA [93:206]. El Botón «Principal · fondo oscuro» usa esa misma combinación.
+- **Volanta Light** negro 50 % da 3,98:1 [96:571] y el **copyright** blanco 45 % da 4,23:1 [96:770]. El Figma propone corregirlos, pero no los cambió.
+- **Anillo de error** `Olé v1/Foco error` sigue en `#B3213F` [101:50], el rojo anterior, mientras el error vigente es `#C41E56`.
+- **Small:** Fundamentos indica 14/19 [75:322] y el estilo `Olé v1/Small` 14/16.
+- **Tipos de input** [1098:750] y las secciones «Exploración» de Cards e Indicadores son propuestas, no componentes finales.
+- **Menú:** la guía de navegación no lista Reportes [53:20], pero el menú lateral actual lo incluye [1088:1717].
+- Los archivos de `components/` están reescritos contra el Figma. Quedan sin fuente en el Figma rebrandeado: las animaciones de ambiente (malla, pulso, lectura), el riel oscuro de pasos, el módulo oscuro del alta, el login sobre oscuro y la asignación de fotos por modo A–D.

@@ -167,6 +167,10 @@ def font_ok(value, email_file):
     if "var(--font-sans)" in lowered or "var(--text-" in lowered:
         return True
     if "plus jakarta sans" in lowered:
+        return False
+    if re.search(r"\bgeist\b|editorial today|geist mono", lowered):
+        return True
+    if "var(--font-display)" in lowered or "var(--font-mono)" in lowered or "var(--type-" in lowered:
         return True
     return email_file and "monospace" in lowered
 
@@ -202,10 +206,12 @@ def check_file(path, rel, base, status, email_only):
             value = font_value(match)
             if value and not font_ok(value, email_file):
                 errors.append(
-                    f"{rel}:{number}: font-family no usa Plus Jakarta Sans ni var(--font-sans) ({value})"
+                    f"{rel}:{number}: font-family no usa Geist, Editorial Today ni var(--font-sans) ({value})"
                 )
+        if re.search(r"plus jakarta sans", line, re.I) and FONT_RE.search(line):
+            errors.append(f"{rel}:{number}: Plus Jakarta Sans es anterior al rebranding. Usa Geist")
         if re.search(r"\boutfit\b", line, re.I):
-            errors.append(f"{rel}:{number}: Outfit quedó afuera. Usa Plus Jakarta Sans")
+            errors.append(f"{rel}:{number}: Outfit quedó afuera. Usa Geist")
         for match in VOSEO_RE.finditer(line):
             errors.append(
                 f"{rel}:{number}: voseo \"{match.group(0)}\". El copy de la interfaz usa tú"
@@ -256,24 +262,27 @@ def write_fixture(folder, name, text):
 
 def self_test():
     base, status, email_only = load_allowlists()
-    if "#d9ff96" not in base or "#b3213f" not in base:
-        raise SystemExit("self-test: tokens.css no cargó lima ni error")
-    if "#efeafb" not in status or "#7fb0ff" not in email_only:
-        raise SystemExit("self-test: faltan literales de estado o de correo")
+    if "#2c90ff" not in base or "#c41e56" not in base:
+        raise SystemExit("self-test: tokens.css no cargó índigo ni error")
+    # Tras el rebranding, los colores de estado y de correo están en tokens.css,
+    # así que status y email_only pueden quedar vacíos. Se verifica que los archivos carguen.
+    for name in ("components/Tabla.md", "components/SelectorVista.md", "components/EmailTransaccional.md"):
+        if not (skill_root() / "references").joinpath(name).read_text(encoding="utf-8").strip():
+            raise SystemExit("self-test: " + name + " está vacío")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(
             root,
             "ok.css",
-            "button{color:var(--acento,#d9ff96);font-family:var(--font-sans);"
+            "button{color:var(--action-indigo,#2c90ff);font-family:var(--font-sans);"
             "transition:opacity .2s}"
             "@media (prefers-reduced-motion:reduce){button{transition:none}}",
         )
-        write_fixture(root, "chip.tsx", "export const chip = { background: '#efeafb' }\n")
+        write_fixture(root, "chip.tsx", "export const chip = { background: '#f1ebf8' }\n")
         write_fixture(
             root,
             "email/otp.tsx",
-            "export const link = '#7fb0ff'\nfontFamily: \"Plus Jakarta Sans\", Helvetica, Arial\n",
+            "export const link = '#7fb0ff'\nfontFamily: \"Geist\", Helvetica, Arial\n",
         )
         write_fixture(
             root,

@@ -1,204 +1,214 @@
-:root, [data-theme="color"] {
-  --marca-1: #6776c3;
-  --marca-2: #98b2ac;
-  --acento: #d9ff96;
-  --sobre-acento: #0a0f18;
-  --marca-logo: #01172c;
-  --ink: #070b12;
-  --ink-sidebar: #0d1422;
-  --ink-bajo: #080d16;
-  --ink-medio: #0b1119;
-  --ink-alto: #141b2b;
-  --ink-hueco: #0a0c12;
-  --papel: #ffffff;
-  --borde: #dfe1ec;
-  --fondo-1: #e3e6f3;
-  --fondo-2: #eff3f1;
-  --fondo-3: #f9ffee;
-  --fondo-4: #ffffff;
-  --texto: #0a0e16;
-  --texto-2: #565b70;
-  --placeholder: #aaadb8;
-  --inerte-texto: #8c909f;
-  --volanta: #3f4a9e;
-  --enlace: #0565c5;
-  --foco: var(--tipo-4);
-  --error: #b3213f;
-  --error-fondo: #fcecef;
-  --tipo-1: #010508;
-  --tipo-2: #01172c;
-  --tipo-3: #033465;
-  --tipo-4: #0351a0;
-  --tipo-5: #0565c5;
-  --malla-linea: #8fa0e0;
-  --malla-punto: #bfc7e8;
-  --malla-hub: #d9ff96;
-  --velo-1: #04567d;
-  --velo-2: #271242;
-  --velo-3: #02b9a8;
-  --sombra: #18252c;
-  --sombra-tarjeta: 0 1px 3px rgba(24,37,44,0.05);
-  --sombra-panel: 0 14px 40px rgba(24,37,44,0.12);
-  --sombra-modulo: 0 10px 30px rgba(24,37,44,0.18);
-  --sombra-vidrio: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 32px rgba(0,0,0,0.45);
-  --sombra-cta: 0 10px 28px rgba(217,255,150,0.26);
-  --sombra-foco: 0 0 0 3px rgba(103,118,195,0.28);
-  --sombra-error: 0 0 0 1px #b3213f;
-}
-[data-theme="gris"] {
-  --marca-1: #7b7b7b;
-  --marca-2: #acacac;
-  --acento: #f2f2f2;
-  --sobre-acento: #0f0f0f;
-  --marca-logo: #181818;
-  --ink: #0b0b0b;
-  --ink-sidebar: #141414;
-  --ink-bajo: #0d0d0d;
-  --ink-medio: #111111;
-  --ink-alto: #1b1b1b;
-  --ink-hueco: #0c0c0c;
-  --papel: #ffffff;
-  --borde: #e1e1e1;
-  --fondo-1: #e6e6e6;
-  --fondo-2: #f2f2f2;
-  --fondo-3: #fdfdfd;
-  --fondo-4: #ffffff;
-  --texto: #0e0e0e;
-  --texto-2: #5c5c5c;
-  --placeholder: #adadad;
-  --inerte-texto: #8f8f8f;
-  --volanta: #525252;
-  --enlace: #666666;
-  --foco: var(--tipo-4);
-  --error: #5d5d5d;
-  --error-fondo: #f0f0f0;
-  --tipo-1: #040404;
-  --tipo-2: #161616;
-  --tipo-3: #343434;
-  --tipo-4: #525252;
-  --tipo-5: #666666;
-  --malla-linea: #a2a2a2;
-  --malla-punto: #c8c8c8;
-  --malla-hub: #f2f2f2;
-  --velo-1: #515151;
-  --velo-2: #1d1d1d;
-  --velo-3: #a5a5a5;
-  --sombra: #232323;
-  --sombra-cta: 0 10px 28px rgba(242,242,242,0.26);
-  --sombra-foco: 0 0 0 3px rgba(123,123,123,0.28);
-  --sombra-error: 0 0 0 1px #5d5d5d;
-}
+/*
+  Olé Life · Sistema de diseño 2027 · rebranding «Olé v1» (diciembre 2026)
+  Fuente: Figma «Olé Life New Design System 2027» (GAJ4L2QX88FOk5fQSaioNp).
+  Cada bloque cita el nodo de donde sale el valor.
+  Los nombres con prefijo de Figma (brand, surface, text, action, ui...) son los tokens vigentes.
+  Los nombres anteriores al rebranding quedan como alias al final, solo para no romper código existente.
+*/
+
 :root {
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 26px;
-  --space-7: 32px;
-  --space-8: 40px;
-  --space-9: 52px;
-  --radius-sm: 10px;
-  --radius-md: 12px;
+  /* ---- Primitivas de marca · Fundamentos 02 Color [75:10] ---- */
+  --brand-indigo: #2c90ff;   /* spark, fondos de cierre */
+  --brand-plum: #2c104d;     /* ciruela: fondos profundos, footer */
+  --brand-lilac: #ba9fdc;    /* lila: producto Vida */
+  --brand-mint: #6ff4ae;     /* menta: producto Ahorro */
+  --brand-sand: #f6f6f3;     /* arena: fondo de sección */
+  --brand-stone: #e0e1dc;    /* piedra: bordes, bloques de cifras */
+  --brand-black: #000000;
+  --brand-white: #ffffff;
+  /* Primitivas que aparecen en componentes y reglas, sin muestra propia en Fundamentos */
+  --brand-indigo-dark: #1e78e0;  /* hover Indigo del PillButton [93:151] */
+  --brand-indigo-tint: #e8f3ff;  /* hover Outline Indigo; ítem activo del menú [93:156] [53:32] */
+  --brand-plum-light: #53268f;   /* hover Ciruela del PillButton [93:159] */
+  --brand-plum-tint: #f1ebf8;    /* hover Outline Ciruela; badge En cotización [93:162] [20:126] */
+  --brand-deep-indigo: #1a0830;  /* fondo oscuro citado en Reglas de uso [1282:182] */
+  --brand-deep-alt: #1e1330;     /* fondo oscuro citado en Reglas de uso [1282:182] */
+
+  /* ---- Colores de UI web · Fundamentos [136:180] ---- */
+  --ui-error: #c41e56;          /* ui/raspberry · 5,7:1 sobre blanco */
+  --ui-error-bg: #fdeef3;       /* ui/raspberry-tint */
+  --ui-error-text: #9e1543;     /* ui/raspberry-ink · 7,1:1 sobre tinte */
+  --ui-warning: #f5a300;        /* ui/amber · íconos y bordes, no texto */
+  --ui-warning-bg: #fff6dd;
+  --ui-warning-text: #7a4a00;   /* 6,9:1 sobre tinte */
+  --ui-success: #6ff4ae;        /* success/500 · bordes y acentos */
+  --ui-success-bg: #eefef5;     /* success/50 */
+  --ui-success-text: #0c6e3c;   /* success/700 · 6,1:1 sobre tinte */
+  --ui-info: #2c90ff;           /* info/500 */
+  --ui-info-bg: #e6f2ff;        /* info/50 */
+  --ui-info-text: #1b5ca7;      /* info/700 · texto informativo y enlaces */
+  /* Tonos usados por componentes, fuera de la muestra de Fundamentos */
+  --ui-success-border: #4aab87; /* borde del campo Válido [163:113]; ícono de éxito del Toast [7:65] */
+  --ui-success-icon: #3c9171;   /* check e ícono de éxito en campos [163:118] */
+  --ui-error-icon-toast: #d4234b; /* círculo de error del Toast [7:77] */
+  --ui-link: #0a5bc0;           /* text/link: activo de la barra mobile, links de texto [1282:127] [615:13432] */
+  --ui-indigo-ink: #1b5ca7;     /* brand/indigo-ink: texto del ítem activo del menú [53:32] */
+  --ui-depositado-bg: #e7fdf1;  /* badge Depositado [1282:89] */
+  --ui-depositado-check: #16a34a;
+
+  /* ---- Texto · Fundamentos [75:63] · negro o blanco con opacidad, sin grises propios ---- */
+  --text-primary: #000000;
+  --text-secondary: rgba(0, 0, 0, 0.75);
+  --text-body: rgba(0, 0, 0, 0.70);
+  --text-tertiary: rgba(0, 0, 0, 0.60);
+  --text-eyebrow: rgba(0, 0, 0, 0.50);  /* volanta Light; 3,98:1, ver observación de contraste */
+  --text-inverse: #ffffff;
+  --text-inverse-secondary: rgba(255, 255, 255, 0.75);
+  --text-inverse-body: rgba(255, 255, 255, 0.70);
+  --text-inverse-tertiary: rgba(255, 255, 255, 0.45); /* copyright; 4,23:1 sobre ciruela */
+  --text-link: var(--ui-link);
+
+  /* ---- Capa semántica · Fundamentos [75:95] · los componentes usan estos nombres ---- */
+  --surface-base: var(--brand-white);
+  --surface-section: var(--brand-sand);
+  --surface-block: var(--brand-stone);
+  --surface-brand: var(--brand-indigo);
+  --surface-deep: var(--brand-plum);
+  --surface-deep-black: var(--brand-black);
+  --product-vida: var(--brand-lilac);
+  --product-ahorro: var(--brand-mint);
+  --product-retiro: var(--brand-plum);
+  --action-cta: var(--brand-black);
+  --action-cta-text: var(--brand-white);
+  --action-cta-hover: var(--brand-plum);     /* hover del PillButton Black [93:142] */
+  --action-cta-inverse: var(--brand-white);
+  --action-indigo: var(--brand-indigo);
+  --action-indigo-hover: #1a7ae6;            /* hover del Botón Principal fondo oscuro [615:10776] */
+  --action-indigo-text: var(--brand-white);
+  --action-indigo-tint: var(--brand-indigo-tint);
+  --icon-spark: var(--brand-indigo);
+  --border-default: var(--brand-stone);
+  --border-strong: var(--brand-black);
+  --border-focus: var(--brand-indigo);       /* foco índigo [165:87] */
+
+  /* ---- Tipografía · Fundamentos 03 [75:222] y estilos Olé v1 ---- */
+  --font-display: "Editorial Today", "Geist", Georgia, serif; /* titulares y caption; hoy no está cargada en el repo [75:226] */
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;        /* OTP [239:4295] */
+
+  --type-title: 400 150px/150px var(--font-display);        /* −3% */
+  --type-h1: 400 100px/108px var(--font-display);           /* −3% */
+  --type-h2: 400 75px/68px var(--font-display);             /* −3% */
+  --type-h3: 400 60px/65px var(--font-display);             /* −3% */
+  --type-modal-title: 600 32px/36px var(--font-display);    /* −2% · modal, hoja inferior y login [188:2739] */
+  --type-caption: 400 20px/28px var(--font-display);
+  --type-h4: 400 36px/44px var(--font-sans);                /* −3% */
+  --type-section: 400 44px/44px var(--font-sans);           /* −3% */
+  --type-paragraph: 400 24px/32px var(--font-sans);         /* −2% */
+  --type-card-title: 400 34px/40px var(--font-sans);
+  --type-title-m: 400 30px/36px var(--font-sans);           /* −2% [101:46] */
+  --type-quote: 400 30px/38px var(--font-sans);
+  --type-title-s: 400 26px/32px var(--font-sans);           /* −2% */
+  --type-title-s-medium: 500 26px/32px var(--font-sans);    /* −2% · tarjeta del tour [194:42] */
+  --type-cta: 500 20px/24px var(--font-sans);
+  --type-body: 400 15px/20px var(--font-sans);
+  --type-body-medium: 500 15px/20px var(--font-sans);
+  --type-small: 400 14px/16px var(--font-sans);
+  --type-label: 500 12px/16px var(--font-sans);
+  --type-helper: 400 12px/16px var(--font-sans);            /* [138:16] */
+  --type-eyebrow: 500 12px/16px var(--font-sans);           /* +8% · MAYÚSCULAS */
+  --type-otp: 600 40px/48px var(--font-mono);               /* tracking 12px */
+
+  --tracking-display: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-eyebrow: 0.08em;
+  --tracking-otp: 12px;
+
+  /* ---- Forma y espaciado · Fundamentos 04 [75:340] ---- */
+  --radius-panel: 20px;   /* columnas y secciones */
+  --radius-card: 18px;    /* ProductCard */
+  --radius-block: 16px;   /* fotos, StatBlock, campos, toast */
+  --radius-pill: 999px;   /* botones y círculos */
+  --radius-fantasma-md: 12px; /* Botón Fantasma Grande y Mediano [154:274] */
+  --radius-fantasma-sm: 10px; /* Botón Fantasma Chico [154:290] */
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --button-lg-pad-x: 30px;
+
+  /* Grilla de escritorio sobre lienzo de 1920 [75:412] */
+  --grid-columns: 12;
+  --grid-column: 118px;
+  --grid-gutter: 24px;
+  --grid-margin: 120px;
+
+  /* ---- Efectos · estilos Olé v1 ---- */
+  --effect-chip-hairline: inset 0 0 0 1px rgba(0, 0, 0, 0.06);          /* [69:71] único efecto de Fundamentos [75:441] */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.12);                         /* Olé v1/Sombra suave [101:47] */
+  --shadow-raised: 0 16px 40px rgba(0, 0, 0, 0.12);                     /* Olé v1/Sombra elevada [101:48] */
+  --shadow-editorial: 0 1px 3px rgba(15, 23, 42, 0.04), 0 12px 32px -6px rgba(15, 23, 42, 0.07); /* [1155:1840] */
+  --shadow-text-on-photo: 0 1px 10px rgba(10, 15, 23, 0.55);            /* [182:189] */
+  --focus-ring: 0 0 0 3px rgba(44, 144, 255, 0.35);                     /* Olé v1/Foco [101:49] */
+  --focus-ring-error: 0 0 0 1px #b3213f;                                /* Olé v1/Foco error [101:50] · ver decisiones abiertas */
+}
+
+/* ---------------------------------------------------------------------------
+   Alias anteriores al rebranding. No usarlos en pantallas nuevas.
+   Apuntan al token vigente más cercano para que el código viejo no quede sin valor.
+   El tema gris anterior [data-theme="gris"] ya no existe en el Figma.
+--------------------------------------------------------------------------- */
+:root {
+  --marca-1: var(--brand-indigo);
+  --marca-2: var(--brand-lilac);
+  --acento: var(--brand-mint);
+  --sobre-acento: var(--brand-black);
+  --marca-logo: var(--text-primary);
+  --ink: var(--surface-deep-black);
+  --ink-sidebar: var(--surface-base);
+  --ink-bajo: var(--surface-deep-black);
+  --ink-medio: var(--surface-deep-black);
+  --ink-alto: var(--surface-deep);
+  --ink-hueco: var(--surface-deep-black);
+  --papel: var(--surface-base);
+  --borde: var(--border-default);
+  --fondo-1: var(--surface-section);
+  --fondo-2: var(--surface-section);
+  --fondo-3: var(--surface-section);
+  --fondo-4: var(--surface-base);
+  --texto: var(--text-primary);
+  --texto-2: var(--text-tertiary);
+  --placeholder: var(--text-eyebrow);
+  --inerte-texto: var(--text-eyebrow);
+  --volanta: var(--text-eyebrow);
+  --enlace: var(--text-link);
+  --foco: var(--border-focus);
+  --error: var(--ui-error);
+  --error-fondo: var(--ui-error-bg);
+  --tipo-1: var(--text-primary);
+  --tipo-2: var(--text-primary);
+  --tipo-3: var(--brand-plum);
+  --tipo-4: var(--ui-info-text);
+  --tipo-5: var(--ui-link);
+  --sombra-tarjeta: var(--shadow-soft);
+  --sombra-panel: var(--shadow-raised);
+  --sombra-modulo: var(--shadow-raised);
+  --sombra-foco: var(--focus-ring);
+  --sombra-error: var(--focus-ring-error);
+  /* Los --space-1 … --space-9 anteriores (4, 8, 12, 16, 20, 26, 32, 40, 52) no se conservan como alias:
+     --space-4 y --space-8 ahora son los tokens nuevos de 4 px y 8 px. Equivalencias:
+     space-1→space-4, space-2→space-8, space-3→space-12, space-4→space-16, space-5→20px,
+     space-6→24px (space-24), space-7→space-32, space-8→space-40, space-9→52px. */
+  --radius-sm: var(--radius-fantasma-sm);
+  --radius-md: var(--radius-fantasma-md);
   --radius-lg: 14px;
-  --radius-xl: 17px;
-  --radius-2xl: 20px;
-  --radius-full: 999px;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --text-display: 700 40px/1.04 var(--font-sans);
-  --text-titulo-1: 700 30px/1.14 var(--font-sans);
-  --text-titulo-2: 700 26px/1.12 var(--font-sans);
-  --text-titulo-3: 700 20px/1.2 var(--font-sans);
-  --text-titulo-4: 700 16px/1.25 var(--font-sans);
-  --text-cuerpo: 400 14.5px/1.55 var(--font-sans);
-  --text-cuerpo-chico: 400 13px/1.45 var(--font-sans);
-  --text-dato: 700 14px/1.3 var(--font-sans);
-  --text-etiqueta: 600 12px/1.4 var(--font-sans);
-  --text-legal: 400 11.5px/1.5 var(--font-sans);
-  --text-volanta: 700 10.5px/1 var(--font-sans);
-  --text-volanta-chica: 700 10px/1 var(--font-sans);
-}
-.display {
-  font-family: var(--font-sans);
-  font-size: 40px;
-  line-height: 1.04;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.titulo-1 {
-  font-family: var(--font-sans);
-  font-size: 30px;
-  line-height: 1.14;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-}
-.titulo-2 {
-  font-family: var(--font-sans);
-  font-size: 26px;
-  line-height: 1.12;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.titulo-3 {
-  font-family: var(--font-sans);
-  font-size: 20px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.titulo-4 {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.cuerpo {
-  font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.55;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.cuerpo-chico {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 1.45;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.dato {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-.etiqueta {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 1.4;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-.legal {
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  line-height: 1.5;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.volanta {
-  font-family: var(--font-sans);
-  font-size: 10.5px;
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-.volanta-chica {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  --radius-xl: var(--radius-card);
+  --radius-2xl: var(--radius-panel);
+  --radius-full: var(--radius-pill);
+  --text-display: var(--type-h4);
+  --text-titulo-1: var(--type-title-m);
+  --text-titulo-2: var(--type-title-s);
+  --text-titulo-3: var(--type-cta);
+  --text-titulo-4: var(--type-body-medium);
+  --text-cuerpo: var(--type-body);
+  --text-cuerpo-chico: var(--type-small);
+  --text-dato: var(--type-body-medium);
+  --text-etiqueta: var(--type-label);
+  --text-legal: var(--type-helper);
+  --text-volanta: var(--type-eyebrow);
+  --text-volanta-chica: var(--type-eyebrow);
 }

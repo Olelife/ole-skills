@@ -1,32 +1,78 @@
 # TarjetaCobertura
 
-Una cobertura adicional en el paso "Coberturas adicionales": se agrega o se quita tocando la tarjeta, y la prima se recalcula al instante.
+Fuente: Figma, Cotizador · 05 Cobertura: **Tarjeta de cobertura** [40:414], **Opción de plan** [40:283] y **Opción de valor asegurado** [40:296].
 
-Está dibujado en el canvas de "New Onboarding flow — Petra": páginas "[Handoff] Mi Cartera" (frames "Cotizador · escritorio" y sus estados) y "[Handoff] Cotizador cliente".
+La tarjeta de una cobertura adicional del cotizador, que se agrega o se quita y, según la cobertura, abre opciones de tipo, plan y valor asegurado.
+
+## Anatomía
+
+- Tarjeta con radio 18, padding 16. [40:414]
+- Ícono de la cobertura, nombre Geist Medium 16/22, descripción y prima. [40:414]
+- Control a la derecha: píldora «Incluida» o casilla de selección. [40:414]
 
 ## Estados
 
-| Estado | Cómo se ve |
+| Estado | Aspecto |
 |---|---|
-| Incluida | Fondo `acento` muy suave y borde lima. Candado abierto a la izquierda y chip "Incluida" con tilde a la derecha. No se puede quitar. |
-| Bloqueada por condición | Fondo `fondo-2`, título atenuado y candado cerrado. El texto explica cómo desbloquearla (p. ej. "Agrega Devolución de prima y Protección contra enfermedades críticas y cáncer para desbloquear esta cobertura sin costo adicional."). |
-| Para agregar | Fondo `papel`, borde `borde`, casilla vacía de 22px. A la derecha el precio "Desde +US$ 4 / mes". |
-| Agregada | Borde `tipo-2` de 2px, casilla marcada `tipo-2` con tilde y precio "+US$ 4 / mes" en 18px 800. |
-| Agregada con opciones | Se abre un cuerpo separado por una línea `borde` con las opciones de la cobertura (ver abajo). |
-| No disponible | Como "Para agregar", atenuada, con la casilla punteada y el motivo (p. ej. "Selecciona una cobertura principal mayor a US$ 300,000 para desbloquear esta cobertura."). |
+| Incluida | fondo `#EEFEF5`, borde `#4AAB87`, píldora «Incluida» en índigo [40:414] |
+| Agregada | fondo blanco, borde negro de 2 px, casilla negra con tilde [40:414] |
+| Disponible | fondo blanco, borde `#E0E1DC`, casilla vacía [40:414] |
+| Agregada con opciones | como Agregada, y debajo las opciones de tipo, plan y valor asegurado [40:414] |
+| Bloqueada | fondo `#F6F6F3`, texto que explica qué falta: «Selecciona una cobertura principal mayor a US$ 300,000…» [40:414] |
 
-## Opciones dentro de la tarjeta
+## Opciones dentro de la cobertura
 
-- **Tipo / plan:** grilla de dos columnas de opciones (`z-opt`) sobre un riel `fondo-1`; la elegida con fondo `tipo-2` y texto blanco. Cada opción puede llevar una línea secundaria ("Para el asegurado principal, cónyuge e hijos").
-- **Valor asegurado:** lista de opciones de 60px con círculo de selección, monto en 17px 700 y precio a la derecha; la elegida con borde `tipo-2` de 2px, fondo `acento` suave y círculo relleno.
-- **Datos:** campos (`CampoMonto`) cuando la cobertura los necesita, como el ingreso anual. Si el dato no califica, una alerta `error` reemplaza las opciones.
+- **Opción de plan** (tipo de cobertura, tipo de plan): van de a dos en un riel `#F6F6F3` al 55 % con 6 px de padding; la elegida es negra con texto blanco. [40:283]
+- **Opción de valor asegurado**: fila de 64 px, radio 16, marca redonda a la izquierda, valor 18/700 y la prima a la derecha 18/800. Elegida: borde negro de 2 px y marca negra con tilde. [40:296] La descripción dice «fondo acento al 22 %»; el componente rebrandeado usa el borde negro como marca de selección.
 
 ## Reglas
 
-- El ícono ⓘ junto al título abre un `Modal` con la descripción de la cobertura y no cambia la selección.
-- Toda la cabecera de la tarjeta es el área de toque.
-- El precio siempre se muestra por mes en las tarjetas; el resumen lo muestra en la frecuencia elegida.
+- Una cobertura incluida no se puede quitar.
+- Una cobertura bloqueada dice qué hay que hacer para desbloquearla.
 
 ## Accesibilidad
 
-Cabecera como `button` con `aria-pressed`; en "No disponible", `aria-disabled="true"`. Las opciones son `button` con `aria-pressed`.
+- La casilla es un `checkbox` con el nombre de la cobertura.
+- La cobertura bloqueada lleva `aria-disabled` y su explicación asociada.
+- Las opciones de valor asegurado forman un `radiogroup`.
+
+## Responsive
+
+En mobile las tarjetas se apilan a ancho completo; las opciones de plan siguen de a dos.
+
+## Ejemplo
+
+```tsx
+export function TarjetaCobertura({ nombre, descripcion, prima, estado, motivo }: {
+  nombre: string; descripcion: string; prima?: string;
+  estado: "incluida" | "agregada" | "disponible" | "bloqueada"; motivo?: string;
+}) {
+  return (
+    <article className={`ole-cobertura ole-cobertura--${estado}`}>
+      <div>
+        <h4>{nombre}</h4>
+        <p>{estado === "bloqueada" ? motivo : descripcion}</p>
+      </div>
+      {estado === "incluida" ? <span className="ole-cobertura__pill">Incluida</span> : (
+        <input type="checkbox" aria-label={nombre} checked={estado === "agregada"} disabled={estado === "bloqueada"} readOnly />
+      )}
+      {prima && estado !== "bloqueada" && <span className="ole-cobertura__prima">{prima}</span>}
+    </article>
+  );
+}
+```
+
+```css
+.ole-cobertura { display: flex; gap: var(--space-12); align-items: flex-start; padding: var(--space-16);
+  border-radius: var(--radius-card); background: var(--surface-base); border: 1px solid var(--border-default); }
+.ole-cobertura--incluida { background: var(--ui-success-bg); border-color: var(--ui-success-border); }
+.ole-cobertura--agregada { border: 2px solid var(--brand-black); }
+.ole-cobertura--bloqueada { background: var(--surface-section); color: var(--text-secondary); }
+.ole-cobertura__pill { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--action-indigo); color: var(--action-indigo-text); font: var(--type-label); }
+.ole-cobertura h4 { margin: 0; font: 500 16px/22px var(--font-sans); }
+.ole-cobertura p { margin: 4px 0 0; font: var(--type-small); }
+```
+
+## Tokens
+
+`--surface-base`, `--surface-section`, `--border-default`, `--brand-black`, `--ui-success-bg`, `--ui-success-border`, `--action-indigo`, `--radius-card`, `--radius-pill`.

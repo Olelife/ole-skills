@@ -1,21 +1,65 @@
 # RielPasos
 
-Los cuatro pasos del alta en un panel de vidrio sobre la superficie oscura, con el paso en curso en lima.
+Fuente: Figma, Forms · 08 Primitivos, **Stepper** [579:478]; Hero de onboarding, lista de pasos [1148:3285]. El componente «Paso» [7:102] del riel oscuro con lima es anterior al rebranding.
 
-## Cómo se arma
+El indicador de los pasos de un flujo, por ejemplo el alta del asesor.
 
-- **Un panel de vidrio**: `backdrop-filter` de 22px de blur y 180% de saturación, un borde de 1px de gradiente por fuera (de blanco al 42% a blanco al 4%) y una luz interior arriba. Radio `radius-xl`.
-- **Una línea vertical** de 2px que une los círculos, de `marca-1` a `marca-2` a `acento`: el mismo recorrido del logo.
-- **El paso en curso** lleva el círculo en `acento` con un halo del mismo color al 16%. Los demás, un círculo vacío con borde blanco al 40% sobre `ink-hueco`.
-- **El tercer paso** lleva una segunda línea ("Aquí ves cuánto cobras por cada producto") porque es el único cuyo título solo no alcanza.
+## Anatomía
+
+- Círculo de paso con número o tilde, conector de 40×2 px entre pasos y título del paso. [579:478]
+
+## Estados
+
+| Estado | Aspecto |
+|---|---|
+| Completado | círculo `#4AAB87` con tilde blanco [579:478] |
+| Actual | círculo índigo `#2C90FF` con número blanco [579:478] |
+| Pendiente | círculo blanco con borde negro [579:478] |
 
 ## Reglas
 
-- **El vidrio necesita algo que refractar.** Sobre `ink` plano es invisible. El orbe difuminado de `marca-1` que va detrás no es decoración.
-- Son cuatro pasos y el número está escrito en el titular del módulo ("Estás a cuatro pasos"). Agregar uno obliga a reescribir el titular.
-- **Solo vive en el módulo cerrado.** Al desplegarse se va: en la pantalla de verificación pedía leer títulos de pasos que todavía no se pueden tocar.
-- En mobile el riel se acuesta: los cuatro pasos en horizontal, con etiquetas de 10,5px, que es el piso legible.
+- El riel oscuro con círculos lima del sistema anterior no tiene fuente en el Figma rebrandeado: se usa el Stepper claro.
+- En la Home, el avance del alta se muestra dentro del Hero de onboarding (`ModuloAlta.md`). [1148:3285]
+
+## Accesibilidad
+
+- `<ol aria-label="Pasos">`; el paso actual con `aria-current="step"`.
+- El estado de cada paso en texto oculto.
+
+## Responsive
+
+En mobile el riel se acuesta o se resume en «Paso 1 de 4 · Tus datos personales». [1148:3285]
+
+## Ejemplo
+
+```tsx
+export function RielPasos({ pasos, actual }: { pasos: string[]; actual: number }) {
+  return (
+    <ol className="ole-riel" aria-label="Pasos">
+      {pasos.map((p, i) => {
+        const estado = i + 1 < actual ? "completado" : i + 1 === actual ? "actual" : "pendiente";
+        return (
+          <li key={p} className={`ole-riel__paso ole-riel__paso--${estado}`} aria-current={estado === "actual" ? "step" : undefined}>
+            <span className="ole-riel__circulo">{estado === "completado" ? "✓" : i + 1}</span>
+            <span>{p}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+```
+
+```css
+.ole-riel { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-8); }
+.ole-riel__paso { display: flex; align-items: center; gap: var(--space-8); font: var(--type-small); }
+.ole-riel__paso:not(:last-child)::after { content: ""; width: 40px; height: 2px; background: var(--border-default); }
+.ole-riel__circulo { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-base); border: 1px solid var(--brand-black); }
+.ole-riel__paso--completado .ole-riel__circulo { background: var(--ui-success-border); border: 0; color: var(--brand-white); }
+.ole-riel__paso--actual .ole-riel__circulo { background: var(--brand-indigo); border: 0; color: var(--brand-white); }
+@media (max-width: 767px) { .ole-riel { flex-direction: row; overflow-x: auto; } }
+```
 
 ## Tokens
 
-`ink`, `ink-hueco`, `marca-1`, `marca-2`, `acento`, `sobre-acento`, `sombra-vidrio`, `radius-xl`.
+`--surface-base`, `--border-default`, `--brand-black`, `--brand-indigo`, `--ui-success-border`, `--brand-white`.

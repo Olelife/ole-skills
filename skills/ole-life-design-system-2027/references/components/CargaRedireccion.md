@@ -1,18 +1,54 @@
 # CargaRedireccion
 
-La ventana de espera que aparece al tocar "Iniciar solicitud" o "Iniciar solicitud por chat" mientras se abre el destino.
+Fuente: Figma, Cotizador · 08 Edición y carga, **Carga de redirección** [42:32].
 
-Está dibujado en el canvas de "New Onboarding flow — Petra": páginas "[Handoff] Mi Cartera" (frames "Cotizador · escritorio" y sus estados) y "[Handoff] Cotizador cliente".
+La pantalla de espera mientras el sistema lleva a la persona de la cotización a la solicitud.
 
 ## Anatomía
 
-- Velo `ink` al 62% y tarjeta centrada de 440px (también centrada en mobile), radio 20px, padding 36 / 32 / 28px, contenido centrado.
-- Spinner de 56px: anillo `fondo-1` de 4px con el tramo superior `tipo-2` y el derecho lima, girando en 0,9s (2,4s con movimiento reducido).
-- Título en 22px 700: "Te estamos llevando a la solicitud" o "Te estamos llevando al chat".
-- Texto en 14,5px `texto-2`: "Precargamos los datos de tu cotización para que solo completes lo que falta." o "Un asesor de Olé Life te acompañará para completar tu solicitud."
-- Recuadro `fondo-2` con el número de cotización y la prima.
+- Tarjeta de 440 px, radio 20, fondo blanco, sombra elevada. [42:32]
+- Spinner de 56 px: aro `#E0E1DC` con arcos negro e índigo. [42:32]
+- Título «Te estamos llevando a la solicitud». [42:32]
+- Chip de contexto en arena `#F6F6F3` con el número de cotización. [42:32]
 
 ## Reglas
 
-- No tiene botón de cerrar: dura lo que tarde en abrir el destino.
-- `role="alertdialog"` con título y descripción enlazados.
+- No lleva botones: la pantalla avanza sola.
+- El texto dice a dónde se va.
+
+## Accesibilidad
+
+- `role="status"` con `aria-live="polite"`.
+- Con movimiento reducido, el spinner queda quieto y el texto se mantiene.
+
+## Responsive
+
+En mobile la tarjeta ocupa el ancho con 16 px de margen.
+
+## Ejemplo
+
+```tsx
+export function CargaRedireccion({ contexto }: { contexto: string }) {
+  return (
+    <div className="ole-carga" role="status" aria-live="polite">
+      <span className="ole-carga__spinner" aria-hidden="true" />
+      <p className="ole-carga__titulo">Te estamos llevando a la solicitud</p>
+      <span className="ole-carga__contexto">{contexto}</span>
+    </div>
+  );
+}
+```
+
+```css
+.ole-carga { width: 440px; max-width: calc(100% - 32px); padding: var(--space-32); display: grid; justify-items: center; gap: var(--space-16);
+  background: var(--surface-base); border-radius: var(--radius-panel); box-shadow: var(--shadow-raised); }
+.ole-carga__spinner { width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--border-default);
+  border-top-color: var(--brand-black); border-right-color: var(--brand-indigo); animation: ole-girar 900ms linear infinite; }
+.ole-carga__titulo { margin: 0; font: 500 18px/24px var(--font-sans); }
+.ole-carga__contexto { padding: 4px 12px; border-radius: var(--radius-pill); background: var(--surface-section); font: var(--type-label); }
+@media (prefers-reduced-motion: reduce) { .ole-carga__spinner { animation: none; } }
+```
+
+## Tokens
+
+`--surface-base`, `--surface-section`, `--border-default`, `--brand-black`, `--brand-indigo`, `--radius-panel`, `--radius-pill`, `--shadow-raised`.

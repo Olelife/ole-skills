@@ -1,18 +1,55 @@
 # BarraEdicion
 
-Avisa que la cotización está en modo edición y concentra las acciones para salir de él. Aparece arriba de los bloques al tocar "Editar cotización" y se repite como pie al final.
+Fuente: Figma, Cotizador · 08 Edición y carga, **Barra de edición** [42:19].
 
-Está dibujado en el canvas de "New Onboarding flow — Petra": páginas "[Handoff] Mi Cartera" (frames "Cotizador · escritorio" y sus estados) y "[Handoff] Cotizador cliente".
+La barra que avisa que la persona está editando su cotización y ofrece cancelar o guardar.
 
 ## Anatomía
 
-- Barra `tipo-2`, radio 18px, padding 14 / 16 / 14 / 18px, pegajosa a 12px del borde superior.
-- Ícono de lápiz en círculo de 36px (blanco al 10%, trazo `acento`), "Estás editando tu cotización" en 14,5px 700 blanco y "Ajusta lo que necesites. Tu prima se recalcula al instante." en 12,5px blanco al 72%.
-- A la derecha: "Cancelar" (borde blanco al 30%, texto blanco) y "Guardar cambios" (fondo `acento`, texto `ink`), de 42px.
-- En mobile los botones bajan a una segunda fila y se reparten el ancho.
+- Barra negra, radio 18, con sombra elevada. [42:19]
+- Texto «Estás editando tu cotización», Geist Medium 14/19, blanco. [42:19]
+- «Cancelar»: botón con borde blanco y texto blanco. [42:19]
+- «Guardar cambios»: Botón Principal · fondo oscuro, índigo. [42:19]
 
 ## Reglas
 
-- "Guardar cambios" valida los tres bloques; si algo falla, se queda en edición y marca el error en el campo.
-- "Cancelar" descarta todo lo cambiado desde que se entró en edición.
-- Mientras está visible, las acciones del `ResumenPrima` quedan deshabilitadas.
+- Aparece solo mientras hay una edición en curso.
+- «Cancelar» descarta los cambios; «Guardar cambios» los aplica.
+
+## Accesibilidad
+
+- `role="status"` para anunciar el modo edición.
+- Los botones con su texto visible.
+
+## Responsive
+
+En mobile la barra ocupa el ancho con 16 px de margen; el texto y los botones pueden apilarse.
+
+## Ejemplo
+
+```tsx
+export function BarraEdicion({ onCancelar, onGuardar }: { onCancelar: () => void; onGuardar: () => void }) {
+  return (
+    <div className="ole-barra-edicion" role="status">
+      <span>Estás editando tu cotización</span>
+      <div className="ole-barra-edicion__acciones">
+        <button className="ole-barra-edicion__cancelar" onClick={onCancelar}>Cancelar</button>
+        <button className="ole-boton ole-boton--principal-oscuro ole-boton--chico" onClick={onGuardar}>Guardar cambios</button>
+      </div>
+    </div>
+  );
+}
+```
+
+```css
+.ole-barra-edicion { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16);
+  padding: 10px 12px 10px 20px; border-radius: var(--radius-card); background: var(--surface-deep-black);
+  color: var(--text-inverse); box-shadow: var(--shadow-raised); font: 500 14px/19px var(--font-sans); }
+.ole-barra-edicion__acciones { display: flex; gap: var(--space-8); }
+.ole-barra-edicion__cancelar { height: 38px; padding: 0 16px; border-radius: var(--radius-pill);
+  background: transparent; border: 1px solid var(--brand-white); color: var(--text-inverse); font: var(--type-label); }
+```
+
+## Tokens
+
+`--surface-deep-black`, `--text-inverse`, `--brand-white`, `--action-indigo`, `--radius-card`, `--radius-pill`, `--shadow-raised`.

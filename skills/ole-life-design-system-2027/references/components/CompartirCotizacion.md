@@ -1,19 +1,66 @@
 # CompartirCotizacion
 
-La ventana con la que el asesor envía una cotización al cliente por e-mail, WhatsApp o enlace.
+Fuente: Figma, Cotizador · 10 Compartir cotización, **Compartir cotización** [45:112].
 
-Está dibujado en el canvas de "New Onboarding flow — Petra": páginas "[Handoff] Mi Cartera" (frames "Cotizador · escritorio" y sus estados) y "[Handoff] Cotizador cliente".
+El modal para compartir una cotización por correo, por WhatsApp o copiando el link.
 
 ## Anatomía
 
-- `Modal` de 480px: título "Compartir cotización", "Envía la cotización a Jeams Cueva." y cerrar.
-- `SelectorSegmentado` de tres opciones con ícono: E-mail, WhatsApp, Copiar link.
-- E-mail: campo con validación ("Escribe un correo válido, como nombre@correo.com.").
-- WhatsApp: `SelectorCodigoPais` y campo de celular.
-- Copiar link: campo de solo lectura con la URL.
-- Pie: "Cancelar" y la acción principal, que cambia según el medio ("Enviar por e-mail", "Enviar por WhatsApp", "Copiar link").
+- Modal de 480 px, radio 20, fondo blanco, sombra elevada. [45:112]
+- Título «Compartir cotización», estilo Card title 34. [45:112]
+- Botón cerrar de 44×44, radio 12, Fantasma. [158:218]
+- Selector segmentado: E-mail / WhatsApp / Copiar link. [45:112]
+- Contenido según el canal elegido (campos de correo, teléfono o link). [45:112]
+- Pie: «Cancelar» (Secundaria) y el botón principal que nombra la acción («Enviar por e-mail», «Enviar por WhatsApp», «Copiar link»). [45:112]
 
 ## Reglas
 
-- Al enviar o copiar se cierra y aparece un `Toast` de confirmación ("Copiamos el enlace").
-- Si la cotización es de prueba, compartir no está disponible.
+- El botón principal dice qué pasa con el canal elegido.
+- En mobile se convierte en Hoja inferior. [10:128]
+
+## Accesibilidad
+
+- `role="dialog"` con `aria-modal="true"` y `aria-labelledby` al título.
+- Foco atrapado dentro del modal; Esc cierra; al cerrar, el foco vuelve al botón que lo abrió.
+- El botón cerrar lleva `aria-label` «Cerrar».
+
+## Responsive
+
+Escritorio: modal centrado de 480 px. Mobile: hoja inferior a todo el ancho con radio superior 24. [10:128]
+
+## Ejemplo
+
+```tsx
+export function CompartirCotizacion({ onClose }: { onClose: () => void }) {
+  const [canal, setCanal] = React.useState("E-mail");
+  const accion = canal === "Copiar link" ? "Copiar link" : `Enviar por ${canal.toLowerCase()}`;
+  return (
+    <div role="dialog" aria-modal="true" aria-labelledby="compartir-titulo" className="ole-compartir">
+      <header>
+        <h2 id="compartir-titulo">Compartir cotización</h2>
+        <button type="button" aria-label="Cerrar" className="ole-boton ole-boton--fantasma" onClick={onClose}>✕</button>
+      </header>
+      <SelectorSegmentado label="Canal" opciones={["E-mail", "WhatsApp", "Copiar link"]} valor={canal} onChange={setCanal} />
+      <footer>
+        <button className="ole-boton ole-boton--secundaria ole-boton--grande" onClick={onClose}>Cancelar</button>
+        <button className="ole-boton ole-boton--principal-claro ole-boton--grande">{accion}</button>
+      </footer>
+    </div>
+  );
+}
+```
+
+```css
+.ole-compartir { width: 480px; max-width: calc(100% - 32px); padding: 28px 32px 32px; display: grid; gap: var(--space-24);
+  background: var(--surface-base); border-radius: var(--radius-panel); box-shadow: var(--shadow-raised); }
+.ole-compartir header { display: flex; justify-content: space-between; align-items: flex-start; }
+.ole-compartir h2 { margin: 0; font: var(--type-card-title); }
+.ole-compartir footer { display: flex; justify-content: flex-end; gap: var(--space-12); }
+@media (max-width: 767px) {
+  .ole-compartir { position: fixed; inset: auto 0 0; width: 100%; max-width: none; border-radius: 24px 24px 0 0; }
+}
+```
+
+## Tokens
+
+`--surface-base`, `--radius-panel`, `--shadow-raised`, `--type-card-title`.

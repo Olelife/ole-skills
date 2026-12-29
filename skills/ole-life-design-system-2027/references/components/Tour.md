@@ -1,73 +1,78 @@
 # Tour
 
-Un recorrido guiado de una pantalla: oscurece todo, deja a la vista una sola parte y la explica en una tarjeta, de a una por vez. Sirve para que quien llega por primera vez entienda qué es cada cosa de una pantalla con mucho contenido.
+Fuente: Figma, Popups · 03 Tour, **Tarjeta de tour** [21:115].
 
-Hoy lo usa el Home del asesor, en mobile y en escritorio: una bienvenida y siete paradas. Está dibujado en el canvas, en la página "[WIP] HOMES": los boards "Home — tour · N de 7" (mobile) y "Home — tour escritorio" (escritorio). Cualquier otra pantalla densa puede usarlo con las mismas piezas.
+El recorrido guiado de una pantalla. **Máximo siete paradas.** [21:115]
 
-## Cuándo usarlo
+## Anatomía
 
-- Una pantalla con cuatro o más zonas que no se explican solas.
-- La primera vez de alguien, y siempre que lo pida: el Home tiene un acceso para repetirlo.
-- Un tour por pantalla, de **siete paradas como máximo**. Si hacen falta más, la pantalla es la que tiene que simplificarse.
+- Tarjeta blanca, radio 20, padding 22, sombra elevada. [21:115]
+- Volanta «PASO 3 DE 7» y, a la derecha, «Omitir tour». [21:115]
+- Título en Geist Medium 26/32; texto en Geist Regular 14/19, negro al 75 %. [21:115]
+- Progreso en puntos: vistas en índigo, actual en negro alargado, pendientes en `#E0E1DC`. [21:115]
+- «Atrás» (Secundaria) y «Siguiente» (Principal · fondo claro). En la última parada, «Entendido». [21:115]
 
-No se usa para una tarea (el alta, un formulario) ni para avisar un error. Un tour explica; no pide nada.
+## Variantes
 
-## Las piezas
+| Variante | Medida | Botones |
+|---|---|---|
+| Escritorio | popover de 372 px con flecha de 14 px, a 22 px del foco | 46 px [21:115] |
+| Mobile | 343 px, a 16 px de cada lado, del lado contrario al foco | 48 px [21:115] |
+| Bienvenida | 460 px, centrada, sin foco: «Te mostramos tu portal», «Empezar tour», «Ahora no» | — [21:115] |
 
-- **Velo.** Cubre la pantalla entera con `ink` al 74%. Es más oscuro que el del `Modal` (62%) a propósito: acá lo que importa es el contraste del foco. Bloquea los toques sobre lo de atrás.
-- **Foco.** Un recorte alrededor de la parte que se explica, con un anillo de 2px en `acento`. El lima se lee porque queda sobre el velo `ink`, nunca sobre blanco. El recorte sigue el radio de lo que enmarca (más 6 u 8px de aire) y se desliza de una parada a la otra en 300ms con `cubic-bezier(.2,.8,.2,1)`.
-- **Tarjeta.** `papel`, `radius-2xl` y una sombra de `ink` al 40%. Lleva, en orden:
-  - la volanta "PASO 3 DE 7" (`volanta`) y, a la derecha, "Omitir tour";
-  - el título en `titulo-3`, pintado con `tipo-2`;
-  - el texto en 14px con interlineado de 1,5, en `texto-2`;
-  - el progreso, siete puntos: la parada actual es una píldora de 22×6px en `tipo-2`, las vistas son puntos de 6px en `tipo-4` y las que faltan, en `borde`;
-  - "Atrás" (secundario: `papel` con `borde`) y "Siguiente" (tinta: `tipo-2` sobre `papel`), los dos píldora. En la última parada, "Siguiente" pasa a "Entendido" con un tilde.
-- **Bienvenida.** Una tarjeta centrada, sin foco: un círculo con el gradiente del logo, la volanta "TOUR · 1 MINUTO", el titular "Te mostramos tu portal", una línea que dice cuántas paradas son, "Empezar tour" (tinta) y "Ahora no" (sin caja).
+## Reglas
 
-## Mobile
-
-- La tarjeta va a 16px de cada lado. **Se ubica del lado contrario al foco:** abajo, encima de la barra (a 104px del borde), cuando el foco está en la mitad de arriba; arriba, debajo de la cabecera (a 76px), cuando está en la de abajo. Nunca tapa lo que explica.
-- Botones de 48px de alto.
-- **El foco siempre queda en el mismo lugar.** Las paradas del medio del Home (indicadores, incentivos, novedades) suben el contenido hasta dejar el módulo a 84px del borde superior; las de arriba del todo vuelven al inicio. Así la tarjeta, que va abajo, no cambia de sitio entre una parada y la siguiente.
-- Si el contenido no tiene recorrido suficiente para subir un módulo (el último de la pantalla), **se agrega espacio al final mientras dura el tour** (420px) y se quita al cerrarlo. La parada nunca depende de cuánto contenido hay.
-- La última parada enmarca la barra inferior (`MenuMobile`) y nombra sus destinos tal como están en el menú: Inicio, Cartera, Cotizar y Comisiones, y "Más" con lo demás.
-
-## Escritorio
-
-- La tarjeta es un **popover de 372px** con una flecha de 14px que apunta al foco. Se abre hacia el lado que tenga lugar (derecha, izquierda o abajo), a 22px del foco, y no se sale de la pantalla: queda a 16px del borde como mínimo.
-- Botones de 46px de alto. En la bienvenida, 460px de ancho.
-- Las dos primeras paradas son el menú lateral (`MenuLateral`): el menú entero y el botón que lo contrae.
-- Para volver a verlo, junto al saludo hay un botón "Ver tour".
-
-## Cerrar y repetir
-
-- "Omitir tour", "Ahora no" y "Entendido" cierran el tour. Escape también lo cierra, y el foco vuelve a quien lo abrió.
-- El tour se repite desde la bienvenida: en mobile con el "?" de la cabecera, en escritorio con "Ver tour". Un tour sin forma de repetirse se pierde para siempre al primer descuido.
-- Un tour no se abre dos veces solo. La segunda vez es siempre a pedido.
-
-## Movimiento
-
-El foco se desliza en 300ms y los puntos de progreso cambian de ancho en 200ms. Son transiciones cortas de la interfaz (ver `movimiento.md`): con `prefers-reduced-motion` el cambio es instantáneo.
+- Un tour no depende de cuánto contenido hay: mientras dura, se agrega espacio al final de la pantalla para que cada parada quede en su lugar, y se quita al cerrarlo.
+- «Omitir tour» está siempre disponible.
 
 ## Accesibilidad
 
-- El tour es un `dialog` modal (`aria-modal="true"`) con el título de la parada como nombre (`aria-labelledby`). Al abrirse recibe el foco y al cerrarse lo devuelve.
-- El velo y el foco son decorativos (`aria-hidden`). El progreso se anuncia en la volanta ("Paso 3 de 7"), no con los puntos.
-- Todo lo que se toca mide al menos 44px: "Omitir tour" tiene 44px de zona táctil aunque se vea chico.
-- Foco de teclado: anillo de 2px en `tipo-4`, a 2px de separación.
-- La tarjeta tiene que cumplir 4,5:1 en el tema de grises: título `tipo-2` y texto `texto-2` sobre `papel` miden 19,3:1 y 6,7:1.
+- `role="dialog"` con `aria-labelledby` al título; el foco pasa a la tarjeta en cada parada.
+- El progreso se dice en texto («Paso 3 de 7»).
+- Esc omite el tour.
 
-## Capas
+## Responsive
 
-El tour va por encima de todo, incluida la barra de `MenuMobile` y la hoja "Más": capa 80, contra barra 20, velo 30 y hoja 31.
+Ver variantes. [21:115]
 
-## Estado en el canvas
+## Ejemplo
 
-Los boards del tour (11/11) cumplen lo de arriba: botones píldora en `tipo-2`, tarjetas en `radius-2xl`, progreso en `tipo-4`, Escape que cierra y devuelve el foco, y en mobile la barra y la hoja "Más" de `MenuMobile` tal cual (Cartera con el maletín, la hoja sin título ni línea de agarre, con solo Mi agencia, Incentivos, Academia y "Cerrar sesión"). Dos cosas siguen pendientes:
+```tsx
+export function Tour({ paso, total, titulo, texto, onAtras, onSiguiente, onOmitir }: {
+  paso: number; total: number; titulo: string; texto: string; onAtras: () => void; onSiguiente: () => void; onOmitir: () => void;
+}) {
+  const ultimo = paso === total;
+  return (
+    <div role="dialog" aria-labelledby="tour-titulo" className="ole-tour">
+      <div className="ole-tour__fila"><span>PASO {paso} DE {total}</span><button type="button" onClick={onOmitir}>Omitir tour</button></div>
+      <h2 id="tour-titulo">{titulo}</h2>
+      <p>{texto}</p>
+      <div className="ole-tour__puntos" aria-hidden="true">
+        {Array.from({ length: total }, (_, i) => <span key={i} className={i + 1 < paso ? "visto" : i + 1 === paso ? "actual" : ""} />)}
+      </div>
+      <div className="ole-tour__acciones">
+        {paso > 1 && <button className="ole-boton ole-boton--secundaria ole-boton--mediano" onClick={onAtras}>Atrás</button>}
+        <button className="ole-boton ole-boton--principal-claro ole-boton--mediano" onClick={onSiguiente}>{ultimo ? "Entendido" : "Siguiente"}</button>
+      </div>
+    </div>
+  );
+}
+```
 
-- **Hoja de estilos.** Los boards todavía enlazan la hoja de tokens vieja, que solo tiene color. Los radios salen de un valor de reserva escrito en el propio board (`var(--radius-2xl, 20px)`) hasta que enlacen esta.
-- **Parada 6.** El texto dice que el avatar "abre tu perfil", pero ese acceso no está dibujado en el Home. Hay que confirmarlo o quitarlo del texto.
+```css
+.ole-tour { width: 372px; padding: 22px; background: var(--surface-base); border-radius: var(--radius-panel); box-shadow: var(--shadow-raised); }
+.ole-tour__fila { display: flex; justify-content: space-between; font: var(--type-eyebrow); letter-spacing: .08em; color: var(--text-secondary); }
+.ole-tour__fila button { border: 0; background: none; font: var(--type-label); color: var(--text-link); }
+.ole-tour h2 { margin: 12px 0 8px; font: 500 26px/32px var(--font-sans); }
+.ole-tour p { margin: 0 0 16px; font: var(--type-small); color: var(--text-secondary); }
+.ole-tour__puntos { display: flex; gap: 6px; }
+.ole-tour__puntos span { width: 6px; height: 6px; border-radius: 3px; background: var(--border-default); }
+.ole-tour__puntos .visto { background: var(--brand-indigo); }
+.ole-tour__puntos .actual { width: 22px; background: var(--brand-black); }
+.ole-tour__acciones { display: flex; justify-content: flex-end; gap: var(--space-8); margin-top: 16px; }
+@media (max-width: 767px) { .ole-tour { width: calc(100% - 32px); } }
+```
 
 ## Tokens
 
-`ink`, `acento`, `papel`, `borde`, `texto`, `texto-2`, `volanta`, `tipo-2`, `tipo-4`, `marca-1`, `marca-2`, `sobre-acento`, `radius-2xl`, `radius-full`, y los estilos `titulo-3`, `cuerpo-chico` y `volanta`.
+`--surface-base`, `--border-default`, `--brand-indigo`, `--brand-black`, `--text-link`, `--radius-panel`, `--shadow-raised`.

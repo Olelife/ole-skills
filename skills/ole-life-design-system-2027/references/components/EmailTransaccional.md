@@ -1,69 +1,57 @@
 # EmailTransaccional
 
-La plantilla de los correos que el portal envía al asesor: códigos de verificación (OTP), invitaciones, accesos a equipo, recuperación de contraseña y usuario. Todos comparten la misma estructura, así que un correo nuevo se arma cambiando el contenido del cuerpo, no el marco.
+Fuente: Figma, Emails · Variante C · Editorial [153:345], sección [1099:592].
 
-La guía completa vive en el canvas, en el frame "Documentación · Maquetación de mailings" (página Mails). Los ejemplos están en los frames "Email · Recupero de contraseña", "Email OTP" (opción 2, marca fuerte), "Email invitación", "Email invitación · equipo administrativo" y "Email · Olvidé mi usuario".
+El correo transaccional de Olé (verificación, contraseña, invitaciones). Un correo no lee variables CSS: los valores van escritos en línea.
 
-## Estructura
+## Anatomía
 
-1. **Contenedor:** 600px en escritorio y 375px en móvil. Fondo exterior `fondo-1` (#e3e6f3) en claro y `ink` (#070b12) en oscuro, con 32px de aire arriba del header (16px a los lados en móvil).
-2. **Header ink:** fondo `ink` (#070b12) en claro y `ink-alto` (#141b2b) en oscuro, radio 20px arriba, padding 36 / 40 / 40px (36 / 24 / 40px en móvil).
-   - Logo blanco de Olé Life (`Marca/ole-logo.webp`), 150 × 37px.
-   - Volanta en `acento` (#d9ff96): 10,5px / 12px, 700, mayúsculas, tracking 0,16em. Ej.: "Verificación", "Invitación", "Recuperar contraseña".
-   - Título blanco: 26px / 30px, 700, tracking −0,03em (24px en móvil).
-   - Opcional: ícono de 56px en un círculo lima al 12% con borde lima al 45% (escudo, candado o usuario), o el avatar de quien invita (círculo lima de 28px con iniciales).
-3. **Cuerpo:** fondo `papel` (#fff) en claro y `ink-sidebar` (#0d1422) en oscuro, **sin radio abajo** (se une al pie sin corte), mismo padding que el header.
-   - Saludo: "Hola, {{params.FIRSTNAME}}:" en 16px / 24px, 600, `texto`.
-   - Texto principal: 15px / 24px, `texto-2`. El nombre de quien invita va en 600.
-   - Botón principal: uno solo por correo. Pastilla de 48px, radio 999px, 15px en 700. Claro: fondo `texto` (#0a0e16), texto blanco. Oscuro: fondo `acento`, texto `sobre-acento`. En móvil va a todo el ancho.
-   - Enlace de respaldo debajo del botón: 12–12,5px, `texto-2`, con el enlace en `enlace` (#0565c5; #7fb0ff en oscuro). Ej.: "¿El botón no funciona? Abre el enlace aquí".
-   - Recuadros: código OTP en un borde de 1px `borde` y radio 14px (monoespaciada de 42px, tracking 14px; 36px en móvil). Avisos en un panel `fondo-1` (#e3e6f3; #141b2b en oscuro) de radio 12px, padding 16 / 20px, 13px / 20px, con la primera frase en negrita `texto`.
-   - Disclaimer del enlace: 12px, `texto-2`, centrado y separado por una línea de 1px `borde`. Ej.: "Por seguridad, este enlace vence en 72 horas y solo puede usarse una vez."
-4. **Pie:** fondo `fondo-2` (#eff3f1) en claro y el fondo exterior (#070b12) en oscuro, centrado, padding 36 / 40 / 40px (36 / 24 / 40px en móvil). En orden:
-   - Volanta en `volanta` (#3f4a9e; #a9b4ee en oscuro): "Conoce todo lo que Olé Life tiene para ti" (10px / 12px, 700, tracking 0,14em).
-   - Botón secundario "www.example.com": 48px, borde 1px #c9cde0, fondo blanco, 17px en 700 (oscuro: fondo #141b2b, borde #263047, texto blanco).
-   - Redes sociales (ver abajo), 20px debajo del botón.
-   - "¿Necesitas ayuda? Escríbenos" en 12px / 18px, `texto-2`, con el enlace en `enlace` 600.
-   - Texto legal obligatorio y copyright en 11,5px / 17px, `texto-2`.
+- Contenedor de 600 px, radio 24, sobre fondo arena. [153:345]
+- Encabezado blanco con el logo Black de 72×36,3 px y una línea de acento índigo de 48×4 px. [153:345]
+- Volanta en mayúsculas («VERIFICACIÓN»). [153:345]
+- Título en Editorial Today (H3, 60 px). Mientras Editorial Today no esté disponible en el cliente de correo, se usa Geist. [153:345]
+- Cuerpo en Geist. [153:345]
+- Caja de código con el código en Geist Mono 40 px («482719»), cuando corresponde. [153:345]
+- CTA negro en píldora («Crear contraseña») y, debajo, el link alternativo en texto. [153:345]
+- Aviso en piedra y texto legal. [153:345]
+- Pie: «CONOCE TODO LO QUE OLÉ LIFE TIENE PARA TI», píldora www.olelife.com, redes en círculos, ayuda y legales. [153:345]
 
-## Texto legal obligatorio
+## Reglas
 
-Va debajo de "¿Necesitas ayuda? Escríbenos" en todos los mailings nuevos, seguido de una línea en blanco y "© 2026 Olé Life. Todos los derechos reservados.":
+- Se usa la variante Editorial; otras variantes del archivo no son la vigente.
+- El CTA dice qué pasa.
+- El copy es español neutro con tú.
 
-> Este mensaje y los archivos contenidos en esta transmisión son información confidencial destinada únicamente a ti. Si recibiste este mensaje por error o no eres la persona a quien está dirigido, te informamos que está estrictamente prohibido divulgar, distribuir o copiar esta comunicación. En ese caso, te pedimos que notifiques al remitente y elimines toda la información. Gracias.
+## Accesibilidad
 
-Reemplaza al texto anterior ("Recibiste este correo porque…"). Los correos ya publicados se actualizan cuando se vuelvan a editar.
+- Texto real, no imágenes de texto.
+- El logo con texto alternativo «Olé».
+- Contraste: texto negro sobre blanco; sobre el pie oscuro, texto blanco.
 
-## Redes sociales
+## Responsive
 
-Cinco íconos circulares de 36px, separados 10px, en este orden. Claro: fondo blanco, borde 1px #c9cde0, ícono #0a0e16. Oscuro: fondo #141b2b, borde #263047, ícono blanco. Cada uno con texto alternativo "Olé Life en [red]".
+El contenedor de 600 px se adapta al ancho del cliente; en mobile, padding lateral de 24 px.
 
-| Red | Enlace |
-|---|---|
-| Facebook | perfil público |
-| Instagram | perfil público |
-| X | perfil público |
-| YouTube | perfil público |
-| LinkedIn | perfil público |
+## Ejemplo
 
-## Modo oscuro
+```html
+<table role="presentation" width="600" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:24px;font-family:Geist,Arial,sans-serif;color:#000000;">
+  <tr><td style="padding:32px;">
+    <img src="https://…/ole-logo-black.png" alt="Olé" width="72" height="36">
+    <div style="width:48px;height:4px;background:#2C90FF;margin:24px 0;"></div>
+    <p style="font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px;">Verificación</p>
+    <h1 style="font-family:'Editorial Today',Geist,Arial,sans-serif;font-weight:600;font-size:60px;line-height:1.05;margin:0 0 16px;">Crea tu contraseña</h1>
+    <p style="font-size:15px;line-height:20px;">Usa este código para verificar tu cuenta.</p>
+    <p style="font-family:'Geist Mono',monospace;font-size:40px;background:#F6F6F3;border-radius:16px;padding:16px;text-align:center;">482719</p>
+    <a href="{{link}}" style="display:inline-block;background:#000000;color:#ffffff;border-radius:999px;padding:16px 30px;text-decoration:none;font-weight:500;">Crear contraseña</a>
+  </td></tr>
+</table>
+```
 
-Se diseña con valores fijos para ambos modos (los clientes de correo no leen tokens). En oscuro, el header pasa a `ink-alto`, el cuerpo a `ink-sidebar`, los textos secundarios a #aab0c4, las líneas a #263047, los enlaces a #7fb0ff y el botón principal a lima.
+## Tokens (valores en línea)
 
-## Copy
+`#FFFFFF`, `#F6F6F3`, `#2C90FF`, `#000000`, radio 24, radio 999.
 
-- Español neutro con tú, sentence case, sin emoji y sin mayúsculas sostenidas fuera de las volantas.
-- Un solo llamado a la acción por correo, con verbo + objeto ("Crear contraseña", "Aceptar invitación"); nunca "Clic aquí". No se repite el mismo verbo en el texto, el botón, el respaldo y el aviso.
-- Asunto de hasta 50 caracteres, con el dato principal ("Tu código de verificación de Olé Life", "{{params.INVITER_NAME}} te dio acceso a su equipo en Olé Life"), y un preheader que lo complemente.
+## Colores anteriores
 
-## Variables
-
-Siempre en MAYÚSCULAS y con guion bajo entre palabras: `{{params.FIRSTNAME}}`, `{{params.INVITER_NAME}}`, `{{params.CREATE_PASSWORD_LINK}}`, `{{params.OTP_CODE}}`. Cada variable se documenta como `PARAMETRO` / qué devuelve (ej.: `FIRSTNAME` / Devuelve el nombre del destinatario) y define qué pasa si falta el dato (sin nombre, el saludo queda "Hola:"). El enlace de baja es `{{ unsubscribe }}` (lo genera Brevo).
-
-## Para producción
-
-- HTML en tablas de 600px con estilos en línea; botones con versión VML para Outlook; una media query para móvil (≤ 620px: padding de 24px, título de 24px, botón a todo el ancho).
-- El logo y los íconos de redes se suben a la biblioteca de imágenes de Brevo; los íconos van en PNG de 72 × 72px (se muestran a 36px), porque muchos clientes no muestran SVG. No se usan imágenes del canvas.
-- Sin textos dentro de imágenes, sin JavaScript ni formularios.
-- Plus Jakarta Sans con Helvetica y Arial como respaldo.
-- Antes de enviar, probar en Gmail, Outlook y Apple Mail, en claro y oscuro.
+El correo anterior al rebranding usaba el azul de enlace `#7FB0FF`, que ya no se usa: los enlaces van en `#0A5BC0` (`text/link`).
