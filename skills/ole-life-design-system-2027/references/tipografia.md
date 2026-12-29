@@ -2,7 +2,7 @@
 
 Fuente: Fundamentos 03 · Tipografía [75:222], estilos de texto «Olé v1/…» del archivo y Reglas de uso 05 [1282:151].
 
-**Dos familias:** Editorial Today para titulares y caption, Geist para la interfaz. [75:224] El Figma aclara que Editorial Today todavía no está cargada en el repo [75:226]. Mientras no esté disponible, la implementación usa **Geist** en su lugar para los titulares de pantalla, y en los PDFs se usó **Geist Serif** como reemplazo. Cuando Editorial Today esté cargada, los estilos de titular vuelven a ella. Plus Jakarta Sans y Outfit ya no se usan.
+**Dos familias:** Editorial Today para titulares y caption, Geist para la interfaz. [75:224] El Figma aclara que Editorial Today todavía no está cargada en el repo [75:226]. Mientras no esté disponible, la implementación usa **Geist** en su lugar para los titulares de pantalla, y en los PDFs implementados se usó **Geist Serif** como reemplazo, aunque el Figma de los documentos ya usa Editorial Today [1352:46209]. Cuando Editorial Today esté cargada, los estilos de titular vuelven a ella. Plus Jakarta Sans y Outfit ya no se usan.
 
 ## Editorial Today · titulares y caption
 
@@ -12,8 +12,9 @@ Fuente: Fundamentos 03 · Tipografía [75:222], estilos de texto «Olé v1/…»
 | H1 | `type/h1` | 100 / 108 · −3 % |
 | H2 | `type/h2` | 75 / 68 · −3 % |
 | H3 | `type/h3` | 60 / 65 · −3 % |
-| Modal title | `type/modal-title` | 32 / 36 · −2 % · SemiBold · modal, hoja inferior y login [188:2742] |
+| Modal title | `type/modal-title` | 32 / 36 · −2 % · SemiBold · modal, hoja inferior y paneles [188:2742] |
 | Caption | `type/caption` | 20 / 28 · 0 |
+| Tittles-Documents | `type/document-title` | 28 / 32 · 0 · títulos de PDFs [1352:46209] |
 
 ## Geist · interfaz
 

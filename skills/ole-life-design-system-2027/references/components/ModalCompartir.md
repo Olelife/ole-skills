@@ -1,13 +1,13 @@
-# CompartirCotizacion
+# ModalCompartir
 
-Fuente: Figma, Cotizador · 10 Compartir cotización, **Compartir cotización** [45:112].
+Fuente: Figma, Popups, **Modal para compartir** [45:112].
 
-El modal para compartir una cotización por correo, por WhatsApp o copiando el link.
+El modal para compartir un contenido por correo, por WhatsApp o copiando el link. Se usa cuando hay que elegir un solo canal y configurar su envío.
 
 ## Anatomía
 
 - Modal de 480 px, radio 20, fondo blanco, sombra elevada. [45:112]
-- Título «Compartir cotización», estilo Card title 34. [45:112]
+- Título «Compartir», seguido del nombre del contenido, estilo Card title 34. [45:112]
 - Botón cerrar de 44×44, radio 12, Fantasma. [158:218]
 - Selector segmentado: E-mail / WhatsApp / Copiar link. [45:112]
 - Contenido según el canal elegido (campos de correo, teléfono o link). [45:112]
@@ -31,13 +31,13 @@ Escritorio: modal centrado de 480 px. Mobile: hoja inferior a todo el ancho con 
 ## Ejemplo
 
 ```tsx
-export function CompartirCotizacion({ onClose }: { onClose: () => void }) {
+export function ModalCompartir({ onClose }: { onClose: () => void }) {
   const [canal, setCanal] = React.useState("E-mail");
   const accion = canal === "Copiar link" ? "Copiar link" : `Enviar por ${canal.toLowerCase()}`;
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="compartir-titulo" className="ole-compartir">
       <header>
-        <h2 id="compartir-titulo">Compartir cotización</h2>
+        <h2 id="compartir-titulo">Compartir</h2>
         <button type="button" aria-label="Cerrar" className="ole-boton ole-boton--fantasma" onClick={onClose}>✕</button>
       </header>
       <SelectorSegmentado label="Canal" opciones={["E-mail", "WhatsApp", "Copiar link"]} valor={canal} onChange={setCanal} />

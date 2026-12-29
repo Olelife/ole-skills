@@ -1,13 +1,13 @@
 # BarraEdicion
 
-Fuente: Figma, Cotizador · 08 Edición y carga, **Barra de edición** [42:19].
+Fuente: Figma, **Barra de edición** [42:19].
 
-La barra que avisa que la persona está editando su cotización y ofrece cancelar o guardar.
+La barra que avisa que la persona está editando un contenido y ofrece cancelar o guardar.
 
 ## Anatomía
 
 - Barra negra, radio 18, con sombra elevada. [42:19]
-- Texto «Estás editando tu cotización», Geist Medium 14/19, blanco. [42:19]
+- Texto «Estás editando este contenido», Geist Medium 14/19, blanco. [42:19]
 - «Cancelar»: botón con borde blanco y texto blanco. [42:19]
 - «Guardar cambios»: Botón Principal · fondo oscuro, índigo. [42:19]
 
@@ -31,7 +31,7 @@ En mobile la barra ocupa el ancho con 16 px de margen; el texto y los botones pu
 export function BarraEdicion({ onCancelar, onGuardar }: { onCancelar: () => void; onGuardar: () => void }) {
   return (
     <div className="ole-barra-edicion" role="status">
-      <span>Estás editando tu cotización</span>
+      <span>Estás editando este contenido</span>
       <div className="ole-barra-edicion__acciones">
         <button className="ole-barra-edicion__cancelar" onClick={onCancelar}>Cancelar</button>
         <button className="ole-boton ole-boton--principal-oscuro ole-boton--chico" onClick={onGuardar}>Guardar cambios</button>

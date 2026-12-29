@@ -14,7 +14,7 @@ El selector para cambiar el idioma del portal (ES / EN / PT).
 ## Reglas
 
 - Pendiente: las banderas representan países, no idiomas; falta definir si se mantienen. [54:135]
-- En el login, el selector va al pie. [54:18]
+- En una página sin menú, puede ir al pie. [54:18]
 
 ## Accesibilidad
 

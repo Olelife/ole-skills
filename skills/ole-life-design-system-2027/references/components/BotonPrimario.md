@@ -43,14 +43,14 @@ Cuadrado de 52, 46 o 38 px; circular en Principal, Secundaria y Ahorro; Fantasma
 | Flecha «Conoce más» de ProductCard | 40×40, círculo negro; en Retiro, blanco con flecha negra | Principal · fondo claro, Chico; Retiro: Secundaria [158:182] |
 | Mostrar contraseña | 44×44, sin fondo | Fantasma, Mediano [158:194] |
 | Cerrar aviso (Toast) | 36×36, radio 10 | Fantasma, Chico [158:206] |
-| Cerrar modal y Compartir cotización | 44×44, radio 12 | Fantasma, Mediano [158:218] |
+| Cerrar modal y Modal para compartir | 44×44, radio 12 | Fantasma, Mediano [158:218] |
 | Contraer menú | 28×28, radio 8 | Fantasma; más chico que Chico [158:230] |
 | Filtros en mobile | 44×44, círculo blanco con borde | Secundaria, Mediano [158:242] |
 | Selector de vista Tabla / Pipeline | 38×36 | Activa: Secundaria Chico; inactiva: Fantasma Chico [158:254] |
 | Acciones de tarjeta (puntos) | 32×32, radio 8 | Fantasma, Chico [158:266] |
 | Disminuir / aumentar monto | 48×48, cuadrado con borde | Secundaria, Mediano [158:278] |
 
-En mobile, en el detalle de asesor, se priorizan botones de solo ícono para acciones secundarias. [1282:185]
+En mobile, en las vistas de detalle, se priorizan botones de solo ícono para acciones secundarias. [1282:185]
 
 ## Estados
 

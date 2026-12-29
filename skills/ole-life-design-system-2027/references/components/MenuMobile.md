@@ -7,8 +7,8 @@ La navegación del portal en mobile: barra superior, barra inferior y la hoja «
 ## Barra inferior · Light
 
 - Barra blanca con radio superior 18. [347:2197]
-- Cinco destinos: Inicio · Cartera · Cotizar · Comisiones · Más. [347:2197]
-- Cotizar va al centro, en un botón índigo de 50×50 con radio 20. [347:2197]
+- Cinco posiciones: tres destinos, la acción principal y «Más» al final. [347:2197]
+- La acción principal va al centro, en un botón índigo de 50×50 con radio 20. [347:2197]
 - El destino activo va en índigo; los demás, en negro. [347:2197]
 
 ## Top bar · Mobile
@@ -25,8 +25,8 @@ Regla: la barra de sección es blanca; la de detalle es negra con «‹». [1282
 
 - Hoja blanca con radio superior 24 y botón cerrar de 44 px. [1088:1940]
 - Tarjeta de perfil negra de 88 px, avatar índigo y spark sutil al 30 %. [1088:1940]
-- Con contrato: Mi agencia, Incentivos, Academia; después Mi perfil, Mi link de asesor, Configuración y Cerrar sesión. [1088:1940]
-- Sin contrato: lista bloqueada y «Se habilitan cuando firmes tu contrato.» [1088:1940]
+- Primero las secciones que no caben en la barra; después las opciones de la cuenta, con Cerrar sesión al final. [1088:1940]
+- Con acceso limitado: lista bloqueada y una nota que explica cuándo se habilita. [1088:1940]
 
 ## Reglas
 
@@ -48,14 +48,14 @@ Solo mobile. En escritorio se usa `MenuLateral`.
 ```tsx
 export function MenuMobile({ actual, onMas }: { actual: string; onMas: () => void }) {
   const destinos = [
-    { id: "inicio", texto: "Inicio" }, { id: "cartera", texto: "Cartera" },
-    { id: "cotizar", texto: "Cotizar" }, { id: "comisiones", texto: "Comisiones" },
+    { id: "uno", texto: "Sección 1" }, { id: "dos", texto: "Sección 2" },
+    { id: "accion", texto: "Crear" }, { id: "tres", texto: "Sección 3" },
   ];
   return (
     <nav aria-label="Menú principal" className="ole-menu-mobile">
       {destinos.map((d) => (
         <a key={d.id} href={`/${d.id}`} aria-current={d.id === actual ? "page" : undefined}
-          className={`ole-menu-mobile__item ${d.id === "cotizar" ? "es-cotizar" : ""}`}>{d.texto}</a>
+          className={`ole-menu-mobile__item ${d.id === "accion" ? "es-accion" : ""}`}>{d.texto}</a>
       ))}
       <button type="button" className="ole-menu-mobile__item" onClick={onMas} aria-haspopup="dialog">Más</button>
     </nav>
@@ -69,7 +69,7 @@ export function MenuMobile({ actual, onMas }: { actual: string; onMas: () => voi
 .ole-menu-mobile__item { display: grid; place-items: center; min-height: 44px; border: 0; background: none;
   color: var(--text-primary); font: var(--type-label); text-decoration: none; }
 .ole-menu-mobile__item[aria-current="page"] { color: var(--brand-indigo); }
-.ole-menu-mobile__item.es-cotizar { width: 50px; height: 50px; justify-self: center; border-radius: var(--radius-panel);
+.ole-menu-mobile__item.es-accion { width: 50px; height: 50px; justify-self: center; border-radius: var(--radius-panel);
   background: var(--action-indigo); color: var(--action-indigo-text); }
 ```
 

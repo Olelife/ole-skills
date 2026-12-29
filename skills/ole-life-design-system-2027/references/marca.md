@@ -24,7 +24,7 @@ Los archivos son SVG exportados del componente oficial. Ya traen sus colores: no
 - **Menú lateral contraído:** 31 × 31 px, reemplaza al logo. [1379:10867]
 - **Acento decorativo:** spark grande y sutil detrás del contenido, en paneles y cabeceras. No funciona como logo. [1379:10875]
 - **Menú de cuenta y perfil:** marca de agua de 124 a 164 px en el menú de cuenta de escritorio y en la hoja Más de mobile. [1379:10883]
-- **Logo completo:** cuando hay lugar para el wordmark (login, menú lateral ampliado, top bar, footer), va el logo completo. [1379:10906]
+- **Logo completo:** cuando hay lugar para el wordmark (páginas sin menú, menú lateral ampliado, top bar, footer), va el logo completo. [1379:10906]
 - Es un ornamento, no un ícono de interfaz: no sirve como botón ni como viñeta. [96:323]
 - Decorativa: `aria-hidden`. Contraste 5,08:1 sobre ciruela, 6,54:1 sobre negro, 3,21:1 sobre blanco (solo tamaños grandes); sobre Indigo desaparece. [96:336]
 - No ponerla sobre fondos Indigo: por eso ClosingSection la apoya sobre una base ciruela. No deformarla, rotarla ni cambiarle el color. Tamaño mínimo propuesto: 24 px (propuesta a validar con Marca). [96:344]
@@ -35,12 +35,12 @@ Todos mantienen la proporción 120:60,5. Se escala la instancia completa, nunca 
 
 | Uso | Medida |
 |---|---|
-| Base: login, Auth, portada y footer | 120 × 60,5 px |
-| Top bar de Home mobile | 100 × 50,4 px |
+| Base: páginas sin menú, portada y footer | 120 × 60,5 px |
+| Top bar mobile de nivel raíz | 100 × 50,4 px |
 | Menú lateral de escritorio ampliado | 96 × 48,4 px |
-| Header del wizard de alta | 90 × 45,4 px |
+| Header de proceso por pasos | 90 × 45,4 px |
 | Top bar mobile de navegación | 63 × 32 px |
-| Menú lateral sin contrato | 57,5 × 29 px |
+| Menú lateral con acceso limitado | 57,5 × 29 px |
 
 Ancho mínimo en pantalla propuesto: 80 px (propuesta a validar con Marca). [96:426]
 

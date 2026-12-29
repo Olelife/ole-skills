@@ -1,8 +1,8 @@
 # TablaDatos
 
-Fuente: Figma, Forms · 04 Revisión de datos del documento: **Tabla de datos** [7:48] y **Fila de dato** [7:45]. Flujo: Guías 04 [54:15].
+Fuente: Figma, Forms, **Tabla de datos** [7:48] y **Fila de dato** [7:45].
 
-La lista de datos que el proveedor de identidad leyó del documento, para revisarlos antes de seguir. [7:48]
+La lista de solo lectura de pares etiqueta-valor. Se usa para revisar o consultar datos antes de continuar, o para mostrar un desglose. [7:48]
 
 ## Anatomía
 
@@ -10,17 +10,18 @@ La lista de datos que el proveedor de identidad leyó del documento, para revisa
 - Filas de 47 px, padding horizontal 20, con línea inferior `#E0E1DC` salvo la última. [7:45]
 - Etiqueta a la izquierda, Geist Regular 14/19 (`Olé v1/Small`) en negro al 75 %; valor a la derecha, Geist Medium 14/19 en negro. [7:46] [7:47]
 
-## Filas del ejemplo
+## Variantes
 
-Nombre · Fecha de nacimiento · Nacionalidad · Documento (enmascarado `****3071`) · Vigencia. [7:49] [7:58]
+- **Revisión de datos**: pares etiqueta-valor de solo lectura. [7:48]
+- **Desglose con total**: lista de conceptos y montos que termina en una fila de total en `surface/block` (piedra). [1289:2561] [1282:104]
 
 ## Acciones debajo
 
-«Sí, es correcta» (Botón Principal · fondo claro) y «Volver a escanear mi documento» (Secundaria). [7:48]
+Cuando los datos se revisan antes de continuar, debajo van la acción principal de confirmar y la secundaria para corregir o volver. [7:48]
 
 ## Reglas
 
-- El documento se muestra enmascarado, con solo los últimos dígitos. [7:58]
+- Los datos sensibles se muestran enmascarados, con solo los últimos dígitos (`****3071`). [7:58]
 - Es de solo lectura: no tiene filas editables ni hover.
 
 ## Accesibilidad

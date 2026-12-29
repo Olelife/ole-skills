@@ -1,8 +1,8 @@
 # SelectorSegmentado
 
-Fuente: Figma, Cotizador · 01 Selector segmentado, **Selector segmentado** [36:32].
+Fuente: Figma, **Selector segmentado** [36:32] y selector segmentado en píldora [1290:1598].
 
-Dos o más opciones excluyentes en un mismo riel. Se usa en el cotizador (por ejemplo, «Hombre / Mujer») y en modales de elección (E-mail / WhatsApp / Copiar link). [45:112]
+Dos o más opciones excluyentes en un mismo riel. Se usa para elegir entre pocas opciones que conviene ver todas a la vez, en un formulario o en un modal (por ejemplo, E-mail / WhatsApp / Copiar link). [45:112]
 
 ## Anatomía
 
@@ -18,7 +18,7 @@ Dos o más opciones excluyentes en un mismo riel. Se usa en el cotizador (por ej
 | Término claro | 48 px | `#F6F6F3` | fondo negro, texto blanco | texto negro [36:24] |
 | Término oscuro | 48 px | blanco al 8 % | fondo índigo `#2C90FF`, texto blanco | texto blanco al 75 % [36:28] |
 
-«Término» es la variante para elegir el plazo o término de la cobertura.
+«Término» es la variante para elegir un plazo o término.
 
 ## Reglas
 
@@ -29,6 +29,10 @@ Dos o más opciones excluyentes en un mismo riel. Se usa en el cotizador (por ej
 
 - `role="radiogroup"` con `aria-label`; cada opción `role="radio"` con `aria-checked`.
 - Flechas para cambiar de opción; foco visible con `Olé v1/Foco`.
+
+## Variante en píldora
+
+Para valores cortos, por ejemplo tres montos: opciones en píldora; la elegida en negro `surface/deep-black` con texto blanco. [1290:1598] [1290:1585]
 
 ## Responsive
 

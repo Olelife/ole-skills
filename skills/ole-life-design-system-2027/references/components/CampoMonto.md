@@ -1,8 +1,8 @@
 # CampoMonto
 
-Fuente: Figma, Cotizador · 01 Selector segmentado, **Campo de monto** [36:63].
+Fuente: Figma, **Campo de monto** [36:63].
 
-El campo para elegir un monto con botones de disminuir y aumentar, por ejemplo el valor asegurado.
+El campo para elegir un monto dentro de un rango, con botones de disminuir y aumentar.
 
 ## Anatomía
 

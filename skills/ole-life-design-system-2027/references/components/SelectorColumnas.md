@@ -1,6 +1,6 @@
 # SelectorColumnas
 
-Fuente: Figma, Mi cartera · Columnas: **Menú de columnas** [19:180] y **Opción de columna** [19:179].
+Fuente: Figma, **Menú de columnas** [19:180] y **Opción de columna** [19:179].
 
 El menú para mostrar u ocultar columnas de la tabla.
 

@@ -450,10 +450,6 @@ plantilla del modo pide `ochre, denim, cream, pale blue`. Puestas una al lado de
 la otra se notan iguales. Si van juntas en una pantalla, conviene fijar un color
 distinto por imagen en el hueco del vestuario.
 
-**En uso:** `modoD-03-mujer-ladera` en la tarjeta "Crea tu primer prospecto" y
-`modoD-06-hombre-baranda-mar` en "Ingresa a la Academia Olé" (artboards Home,
-Home gris, las dos mobile, Despliegue y Accesos).
-
 ### Antes de generar
 
 - **Avisar y pedir OK antes de usar un conector externo** (ElevenLabs, Canva,

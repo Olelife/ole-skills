@@ -33,7 +33,7 @@ Campo desplegable de 48 px, radio 16, alineado al Campo, con chevron de 18 px. E
 ## Buscador · Mobile
 
 Píldora de 358×44, radio 999, lupa a la izquierda y, con texto, botón para limpiar. Etiqueta «Buscar». [1007:3018]
-- Default: borde `#E0E1DC`, placeholder «Buscar póliza, cliente o folio», ayuda «Busca por nombre, folio o número de póliza.» [1007:2962]
+- Default: borde `#E0E1DC`, placeholder «Buscar por nombre o número», ayuda «Busca por nombre o número de referencia.» [1007:2962]
 - Focus: borde índigo 1,5 px + anillo de foco. [1007:2968]
 - Error: fondo `#FDEEF3`, borde `#C41E56`, «No encontramos resultados para OLE-99999.» en `#9E1543`. [1007:2990]
 - Success: borde `#4AAB87` 1,5 px, «1 resultado encontrado.» en `#3C9171`. [1007:3001]

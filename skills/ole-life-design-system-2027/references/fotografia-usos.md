@@ -21,12 +21,12 @@ La fotografía pone a las personas en el centro: gestos, vínculos y momentos co
 
 Vertical 3:4 para portadas y momentos; vertical 4:5 para retratos; horizontal 3:2 para paisajes, recortado a vertical al maquetar. [77:58]
 
-## Dónde aparece en el portal
+## Dónde aparece en los componentes
 
-- Tarjeta de acceso: foto de 104 px arriba. [8:32]
-- Tarjeta de incentivo: foto de 168 px con velo. [30:95]
-- Tarjeta de novedades, fondo «Foto completa» con scrim. [408:860]
+- `components/TarjetaAcceso.md`: foto de 104 px arriba. [8:32]
+- `components/TarjetaProgreso.md`: foto de 168 px con velo. [30:95]
+- `components/TarjetaDestacada.md`, fondo «Foto completa» con scrim. [408:860]
 
 ## Sin fuente en Figma
 
-La asignación anterior de imágenes por modo (A–D) a pantallas concretas (login, tarjetas de la Home) no tiene fuente en el Figma rebrandeado. Las imágenes `modo-*.jpg` quedan como material anterior; una imagen nueva se pide con las ocho líneas del Imaginario.
+La asignación anterior de imágenes por modo (A–D) a pantallas concretas no tiene fuente en el Figma rebrandeado. Las imágenes `modo-*.jpg` quedan como material anterior; una imagen nueva se pide con las ocho líneas del Imaginario.

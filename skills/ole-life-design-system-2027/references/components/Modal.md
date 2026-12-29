@@ -1,6 +1,6 @@
 # Modal
 
-Fuente: Figma, Popups · 01 Modal: **Modal · Escritorio** [10:2] y **Hoja inferior · Mobile** [10:128]; reglas de navegación [1282:143]. Modales de Comisiones: [1290:1662].
+Fuente: Figma, Popups · 01 Modal: **Modal · Escritorio** [10:2] y **Hoja inferior · Mobile** [10:128]; reglas de navegación [1282:143].
 
 El patrón para cualquier ventana sobre la pantalla: un formulario corto, una confirmación, una elección. En mobile se convierte en Hoja inferior. [10:2]
 
@@ -10,7 +10,7 @@ El patrón para cualquier ventana sobre la pantalla: un formulario corto, una co
 - Título en Modal title (Editorial Today SemiBold 32/36), negro. [10:2] [1282:151]
 - Descripción en Geist Regular 15/20, negro al 75 %. [10:2]
 - Botón cerrar de 44×44, radio 12, Fantasma. [10:2] [158:218]
-- Acciones: botones de 52 px, radio 12 en el ejemplo de invitación («Copiar link», «Enviar por mail», «Enviar por WhatsApp», blancos con borde). [10:2]
+- Acciones: botones de 52 px, radio 12 en el ejemplo para compartir («Copiar link», «Enviar por mail», «Enviar por WhatsApp», blancos con borde). [10:2]
 - Fondo de la pantalla: negro al 62 %. [10:2]
 
 ## Hoja inferior · Mobile
@@ -18,17 +18,18 @@ El patrón para cualquier ventana sobre la pantalla: un formulario corto, una co
 - Sube desde abajo, a todo el ancho, con radio de 24 px arriba; alto máximo 780 px; el contenido hace scroll. [10:128]
 - La opción elegida va en negro con tilde. [10:128]
 
-## Variantes de Comisiones
+## Variantes
 
-- **Calculadora de comisiones**: estado inicial y con resultado proyectado. [1290:1758]
-- **Editar información bancaria**: modal en escritorio y hoja inferior en mobile, con selector de tipo de cuenta en negro. [1290:2042]
-- **Informativo**: explicaciones (fecha de cierre, fecha de depósito, información bancaria). [1290:1834]
+- **Informativo**: explica un dato o una condición, sin pedir información. [1290:1834]
+- **Formulario**: pide o edita datos; en escritorio es modal y en mobile hoja inferior. [1290:2042]
+- **Con resultado**: pasa de un estado inicial a mostrar el resultado de lo que la persona ingresó. [1290:1758]
+- **Compartir**: ver `ModalCompartir.md`.
 
 ## Reglas
 
 - Un solo botón principal por ventana. [135:116]
 - En mobile, siempre hoja inferior en lugar de modal centrado. [1282:143]
-- Los títulos de modal, hoja y login usan Modal title 32/36. [1282:151]
+- Los títulos de modal, hoja y paneles usan Modal title 32/36. [1282:151]
 
 ## Accesibilidad
 
