@@ -1,6 +1,6 @@
 # CampoFormulario
 
-Fuente: Figma, Forms · 01 Campo de texto, componente **Campo** [5:85]; Forms · 08 Primitivos, **Selector** [579:443] y **Buscador · Mobile** [1007:3018]. Las propuestas de tipos de input [1098:750] son propuestas, no componentes finales.
+Origen de extracción: Figma, Forms · 01 Campo de texto, componente **Campo** [5:85]; Forms · 08 Primitivos, **Selector** [579:443] y **Buscador · Mobile** [1007:3018]. Las propuestas de tipos de input [1098:750] son propuestas, no componentes finales.
 
 Un campo de texto con su etiqueta arriba y sus estados.
 

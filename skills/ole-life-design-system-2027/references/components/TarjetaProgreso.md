@@ -1,6 +1,6 @@
 # TarjetaProgreso
 
-Fuente: Figma, Cards, **Tarjeta de progreso por metas** [30:95], **Marcador de meta** [23:9] y **Destacado** [182:171]. Las exploraciones [409:293], [428:231] y [447:830] no son finales.
+Origen de extracción: Figma, Cards, **Tarjeta de progreso por metas** [30:95], **Marcador de meta** [23:9] y **Destacado** [182:171]. Las exploraciones [409:293], [428:231] y [447:830] no son finales.
 
 La tarjeta que muestra el avance hacia metas sucesivas y lleva al detalle. Se usa para objetivos con varias metas y un periodo.
 

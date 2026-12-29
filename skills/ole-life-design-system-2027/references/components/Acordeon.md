@@ -1,6 +1,6 @@
 # Acordeon
 
-Fuente: Figma, Modules, **Acordeón de detalle** [1289:2748].
+Origen de extracción: Figma, Modules, **Acordeón de detalle** [1289:2748].
 
 La sección plegable que oculta un detalle extenso hasta que la persona lo pide. Se usa para contenido complementario; lo que hay que ver siempre queda abierto. Para un formulario en pasos se usa `PasoAcordeon.md`.
 

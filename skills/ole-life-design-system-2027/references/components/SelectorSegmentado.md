@@ -1,6 +1,6 @@
 # SelectorSegmentado
 
-Fuente: Figma, **Selector segmentado** [36:32] y selector segmentado en píldora [1290:1598].
+Origen de extracción: Figma, **Selector segmentado** [36:32] y selector segmentado en píldora [1290:1598].
 
 Dos o más opciones excluyentes en un mismo riel. Se usa para elegir entre pocas opciones que conviene ver todas a la vez, en un formulario o en un modal (por ejemplo, E-mail / WhatsApp / Copiar link). [45:112]
 

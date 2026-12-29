@@ -1,6 +1,6 @@
 # TarjetaOpcion
 
-Fuente: Figma, **Tarjeta de opción** [40:414], **Opción agrupada** [40:283] y **Opción de valor** [40:296].
+Origen de extracción: Figma, **Tarjeta de opción** [40:414], **Opción agrupada** [40:283] y **Opción de valor** [40:296].
 
 La tarjeta de una opción adicional que se agrega o se quita y que, una vez agregada, puede abrir opciones dependientes. Para una decisión simple entre dos opciones se usa la **Tarjeta seleccionable** de `guias-de-uso.md`.
 

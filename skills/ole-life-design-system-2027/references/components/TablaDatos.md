@@ -1,6 +1,6 @@
 # TablaDatos
 
-Fuente: Figma, Forms, **Tabla de datos** [7:48] y **Fila de dato** [7:45].
+Origen de extracción: Figma, Forms, **Tabla de datos** [7:48] y **Fila de dato** [7:45].
 
 La lista de solo lectura de pares etiqueta-valor. Se usa para revisar o consultar datos antes de continuar, o para mostrar un desglose. [7:48]
 

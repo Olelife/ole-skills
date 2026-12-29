@@ -1,6 +1,6 @@
 # Carrusel
 
-Fuente: Figma, Modules, **Carrusel** [593:4227] [593:5210] [593:5211] [1098:3713], **Botón · Flecha carrusel** [615:13537] y **Link · Texto** [615:13439].
+Origen de extracción: Figma, Modules, **Carrusel** [593:4227] [593:5210] [593:5211] [1098:3713], **Botón · Flecha carrusel** [615:13537] y **Link · Texto** [615:13439].
 
 Una sección que muestra por partes una colección de tarjetas en horizontal. Se usa cuando la colección es complementaria y recorrerla no debe ocupar todo el alto de la página; si la persona necesita ver o comparar todos los registros, se usa `Tabla.md`.
 

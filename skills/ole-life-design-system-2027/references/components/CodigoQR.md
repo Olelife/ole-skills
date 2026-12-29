@@ -1,6 +1,6 @@
 # CodigoQR
 
-Fuente: Figma, Forms, **Código QR** [22:87] y QR para compartir [1099:596].
+Origen de extracción: Figma, Forms, **Código QR** [22:87] y QR para compartir [1099:596].
 
 El QR que la persona escanea con el celular para continuar allí, o que descarga y comparte. El QR del dibujo es de ejemplo; en producción se genera con el contenido real. [22:38]
 

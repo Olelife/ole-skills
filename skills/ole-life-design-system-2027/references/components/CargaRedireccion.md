@@ -1,6 +1,6 @@
 # CargaRedireccion
 
-Fuente: Figma, **Carga de redirección** [42:32].
+Origen de extracción: Figma, **Carga de redirección** [42:32].
 
 El estado de espera mientras el sistema lleva automáticamente a la persona a otro destino.
 

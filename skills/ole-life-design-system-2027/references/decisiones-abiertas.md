@@ -1,6 +1,6 @@
 # Lo que el sistema todavía no resuelve
 
-Huecos del sistema, no del producto. Los pendientes de cada pantalla están en su handoff de Figma. Cada punto dice qué cambia según la respuesta.
+Huecos del sistema, no del producto. Los pendientes de cada pantalla están en el diseño de esa pantalla (handoff). Cada punto dice qué cambia según la respuesta.
 
 ## Color
 
@@ -43,4 +43,4 @@ Huecos del sistema, no del producto. Los pendientes de cada pantalla están en s
 - **Breadcrumb:** la descripción dice separador «>» con Icon/Chevron right [1006:1881].
 - **Documentos:** algunos documentos existentes conservan textos en Plus Jakarta Sans y los estilos de color `N-600` `#506878` y `A-300` `#2E88B5`, anteriores al rebranding.
 - **Variables:** no se pudieron leer por API (falta el permiso `file_variables:read`); los nombres de variables salen de Fundamentos y de las descripciones de componentes.
-- **Documentación anterior al rebranding:** la documentación de [1311:1804] y [1070:3493] todavía nombra lima, periwinkle, Plus Jakarta Sans y el tema gris. Para esos componentes vale la página Cards y `tokens.css`.
+- **Documentación anterior al rebranding:** la documentación de [1311:1804] y [1070:3493] todavía nombra lima, periwinkle, Plus Jakarta Sans y el tema gris. Para esos componentes valen las fichas de `components/` y `tokens.css`.

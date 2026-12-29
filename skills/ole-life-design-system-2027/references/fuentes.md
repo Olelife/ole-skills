@@ -1,9 +1,13 @@
 # Fuentes de la skill
 
-La fuente de verdad es el archivo de Figma **Olé Life New Design System 2027**:
+La fuente de verdad es esta skill: `SKILL.md`, sus referencias y sus `assets/`.
+
+**Origen de extracción, en construcción:** Figma **Olé Life New Design System 2027**:
 https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/Ol%C3%A9-Life-New-Design-System-2027
 
-Si un valor de esta skill no coincide con el Figma, vale el Figma y hay que actualizar la skill.
+De ahí se extrajo la información para volcarla en la skill. Este índice y las citas de nodos son referencias temporales: se quitarán cuando se cierren las decisiones abiertas. No hace falta abrir el archivo para implementar.
+
+Si un valor de esta skill no coincide con el Figma, vale la skill. Un cambio del Figma solo pasa a aplicarse cuando se decide y se incorpora a la skill.
 
 ## Páginas de lineamientos del rebranding (Olé v1, diciembre 2026)
 
@@ -49,7 +53,7 @@ Muchos componentes tienen su guía en el campo de descripción de Figma (Botón,
 
 ## Páginas de producto con componentes reutilizables
 
-De estas páginas esta skill solo toma componentes y reglas que sirven en más de una pantalla. El diseño de cada pantalla se toma de su propio handoff de Figma.
+De estas páginas esta skill solo toma componentes y reglas que sirven en más de una pantalla. El layout y el contenido de cada pantalla se toman del diseño de esa pantalla (handoff).
 
 | Página | Nodo | Qué se tomó |
 |---|---|---|

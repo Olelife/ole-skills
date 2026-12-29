@@ -1,6 +1,6 @@
 # Guías de uso por componente · Olé v1
 
-Reglas de uso del Figma «Olé Life New Design System 2027». Cada sección cita su nodo. Si un archivo de `components/` contradice esta guía, vale esta guía.
+Reglas de uso del sistema de diseño 2027. Se extrajeron de Figma «Olé Life New Design System 2027» (origen de extracción, en construcción); cada sección conserva una cita temporal a su nodo. Si un archivo de `components/` contradice esta guía, vale esta guía.
 
 Índice: [Color](#color) · [Forma, espaciado y efectos](#forma-espaciado-y-efectos) · [Botones](#botones) · [Campos](#campos-de-formulario) · [Eyebrow](#eyebrow--volanta) · [Tarjetas](#tarjetas-y-bloques) · [Tablas y listas](#tablas-listas-y-badges) · [Tabs, paginador y breadcrumb](#tabs-paginador-y-breadcrumb) · [Toast, modal y tour](#toast-modal-hoja-inferior-y-tour) · [Navegación](#navegación-y-cabeceras) · [Íconos](#iconografía) · [Footer y cierre](#footer-y-cierre) · [Emails](#emails) · [Movimiento](#movimiento) · [Fotografía](#fotografía) · [Primitivos de formulario](#primitivos-de-formulario-y-banners) · [Estados vacíos y de carga](#estados-vacíos-y-de-carga)
 
@@ -193,7 +193,7 @@ Fuente: Guías 01 · Navegación [1099:593], Sidebar / Nav bar [4:36], Reglas 03
 
 ## Iconografía
 
-Fuente: página Íconos [1279:28125], Guías 01 [53:40].
+Fuente: página Íconos [1279:28125], Guías 01 [53:40]. Todos los SVG están en la skill: ver el catálogo de [iconos.md](iconos.md).
 
 - Línea sobre grilla de 24, `currentColor`, puntas y uniones redondeadas. Menú lateral 18 px trazo 1,7; barra mobile 22 px trazo 1,8 (2,1 activo). Un ícono por sección; el mismo destino usa siempre el mismo ícono. [53:42]
 - Generales [1098:3979]: Icon/Spark 96, Icon/Arrow right, Icon/Arrow left, Icon/Send, Icon/Copy, Icon/Chevron left, Icon/Chevron right, Icon/Bell (20).

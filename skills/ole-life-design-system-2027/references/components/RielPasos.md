@@ -1,6 +1,6 @@
 # RielPasos
 
-Fuente: Figma, Forms · 08 Primitivos, **Stepper** [579:478]; lista de pasos [1148:3285]. El componente «Paso» [7:102] del riel oscuro con lima es anterior al rebranding.
+Origen de extracción: Figma, Forms · 08 Primitivos, **Stepper** [579:478]; lista de pasos [1148:3285]. El componente «Paso» [7:102] del riel oscuro con lima es anterior al rebranding.
 
 El indicador de los pasos de cualquier proceso secuencial, sin el contenido de cada paso. Para mostrar el contenido de cada paso se usa `PasoAcordeon.md`.
 

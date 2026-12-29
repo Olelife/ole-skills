@@ -1,6 +1,6 @@
 # BotonPrimario
 
-Fuente: Figma «Olé Life New Design System 2027», página Buttons: componente **Botón** [4:580], guía de variantes [1098:308], ejemplos por fondo [1098:309] y guía de solo ícono [1098:310]. PillButton es legado [1279:28126].
+Origen de extracción: Figma «Olé Life New Design System 2027», página Buttons: componente **Botón** [4:580], guía de variantes [1098:308], ejemplos por fondo [1098:309] y guía de solo ícono [1098:310]. PillButton es legado [1279:28126].
 
 El botón de acción del portal. Cada variante lleva el nombre del caso en que se usa. **Un solo primario por pantalla.** [135:116] Siempre es una píldora (radio 999), salvo Fantasma. [4:580]
 

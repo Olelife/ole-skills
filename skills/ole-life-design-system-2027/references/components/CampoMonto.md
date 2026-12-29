@@ -1,6 +1,6 @@
 # CampoMonto
 
-Fuente: Figma, **Campo de monto** [36:63].
+Origen de extracción: Figma, **Campo de monto** [36:63].
 
 El campo para elegir un monto dentro de un rango, con botones de disminuir y aumentar.
 

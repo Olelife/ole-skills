@@ -1,6 +1,6 @@
 # SelectorCodigoPais
 
-Fuente: Figma, **Botón de código de país** [38:204], **Lista de códigos de país** [38:205] y **Bandera** [38:187].
+Origen de extracción: Figma, **Botón de código de país** [38:204], **Lista de códigos de país** [38:205] y **Bandera** [38:187].
 
 El selector de código telefónico que va a la izquierda del campo de teléfono.
 
@@ -11,6 +11,22 @@ El selector de código telefónico que va a la izquierda del campo de teléfono.
 - Opción: bandera, país y código en negro al 75 %. [38:205]
 - Banderas: México, Colombia, Perú, Chile, Argentina, Guatemala, Ecuador, Panamá, Costa Rica, Estados Unidos y España. [38:187]
 
+| País | Código telefónico | Bandera |
+|---|---|---|
+| México | +52 | `assets/banderas/mx.svg` |
+| Colombia | +57 | `assets/banderas/co.svg` |
+| Perú | +51 | `assets/banderas/pe.svg` |
+| Chile | +56 | `assets/banderas/cl.svg` |
+| Argentina | +54 | `assets/banderas/ar.svg` |
+| Guatemala | +502 | `assets/banderas/gt.svg` |
+| Ecuador | +593 | `assets/banderas/ec.svg` |
+| Panamá | +507 | `assets/banderas/pa.svg` |
+| Costa Rica | +506 | `assets/banderas/cr.svg` |
+| Estados Unidos | +1 | `assets/banderas/us.svg` |
+| España | +34 | `assets/banderas/es.svg` |
+
+Las banderas miden 22 × 15 px; en este selector usan radio 4 px. Sus colores son propios de cada bandera y no se usan como colores de interfaz.
+
 ## Estados
 
 | Estado | Aspecto |
@@ -19,7 +35,7 @@ El selector de código telefónico que va a la izquierda del campo de teléfono.
 | Abierto | borde índigo + anillo `Olé v1/Foco`, chevron hacia arriba [38:204] |
 | Opción elegida | fondo `#E8F3FF` [38:205] |
 
-La descripción de la lista dice «radio 14» y «elegida en fondo-2 con tilde» [38:205]; el componente dibujado tiene radio 16 y la elegida en `#E8F3FF`. Manda el componente.
+La descripción de la lista dice «radio 14» y «elegida en fondo-2 con tilde» [38:205]; esta skill define radio 16 y la elegida en `#E8F3FF`.
 
 ## Reglas
 

@@ -1,6 +1,6 @@
 # Movimiento
 
-Fuente: Figma, Guías 02 · Movimiento [1099:594]; duraciones de componentes en sus descripciones.
+Origen de extracción: Figma, Guías 02 · Movimiento [1099:594]; duraciones de componentes en sus descripciones.
 
 El movimiento acompaña un cambio que hizo la persona o una espera. No decora.
 

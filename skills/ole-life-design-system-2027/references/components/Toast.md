@@ -1,6 +1,6 @@
 # Toast
 
-Fuente: Figma, Popups · 02 Toast, **Toast** [7:89]. Reglas [1282:143].
+Origen de extracción: Figma, Popups · 02 Toast, **Toast** [7:89]. Reglas [1282:143].
 
 El aviso breve que confirma una acción o informa un error.
 

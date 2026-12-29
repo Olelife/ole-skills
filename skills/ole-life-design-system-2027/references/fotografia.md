@@ -23,15 +23,49 @@ Cada pedido se arma con cuatro piezas: la base, la línea del Imaginario, un ped
 | 07 Life untamed [77:206] | La vida libre, instintiva y en movimiento | Animales en movimiento; espontaneidad; desenfoque de movimiento | Safari o catálogo de fauna; animales posando; cautiverio |
 | 08 Human scale [77:228] | Detalles muy cercanos de una persona | Ojo, pestañas, pecas; luz suave y cálida; profundidad mínima | Piel retocada; maquillaje evidente; ojos irreales |
 
+### Prompts de cada línea
+
+**01 Close to life** [77:90]
+
+> Extreme close-up of the textures of life: water surface with caustic light patterns, ripples and reflections, shot from above, deep cobalt blues with bright white highlights, abstract and tactile, very shallow depth of field.
+
+**02 Feeling alive** [77:113]
+
+> Tight portraits of people at the exact moment they feel alive: laughing, eyes closed, face lifted to the sun. Low golden sun on the skin, deep blue or teal background, warm skin tones. The face fills the frame. Genuine emotion, nothing posed.
+
+**03 Touches of life** [77:135]
+
+> Close framing of gestures and details of connection, never showing full faces: hands reaching toward each other, a child's hand held by an adult's hand, bare feet in grass, a hand touching water. Soft backlight, shallow depth of field, everyday intimacy.
+
+**04 Life in bloom** [77:157]
+
+> Wide, airy landscapes seen through the eyes of someone walking through them: open horizons, tall grass moving in the wind, wide skies, a coastline. Soft light, natural palette of greens, ochres and pale sky, gentle motion blur. No people, or very small ones. Lots of breathing room in the composition.
+
+**05 Life together** [77:179]
+
+> Families, friends and couples in real everyday scenes where what matters is being together: hugging, running across a field, playing on a swing, carrying a child. Warm natural light, medium to wide framing, people shown in their context. Backs and profiles are welcome.
+
+**06 Sparks of life** [77:201]
+
+> Light as a spark: the sun breaking through tree branches with a star-shaped flare, glittering sunlight on water, backlit leaves, sparkling grass at dusk. Bright points of light against darker tones. The photographic echo of a small blue star-shaped brand symbol, but entirely natural and real.
+
+**07 Life untamed** [77:223]
+
+> Life at its freest and most instinctive: animals and landscapes in motion. Birds in flight, horses running across a hill, a person running with dogs, a school of fish, a bear sitting in a meadow. Spontaneity over perfection, motion blur allowed, wide natural scenes, slightly imperfect framing.
+
+**08 Human scale** [77:246]
+
+> Extreme close-up of a human detail: an eye with lashes and a soft reflection, freckles, skin texture, the fine lines of a smile. Soft warm light, rosy and warm tones, real unretouched skin, very shallow depth of field.
+
 **Formatos** [77:58]: vertical 3:4 (portadas de línea y momentos de la landing), vertical 4:5 (retratos y escenas con personas), horizontal 3:2 (paisajes, se recorta a vertical).
 
-**Consejos** [77:63]: un pedido concreto por prompt; varias variantes y elegir la menos «de stock»; revisar manos, dientes y ojos; si sale muy limpia, «visible film grain, slight motion blur, imperfect framing»; si sale muy saturada, «muted, natural color»; no pedir texto ni logos; personas reales y de la región, diversas, sin personas reales identificables.
+**Consejos** [77:63]: un pedido concreto por prompt (un sujeto, una acción, un lugar, una hora del día y un encuadre); varias variantes y elegir la menos «de stock»; revisar manos, dientes y ojos; si sale muy limpia, «visible film grain, slight motion blur, imperfect framing»; si sale muy saturada, «muted, natural color»; no pedir texto ni logos; personas reales y de la región, diversas, sin personas reales identificables.
 
 Las descripciones de Close to life y Human scale están deducidas de las imágenes y el Figma pide validarlas con Marca. [77:76] [77:232]
 
 
-Plantillas reutilizables para generar imágenes con el lenguaje visual de las
-referencias (ver `referencias-visuales.md`, referencias 03 y 04).
+Plantillas reutilizables para generar imágenes con el lenguaje visual de la
+marca definido en esta skill.
 
 **Cómo se usa:** vos me tirás un concepto ("una familia protegida", "el primer
 día de un asesor", "crecimiento"). Yo elijo el modo, lo traduzco a una escena

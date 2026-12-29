@@ -1,6 +1,6 @@
 # Modal
 
-Fuente: Figma, Popups · 01 Modal: **Modal · Escritorio** [10:2] y **Hoja inferior · Mobile** [10:128]; reglas de navegación [1282:143].
+Origen de extracción: Figma, Popups · 01 Modal: **Modal · Escritorio** [10:2] y **Hoja inferior · Mobile** [10:128]; reglas de navegación [1282:143].
 
 El patrón para cualquier ventana sobre la pantalla: un formulario corto, una confirmación, una elección. En mobile se convierte en Hoja inferior. [10:2]
 

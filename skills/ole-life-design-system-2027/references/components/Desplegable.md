@@ -1,6 +1,6 @@
 # Desplegable
 
-Fuente: Figma, **Botón de desplegable** [37:26], **Lista desplegable** [37:96] y **Opción de lista** [37:39].
+Origen de extracción: Figma, **Botón de desplegable** [37:26], **Lista desplegable** [37:96] y **Opción de lista** [37:39].
 
 El campo que abre una lista de opciones para elegir una. Se usa cuando hay varias opciones y conviene ocultarlas hasta que la persona las necesite (por ejemplo, «Selecciona un país»).
 
@@ -25,7 +25,7 @@ El campo que abre una lista de opciones para elegir una. Se usa cuando hay varia
 
 - Hover: fondo `#F6F6F3`. [37:34]
 - Elegida: fondo negro, texto blanco y tilde. [37:37]
-- La descripción de Opción de lista dice «elegida en fondo-2» [37:39]; el componente dibujado la muestra en negro. Manda el componente.
+- La descripción de Opción de lista dice «elegida en fondo-2» [37:39]; esta skill define la opción elegida en negro.
 
 ## Reglas
 

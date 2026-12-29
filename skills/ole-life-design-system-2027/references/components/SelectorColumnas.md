@@ -1,6 +1,6 @@
 # SelectorColumnas
 
-Fuente: Figma, **Menú de columnas** [19:180] y **Opción de columna** [19:179].
+Origen de extracción: Figma, **Menú de columnas** [19:180] y **Opción de columna** [19:179].
 
 El menú para mostrar u ocultar columnas de la tabla.
 

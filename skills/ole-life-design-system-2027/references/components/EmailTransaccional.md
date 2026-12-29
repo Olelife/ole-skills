@@ -1,6 +1,6 @@
 # EmailTransaccional
 
-Fuente: Figma, Emails · Variante C · Editorial [153:345], sección [1099:592].
+Origen de extracción: Figma, Emails · Variante C · Editorial [153:345], sección [1099:592].
 
 La plantilla común de los correos transaccionales de Olé. Un correo no lee variables CSS: los valores van escritos en línea.
 

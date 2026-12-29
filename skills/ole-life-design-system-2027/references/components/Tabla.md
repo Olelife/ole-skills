@@ -1,6 +1,6 @@
 # Tabla
 
-Fuente: Figma, **Tabla** [34:191], **Encabezado de tabla** [32:187], fila [32:277], **Menú de acciones** [32:278], **Pie de tabla** [32:295], **Tarjeta de tabla · mobile** [34:460], vacío [34:429], carga [51:1511], **Paginador numérico** [1006:1864], totales [1281:1060], **Tarjeta de detalle · Mobile** [1290:1152], Pipeline [20:173] [20:142], badges [20:141]. Reglas [1282:186].
+Origen de extracción: Figma, **Tabla** [34:191], **Encabezado de tabla** [32:187], fila [32:277], **Menú de acciones** [32:278], **Pie de tabla** [32:295], **Tarjeta de tabla · mobile** [34:460], vacío [34:429], carga [51:1511], **Paginador numérico** [1006:1864], totales [1281:1060], **Tarjeta de detalle · Mobile** [1290:1152], Pipeline [20:173] [20:142], badges [20:141]. Reglas [1282:186].
 
 La tabla para listar una colección de registros con las mismas columnas. Se usa con Filtros, Selector de columnas y Selector de vista. [34:191]
 

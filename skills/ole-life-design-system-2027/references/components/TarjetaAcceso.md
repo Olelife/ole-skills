@@ -1,6 +1,6 @@
 # TarjetaAcceso
 
-Fuente: Figma, Cards, **Tarjeta de acceso** [8:32].
+Origen de extracción: Figma, Cards, **Tarjeta de acceso** [8:32].
 
 La tarjeta con foto que lleva a otra sección o recurso. Se usa para ofrecer accesos directos a destinos distintos.
 

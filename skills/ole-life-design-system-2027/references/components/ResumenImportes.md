@@ -1,6 +1,6 @@
 # ResumenImportes
 
-Fuente: Figma, **Resumen de importes** [41:323], **Caja de importe** [41:299], **Fila de desglose** [41:322] y **Barra de importe · Mobile** [41:375].
+Origen de extracción: Figma, **Resumen de importes** [41:323], **Caja de importe** [41:299], **Fila de desglose** [41:322] y **Barra de importe · Mobile** [41:375].
 
 El panel lateral que muestra un importe principal, su desglose y las acciones para continuar. Se usa antes de confirmar una operación que tiene un total.
 

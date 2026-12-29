@@ -1,6 +1,6 @@
 ---
 name: ole-life-design-system-2027
-description: "Implements and reviews Olé Life web UI against the 2027 design system after the Olé v1 rebranding: brand colors (indigo, plum, lilac, mint, sand, stone), Geist and Editorial Today typography, the new Olé logo with the spark inside the O, spacing, and usage guides for buttons, fields, cards, tables, badges, tabs, toast, modal, navigation, icons, footer, motion and photography. Contains only the shared design system; each screen's layout comes from its own Figma handoff. Use when building or reviewing any Olé Life web UI or email, or when someone mentions the design system, tokens, índigo, ciruela, spark or the 2027 visual language."
+description: "Implements and reviews Olé Life web UI against the 2027 design system after the Olé v1 rebranding: brand colors (indigo, plum, lilac, mint, sand, stone), Geist and Editorial Today typography, the new Olé logo with the spark inside the O, spacing, and usage guides for buttons, fields, cards, tables, badges, tabs, toast, modal, navigation, icons, footer, motion and photography. Contains only the shared design system; each screen's layout comes from its own screen design (handoff). This skill is the source of truth for the design system. Use when building or reviewing any Olé Life web UI or email, or when someone mentions the design system, tokens, índigo, ciruela, spark or the 2027 visual language."
 ---
 
 # Sistema de diseño Olé Life 2027 · rebranding Olé v1
@@ -9,24 +9,28 @@ Esta skill sirve para construir y revisar la web, los correos y los documentos d
 
 ## 1. Qué es y alcance
 
-**Esto es el design system; el diseño de cada pantalla se toma del handoff de Figma de esa pantalla.** [77:349]
+**Esto es el design system; el layout y el contenido de cada pantalla se toman del diseño de esa pantalla (handoff).** [77:349]
 
-| Este archivo y sus referencias | Handoff de Figma de cada pantalla |
+| Este archivo y sus referencias | Diseño de cada pantalla (handoff) |
 | --- | --- |
 | Fundamentos, tokens, marca, componentes reutilizables y reglas transversales | Layout, jerarquía de contenido, textos, destinos de navegación y pasos de un flujo concreto |
 
-Usar esta skill al crear o revisar cualquier pantalla del portal, correo, PDF o UI de Olé Life. Al mantenerla, agregar solo lo que sirva para más de una pantalla. Si el handoff necesita algo que el sistema no tiene, no crear una variante por cuenta propia: anotarlo.
+Usar esta skill al crear o revisar cualquier pantalla del portal, correo, PDF o UI de Olé Life. Al mantenerla, agregar solo lo que sirva para más de una pantalla. Si el handoff necesita algo que el sistema no tiene, no crear una variante por cuenta propia: anotarlo. Si el diseño de una pantalla contradice el design system, para colores, tipografía, componentes y demás reglas compartidas se aplica esta skill y se anota la diferencia.
 
-**Fuente de verdad:** Figma [Olé Life New Design System 2027](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/Ol%C3%A9-Life-New-Design-System-2027). El índice de páginas y nodos está en [fuentes.md](references/fuentes.md). El canvas anterior de Claude Design, con lima, periwinkle, Plus Jakarta Sans y el logo viejo, es solo historia.
+**Fuente de verdad:** esta skill (este archivo, `references/` y `assets/`). Contiene los valores, las reglas y los recursos necesarios para implementar; no hace falta abrir otra herramienta.
 
-**Citas:** cada dato cita su nodo entre corchetes, por ejemplo [75:10]. Para abrirlo, agregar `?node-id=75-10` a la URL del archivo (los dos puntos pasan a guion). Un nombre de Figma como `surface/section` se escribe `--surface-section` en CSS.
+**Origen de extracción, en construcción:** Figma [Olé Life New Design System 2027](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/Ol%C3%A9-Life-New-Design-System-2027). La información se extrajo de ahí y se volcó en esta skill. Si el Figma cambia, ese cambio no se aplica hasta que se decida e incorpore a la skill. El índice temporal de páginas y nodos está en [fuentes.md](references/fuentes.md). El canvas anterior de Claude Design, con lima, periwinkle, Plus Jakarta Sans y el logo viejo, es solo historia.
+
+**Citas temporales:** los números entre corchetes, por ejemplo [75:10], indican de qué nodo se extrajo el dato. Se quitarán cuando se cierren las decisiones abiertas. El valor o la regla ya está escrito en la skill. Un nombre de token como `surface/section` se escribe `--surface-section` en CSS.
 
 **Si dos reglas no coinciden**, seguir este orden:
 
-1. Figma vigente (Olé v1). Actualizar la skill si quedó desactualizada.
-2. Para las contradicciones internas del Figma, los defaults **provisorios** de la sección 6, que prevalecen sobre las demás referencias en esos casos puntuales.
+1. Los defaults **provisorios** de la sección 6 de este archivo, que prevalecen sobre las demás referencias en esos casos puntuales.
+2. Este archivo, `SKILL.md`, para las demás reglas.
 3. [tokens.css](references/tokens.css) junto con [tokens.json](references/tokens.json), y [guias-de-uso.md](references/guias-de-uso.md).
 4. Los archivos de `references/components/` y las demás referencias. Lo marcado «sin fuente en Figma» o como propuesta o exploración no se usa como componente final.
+
+Si se encuentra una contradicción dentro de la skill, anotarla y corregirla en la propia skill.
 
 [readme.md](references/readme.md) conserva la voz de la marca, pero sus fundamentos visuales son anteriores al rebranding: no copiar colores ni tipografía de ahí.
 
@@ -127,7 +131,15 @@ font: var(--type-body);
 | `--type-eyebrow` | Geist | 12 / 16 | 500 | +8 % | Volanta en MAYÚSCULAS, de 1 a 3 palabras, antes de un título [96:548] |
 | `--type-otp` | Geist Mono | 40 / 48 | 600 | 12 px | Código de verificación [239:4295] |
 
-Las cabeceras del portal usan Editorial Today con medidas propias: 42/48 en la cabecera de escritorio [1281:1329] y 26 en la de detalle [1288:2211]. Tomar el estilo exacto del handoff y no copiar el tamaño de 150 px a una cabecera compacta.
+Las cabeceras del portal usan Editorial Today con medidas propias. No copiar el tamaño de 150 px a una cabecera compacta.
+
+| Cabecera | Estilo del título | Padding (arriba / lateral / abajo) |
+| --- | --- | --- |
+| Escritorio, sección [1281:1329] | Editorial Today 42/48, peso 600, tracking −1 % | 32 / 40 / 28 px |
+| Escritorio, detalle simple o con acciones [1288:2165] [1288:2190] | Editorial Today 26/29,12 (112 %), peso 700, tracking −3 % | 32 / 40 / 28 px |
+| Mobile, principal con acción o detalle [1288:2202] [1288:2210] | Editorial Today 26/29,12 (112 %), peso 700, tracking −3 % | 16 / 16 / 16 px |
+
+La descripción opcional de la cabecera de detalle va debajo del título, separada por 10 px, en Geist 14,5/22,48, peso 400. El título y las acciones de escritorio se separan 24 px; en mobile la acción ocupa todo el ancho.
 
 ### 3.3 Espaciado, radios, sombras y grilla
 
@@ -161,7 +173,7 @@ En general, las superficies se separan con cambios de fondo y bordes de 1 px. Us
 
 ### 3.4 Iconografía
 
-Fuente: [Iconografía](references/guias-de-uso.md#iconografía). Usar el set propio de la página **Íconos** de Figma [1279:28125]: generales [1098:3979], formulario [1098:747], navegación Light [1088:1719] y lista [1098:3978]. Son íconos de línea sobre una grilla de 24, con puntas y uniones redondeadas, en `currentColor`. No mezclar otras familias ni usar emoji [53:42].
+Fuente: [Iconografía](references/guias-de-uso.md#iconografía). Usar el set propio incluido en la skill, con todos los SVG en [iconos.md](references/iconos.md) [1279:28125]: generales [1098:3979], formulario [1098:747], navegación Light [1088:1719] y lista [1098:3978]. Son íconos de línea sobre una grilla de 24, con puntas y uniones redondeadas, en `currentColor`. No mezclar otras familias ni usar emoji [53:42].
 
 | Uso | Tamaño | Trazo |
 | --- | --- | --- |
@@ -189,7 +201,7 @@ No estirar, rotar, redibujar, recolorear ni pintar el logo con máscaras. `asset
 
 ### 3.6 Movimiento
 
-Fuente: [movimiento.md](references/movimiento.md) [53:76]. Máximo **320 ms**. Figma define la curva solo para el menú lateral. **Provisorio:** en los demás elementos usar la misma curva, `cubic-bezier(.2,.8,.2,1)`, salvo que la ficha del componente indique otra.
+Fuente: [movimiento.md](references/movimiento.md) [53:76]. Máximo **320 ms**. La curva solo está definida para el menú lateral. **Provisorio:** en los demás elementos usar la misma curva, `cubic-bezier(.2,.8,.2,1)`, salvo que la ficha del componente indique otra.
 
 | Elemento | Duración y curva |
 | --- | --- |
@@ -327,7 +339,7 @@ Leer primero la sección correspondiente de [guias-de-uso.md](references/guias-d
 
 ### Responsive
 
-**Breakpoints por defecto (provisorios):** Figma muestra escritorio (lienzo de 1920) y mobile (390), pero no define cortes. Usar estos; si el proyecto ya tiene otros que reproducen el handoff, conservarlos.
+**Breakpoints por defecto (provisorios):** los diseños de referencia son escritorio (lienzo de 1920) y mobile (390); los cortes todavía no están decididos. Usar estos; si el proyecto ya tiene otros que reproducen el handoff, conservarlos.
 
 | Rango | Ancho | Aplicación |
 | --- | --- | --- |
@@ -360,13 +372,13 @@ Más ejemplos en [readme.md](references/readme.md#voz-y-contenido).
 
 ## 6. Decisiones abiertas
 
-Detalle en [decisiones-abiertas.md](references/decisiones-abiertas.md). Los siguientes defaults son **recomendaciones provisorias de esta skill, no definiciones de Figma**. Aplicarlos, anotar en la verificación cuáles se usaron y reemplazarlos cuando diseño decida. No cambiar los tokens compartidos hasta entonces.
+Detalle en [decisiones-abiertas.md](references/decisiones-abiertas.md). Los siguientes defaults son **decisiones provisorias de esta skill, todavía sin cierre definitivo**. Aplicarlos, anotar en la verificación cuáles se usaron y reemplazarlos cuando diseño decida. No cambiar los tokens compartidos hasta entonces.
 
-| Tema | Qué falta o contradice Figma | Default provisorio |
+| Tema | Qué falta o qué está en conflicto | Default provisorio |
 | --- | --- | --- |
 | Editorial Today | No hay archivo de fuente cargado [75:226]. En web se usó Geist y en algunos PDF, Geist Serif. | **Provisorio:** mantener todos los tokens `--type-*` con su peso y tamaño, y usar Geist como reemplazo en web, correos y PDF. Ya es el primer fallback de `--font-display`; al incorporar el archivo con `@font-face`, todo vuelve a Editorial Today. |
-| Breakpoints | Figma no define cortes entre mobile y escritorio. | **Provisorio:** mobile < 768 px; tablet 768–1023 px; escritorio ≥ 1024 px, como en la sección 5. |
-| Variables no legibles | La API de Figma no permite leer las variables (falta `file_variables:read`). | **Provisorio:** usar los valores de `tokens.css` y `tokens.json`, tomados de Fundamentos y de los componentes. Si falta uno, revisar el nodo aplicado en Figma; no crear un token nuevo sin citar su origen. |
+| Breakpoints | Falta definir los cortes entre mobile y escritorio. | **Provisorio:** mobile < 768 px; tablet 768–1023 px; escritorio ≥ 1024 px, como en la sección 5. |
+| Variables no legibles | La API de Figma no permite leer las variables (falta `file_variables:read`). | **Provisorio:** usar los valores de `tokens.css` y `tokens.json`, tomados de Fundamentos y de los componentes. Si falta uno, usar el token semántico existente más adecuado y anotarlo en la nota de verificación; no crear un token nuevo sin registrarlo en esta skill con su origen. |
 | Hover del CTA negro | Fundamentos y PillButton usan ciruela [75:151] [93:142]; el Botón del portal usa `#2A2A2A` [615:12700]. | **Provisorio:** usar `var(--action-cta-hover)`, ciruela `#2C104D`, en todos los botones negros: es el token oficial y unifica el hover. |
 | Blanco sobre índigo | La etiqueta blanca sobre `#2C90FF` da 3,21:1 [93:206]. | **Provisorio:** conservar el fondo índigo y usar texto e ícono negros (`#000000`, 6,54:1) en botones y controles activos sobre índigo, incluido el hover `#1A7AE6` (4,97:1). Solo en estos casos se aparta de `--action-indigo-text`. |
 | Anillo de error | `--focus-ring-error` es `#B3213F` [101:50]; el error vigente es `#C41E56`. | **Provisorio:** usar un anillo `0 0 0 1px var(--ui-error)`, igual al borde del campo. |
@@ -382,7 +394,7 @@ Detalle en [decisiones-abiertas.md](references/decisiones-abiertas.md). Los sigu
 
 ### Implementar
 
-1. **Leer el handoff** de Figma de la pantalla, el correo o el documento: de ahí salen el layout, el contenido y los destinos.
+1. **Tomar el layout y el contenido del diseño de la pantalla** (handoff), del correo o del documento, junto con los destinos de navegación. Para los fundamentos y los componentes se aplica esta skill.
 2. **Cargar los tokens** enlazando [tokens.css](references/tokens.css). Usar los nombres semánticos vigentes, no los alias anteriores.
 3. **Cargar las fuentes** como indica [tipografia.md](references/tipografia.md) y asignar a cada texto un estilo `--type-*` con su tracking.
 4. **Elegir los componentes** en el catálogo de la sección 4. Leer sus variantes, estados y reglas de sí/no en [guias-de-uso.md](references/guias-de-uso.md) y después la ficha de `references/components/<Nombre>.md`.
@@ -429,10 +441,10 @@ El script no ve el layout. Revisar sobre la interfaz, en escritorio y en mobile:
 
 - [ ] El copy usa tú. El botón dice qué pasa. No hay emoji.
 - [ ] Ninguna transición dura más de 320 ms; con movimiento reducido, el cambio es instantáneo. [53:76]
-- [ ] Una foto sigue una línea del Imaginario de [70:6]. Antes de llevar una imagen generada a producción, una persona del equipo confirma que sirve para una aseguradora.
+- [ ] Una foto sigue una línea del Imaginario de [fotografia-usos.md](references/fotografia-usos.md) [70:6]. Antes de llevar una imagen generada a producción, una persona del equipo confirma que sirve para una aseguradora.
 - [ ] El contraste es suficiente, el foco es visible y todos los controles se usan con teclado.
 - [ ] La nota de verificación indica qué defaults provisorios se aplicaron.
 
 ## Mantenimiento de la skill
 
-Editar el valor en `references/tokens.json` y el mismo valor en `references/tokens.css`, y anotar el nodo de Figma. Si cambia el logo, reemplazar los SVG de `assets/` exportándolos del componente oficial Logo [70:15]. Cuando diseño cierre una decisión abierta, actualizar el token, esta página y la referencia afectada, y quitar el default provisorio.
+Los cambios del design system se hacen en esta skill. Si se toma información nueva de Figma (origen de extracción, en construcción), volcarla completa acá. Editar el valor en `references/tokens.json` y el mismo valor en `references/tokens.css`, y anotar su origen; mientras existan las citas temporales, incluir el nodo. Si cambia el logo, un ícono, una bandera o una trama, reemplazar el archivo en `assets/` para que la skill conserve el recurso oficial. Cuando diseño cierre una decisión abierta, actualizar el token, esta página y la referencia afectada, y quitar el default provisorio. Cuando se cierren todas las decisiones abiertas, quitar las referencias a Figma y sus nodos de toda la skill.

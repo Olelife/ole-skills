@@ -1,6 +1,6 @@
 # Fotografía · usos
 
-Fuente: Figma, · Fotografía [70:6], Imaginario de ocho líneas. Prompts en `fotografia.md`.
+Origen de extracción: Figma, · Fotografía [70:6], Imaginario de ocho líneas. Prompts en `fotografia.md`.
 
 La fotografía pone a las personas en el centro: gestos, vínculos y momentos cotidianos. La naturaleza es el escenario, nunca la protagonista. [77:6]
 

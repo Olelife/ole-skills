@@ -4,7 +4,7 @@
 
 Un solo sistema para toda la web de Olé Life.
 
-Este es el sistema de diseño de la web de Olé Life: el color, la tipografía, los componentes y las reglas que comparten todas las pantallas. Esto es el design system; el diseño de pantallas se toma del handoff de Figma de cada pantalla. Está pensado para que quien retome el trabajo no tenga que preguntarle a nadie por qué algo se ve como se ve.
+Este es el sistema de diseño de la web de Olé Life: el color, la tipografía, los componentes y las reglas que comparten todas las pantallas. Esto es el design system; el layout y el contenido de cada pantalla se toman del diseño de esa pantalla (handoff). Está pensado para que quien retome el trabajo no tenga que preguntarle a nadie por qué algo se ve como se ve.
 
 ## Cómo leerlo
 
@@ -16,7 +16,7 @@ La entrada principal es `../SKILL.md`. Después se leen los fundamentos y los to
 4. **Navegación** (`navegacion.md`), **movimiento** (`movimiento.md`) y **fotografía** (`fotografia.md`, `fotografia-usos.md`).
 5. **Decisiones abiertas** (`decisiones-abiertas.md`). Lo que el sistema todavía no resuelve.
 
-Los lineamientos vigentes viven en el Figma «Olé Life New Design System 2027» ([abrir el Figma](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/Ol%C3%A9-Life-New-Design-System-2027)), con el rebranding Olé v1 de diciembre 2026. Si hay diferencia, el Figma es lo más reciente. El índice de nodos está en `fuentes.md` y las guías de uso por componente en `guias-de-uso.md`. La fuente anterior, el canvas de Claude Design «New Onboarding flow — Petra», queda solo como historia.
+La fuente de verdad es esta skill, que empieza en [`SKILL.md`](../SKILL.md), con el rebranding Olé v1 de diciembre 2026. Figma «Olé Life New Design System 2027» ([Figma](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/Ol%C3%A9-Life-New-Design-System-2027)) es el origen de extracción, en construcción. Si hay diferencia, vale la skill. El índice temporal de nodos está en `fuentes.md`; esas referencias se quitarán cuando se cierren las decisiones abiertas. Las guías de uso por componente están en `guias-de-uso.md`. La fuente anterior, el canvas de Claude Design «New Onboarding flow — Petra», queda solo como historia.
 
 ## La regla que sostiene todo
 

@@ -1,8 +1,9 @@
 /*
   Olé Life · Sistema de diseño 2027 · rebranding «Olé v1» (diciembre 2026)
-  Fuente: Figma «Olé Life New Design System 2027» (GAJ4L2QX88FOk5fQSaioNp).
-  Cada bloque cita el nodo de donde sale el valor.
-  Los nombres con prefijo de Figma (brand, surface, text, action, ui...) son los tokens vigentes.
+  Tokens oficiales de esta skill, que es la fuente de verdad del sistema.
+  Origen de extracción, en construcción: Figma «Olé Life New Design System 2027» (GAJ4L2QX88FOk5fQSaioNp).
+  Cada bloque cita temporalmente el nodo de donde salió el valor; las citas se quitarán cuando se cierren las decisiones abiertas.
+  Los nombres con prefijo semántico (brand, surface, text, action, ui...) son los tokens vigentes.
   Los nombres anteriores al rebranding quedan como alias al final, solo para no romper código existente.
 */
 
@@ -151,7 +152,7 @@
 /* ---------------------------------------------------------------------------
    Alias anteriores al rebranding. No usarlos en pantallas nuevas.
    Apuntan al token vigente más cercano para que el código viejo no quede sin valor.
-   El tema gris anterior [data-theme="gris"] ya no existe en el Figma.
+   El tema gris anterior [data-theme="gris"] ya no forma parte del sistema.
 --------------------------------------------------------------------------- */
 :root {
   --marca-1: var(--brand-indigo);

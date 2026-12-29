@@ -1,6 +1,6 @@
 # ModalCompartir
 
-Fuente: Figma, Popups, **Modal para compartir** [45:112].
+Origen de extracción: Figma, Popups, **Modal para compartir** [45:112].
 
 El modal para compartir un contenido por correo, por WhatsApp o copiando el link. Se usa cuando hay que elegir un solo canal y configurar su envío.
 

@@ -1,6 +1,6 @@
 # CabeceraOscura
 
-Fuente: Figma, **Cabecera oscura de marca** [42:2].
+Origen de extracción: Figma, **Cabecera oscura de marca** [42:2].
 
 La cabecera oscura de marca de una página: logo, selector de idioma, línea de contexto y título. Se usa cuando la página se muestra sin el menú lateral y necesita identificar la marca.
 
