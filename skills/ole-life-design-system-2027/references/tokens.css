@@ -92,6 +92,7 @@
   --type-h3: 400 60px/65px var(--font-display);             /* −3% */
   --type-modal-title: 600 32px/36px var(--font-display);    /* −2% · modal, hoja inferior y login [188:2739] */
   --type-caption: 400 20px/28px var(--font-display);
+  --type-document-title: 400 28px/32px var(--font-display); /* Tittles-Documents [1352:46209] */
   --type-h4: 400 36px/44px var(--font-sans);                /* −3% */
   --type-section: 400 44px/44px var(--font-sans);           /* −3% */
   --type-paragraph: 400 24px/32px var(--font-sans);         /* −2% */

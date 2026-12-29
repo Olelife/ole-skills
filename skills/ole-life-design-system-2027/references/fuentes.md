@@ -45,7 +45,28 @@ Si un valor de esta skill no coincide con el Figma, vale el Figma y hay que actu
 | Emails | [25:2](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=25-2) |
 | MISC (Rayos, Cortes) | [339:8739](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=339-8739) |
 
-Los componentes del archivo no tienen descripción cargada en Figma (el campo `description` está vacío). Las guías están escritas como texto dentro de los frames.
+Muchos componentes tienen su guía en el campo de descripción de Figma (Botón, PillButton, Logo, ProductCard, StatBlock, TestimonialCard, Footer, ClosingSection, Eyebrow, íconos Icon/*, paginador, breadcrumb, tabs, top bar, menús y piezas de tabla). El resto de las guías está escrito como texto dentro de los frames. Las variables del archivo no se pueden leer con el token disponible (la API pide el permiso `file_variables:read`): los nombres de variables salen de Fundamentos y de las descripciones.
+
+## Páginas de producto con documentación o patrones reutilizables
+
+| Página | Nodo | Qué se tomó |
+|---|---|---|
+| Home ✅ | [253:16](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=253-16) | Módulos, carruseles y temas de la Home |
+| Mi cartera ✅ · 08 Documentación y exploraciones | [1334:3237](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1334-3237) | Comportamiento de tabla [303:437] (orden y filtros por columna; anterior al rebranding en colores) |
+| Incentivos ✅ · 05 Documentación interna | [1311:1804](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1311-1804) | Reglas de la tarjeta de incentivo y estados vacíos; usa tokens anteriores |
+| Configuración ✅ · 06 Documentación | [1070:3493](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1070-3493) | Menú de cuenta, hoja Más con «Tu cuenta», interruptor de pago de comisiones |
+| Policy Kit ✅ | [1352:30349](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1352-30349) | `documentos-pdf.md` |
+| Invoice Cliente ✅ | [1352:40775](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1352-40775) | `documentos-pdf.md` |
+| Recibo Comisiones ✅ | [1352:40132](https://www.figma.com/design/GAJ4L2QX88FOk5fQSaioNp/?node-id=1352-40132) | `documentos-pdf.md` |
+| Reportes 🚧, Advisor App 🚧, Landing Ofertas Cliente 🚧 | | En construcción: no se toman como referencia |
+| Link de Asesor ⛔️, Cotizador Cliente ⛔️, Payments ⛔️, Solicitud de Cliente ⛔️ | | Bloqueadas: pantallas de producto, sin patrones nuevos |
+
+## Estilos del archivo
+
+- Texto «Olé v1/…»: ver `tipografia.md`. Además: `Tittles-Documents` [1352:46209], Editorial Today 28/32, títulos de documentos.
+- Efecto: Chip hairline [69:71], Sombra suave [101:47], Sombra elevada [101:48], Foco [101:49], Foco error [101:50], Sombra texto sobre foto [182:189], Sombra editorial [1155:1840].
+- Color: A-300 `#2E88B5`, N-600 `#506878`, White y White/100. Son estilos de documentos o de librerías externas, fuera de la paleta Olé v1.
+- No hay estilos de grilla publicados; la grilla de escritorio está dibujada en Fundamentos [75:412] y los documentos usan una grilla de 5 columnas.
 
 ## Fuente anterior
 

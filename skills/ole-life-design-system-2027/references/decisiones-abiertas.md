@@ -57,3 +57,13 @@ Huecos del sistema, no del producto. Los pendientes de cada pantalla están en s
 - **Tipos de input** [1098:750] y las secciones «Exploración» de Cards e Indicadores son propuestas, no componentes finales.
 - **Menú:** la guía de navegación no lista Reportes [53:20], pero el menú lateral actual lo incluye [1088:1717].
 - Los archivos de `components/` están reescritos contra el Figma. Quedan sin fuente en el Figma rebrandeado: las animaciones de ambiente (malla, pulso, lectura), el riel oscuro de pasos, el módulo oscuro del alta, el login sobre oscuro y la asignación de fotos por modo A–D.
+
+## Encontrado en la revisión completa del archivo (29/12/2026)
+
+- **Menú de tres puntos en tablas:** la regla de tablas pide «columna fija de acciones a la derecha con menú de 3 puntos» [1282:87] y existe el «Menú de acciones» [32:278], pero el ícono «Ícono lista/Puntos verticales» dice «OBSOLETO en tablas y filas: las acciones van visibles con instancias de Botón (sin menú de tres puntos)» [18:33]. La skill mantiene el menú ⋮ hasta que diseño lo confirme.
+- **Tu progreso semanal** [374:845]: el hito «Haz una venta» usa verde `#5C9F1C`, que no está en la paleta. Falta confirmar si es un color válido o si debe pasar a un token.
+- **Top bar mobile:** el componente mide 70 px en Sección [1005:5910] y la regla dice 68 px [1282:127].
+- **Breadcrumb:** la descripción dice separador «>» con Icon/Chevron right [1006:1881].
+- **Documentos:** el kit de póliza conserva textos en Plus Jakarta Sans y los estilos de color `N-600` `#506878` y `A-300` `#2E88B5`, anteriores al rebranding.
+- **Variables:** no se pudieron leer por API (falta el permiso `file_variables:read`); los nombres de variables salen de Fundamentos y de las descripciones de componentes.
+- **Documentación de producto anterior al rebranding:** la documentación interna de Incentivos [1311:1804] y de Configuración [1070:3493] todavía nombra lima, periwinkle, Plus Jakarta Sans y el tema gris. Para esos componentes vale la página Cards y `tokens.css`.

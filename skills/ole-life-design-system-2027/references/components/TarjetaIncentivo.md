@@ -31,7 +31,13 @@ Destacado: menta. Oscuro: ciruela. [182:171]
 
 ## Reglas
 
-- Las barras de progreso van en índigo. [1282:182]
+- Toda la tarjeta es el enlace al detalle: sin flecha ni botones. En hover sube 2 px y pasa a sombra elevada; con movimiento reducido no se mueve. [30:95]
+- Foto de 168 px con velo de negro del 0 % (hasta el 30 % del alto) al 78 % abajo; nunca texto sobre la foto sin velo. Encima, tipo y periodo («Viaje · 01/Jul – 31/Dic») y nombre de hasta dos líneas. [30:95]
+- Chip de estado en palabras: «Meta N de M», «En curso», «Próximo», «Ganado», «Finalizado». [30:95]
+- Booster: «Booster ×N · hasta dd/Mmm». Sin booster no hay píldora ni espacio reservado. [182:171]
+- Grilla de 2 columnas con 24 px de separación y mínimo de 330 px por tarjeta; 1 columna en mobile. Todas las tarjetas de una fila miden lo mismo. [30:95]
+- No mezclar con la tarjeta de acceso: esa lleva foto de 104 px. [30:95]
+- La descripción del componente todavía nombra tokens anteriores (ink, acento, tipo-2, tipo-5); los colores vigentes son los de `tokens.css`.
 
 ## Accesibilidad
 

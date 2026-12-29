@@ -154,7 +154,9 @@ Fuente: Modules 06 y 07 [1098:3716] [1098:3717].
 
 - Tab [1007:1822]: activa con texto negro y contador negro con número blanco; inactiva con contador `#E8F3FF`. La fila de tabs lleva borde inferior `#E0E1DC`.
 - Paginador numérico [1006:1864]: «Mostrando 1–8 de 12», página actual como botón principal chico, las demás secundarias.
-- Breadcrumb · Escritorio [1006:1881]: niveles anteriores en índigo, separados por «›»; obligatorio en vistas de detalle de escritorio. [1282:126]
+- Breadcrumb · Escritorio [1006:1881]: va sobre el lienzo claro, por fuera del encabezado y arriba del título. Niveles anteriores como enlace en `text/link`, página actual en `text/secondary`, separados por «>» (Icon/Chevron right en `text/tertiary`). No lleva botón «<» circular: en escritorio se vuelve con la ruta. Niveles=2 (Sección > Actual) o 3 (Sección > Sub-sección > Actual). En mobile no se usa: ahí va la top bar con «<». Obligatorio en vistas de detalle de escritorio. [1282:126]
+- Paginador numérico [1006:1864]: reemplaza al paginador de cuadrados redondeados de las tablas; todos sus botones son instancias de Botón circulares. El contador se edita con la propiedad Resumen. [1006:1864]
+- Tab [1007:1822]: el subrayado índigo de 3 px va solo bajo la pestaña activa, del ancho de la pestaña; nunca cruza toda la lista. La lista lleva una línea fina inferior en `border/default` y pestañas de ancho parejo (358 px en mobile). [1007:1823]
 - Link de texto [1098:3715]: «Ver todos» en `text/link` `#0A5BC0`.
 
 ## Toast, modal, hoja inferior y tour
@@ -198,6 +200,10 @@ Fuente: página Íconos [1279:28125], Guías 01 [53:40].
 - Formulario [1098:747]: Ícono/Ojo 18, Ícono/Alerta 16, Buscar, Cerrar, Chevron, Calendario, Sobre, Mas, Menos, Subir, Check, CheckCirculo, Archivo (20).
 - Navegación Light [1088:1719]: Inicio, Cartera, Agencia, Comisiones, Incentivos, Academia, Reportes, Menú, Chevron arriba, Candado, Flecha, Más, Salir, Cerrar, Puntos (24).
 - Lista [1098:3978]: Filtros, Columnas, Tabla, Pipeline, Persona, Bandera, Check, Cerrar, Puntos verticales, Calendario, Flecha (24).
+- Los íconos Icon/* de interfaz miden 20 × 20 con trazo de 1,67 px y extremos redondeados; el color lo da la variable `boton/icono` (blanco, negro, suave) según la variante del Botón. Si van solos, el control necesita nombre accesible: Icon/Arrow left «Volver», Icon/Chevron left «Volver» o «Página anterior», Icon/Chevron right, Icon/Bell «Notificaciones», Icon/Send «Reenviar invitación», Icon/Copy (copiar un link). [151:263] [1005:5867] [1005:5871] [972:2004] [972:2008]
+- Icon/Spark [70:10]: ornamento de marca (cierres, portadas, fondos oscuros), no ícono de interfaz: no sirve como botón ni como viñeta. Decorativo (`aria-hidden`). [70:10]
+- Ícono/Alerta [5:6]: siempre acompaña al mensaje de error; el color solo no alcanza.
+- Ícono lista/Puntos verticales [18:33]: el Figma lo marca «OBSOLETO en tablas y filas: las acciones van visibles con instancias de Botón (sin menú de tres puntos)». Choca con la regla de tablas [1282:87] y con el Menú de acciones [32:278]; ver `decisiones-abiertas.md`.
 - Icon/Arrow right [96:347]: 20×20, trazo blanco, siempre dentro de un contenedor oscuro. Decorativa si acompaña texto; si va sola, el control necesita nombre accesible («Conoce más sobre Vida»). No rotarla para otra dirección.
 
 ## Footer y cierre
@@ -233,3 +239,44 @@ Fuente: · Fotografía [70:6].
 - Formatos: vertical 3:4 (portadas y momentos), vertical 4:5 (retratos y escenas con personas), horizontal 3:2 (paisajes, se recorta a vertical). [77:58]
 - Personas reales y de la región, diversas en edad, rasgos y contexto; no generar personas reales identificables. [77:69]
 - Las descripciones de Close to life y Human scale están deducidas de las imágenes y falta validarlas con Marca. [77:76] [77:232]
+
+## Primitivos del alta y banners
+
+Fuente: Forms 08 · Primitivos Onboarding INT 2027 [1098:748].
+
+- **Selector** [579:443]: campo desplegable de 48 px, radio 16, alineado al Campo [5:85]. Default, Focus, Error, Disabled. [579:399]
+- **Tarjeta seleccionable** [579:458]: radio card para decisiones binarias o de tipo de titular («Persona física / Empresa», «Sí / No»). Radio 16. Default: blanca con borde. Seleccionada: borde y control en índigo. [579:446]
+- **Stepper** [579:478]: paso de las barras de progreso horizontales de 4 o 5 pasos (Bienvenida y wizard de alta). Completado en verde `#4AAB87`; Actual con número en índigo; Pendiente con aro piedra. [579:460]
+- **Banner de estado** [579:568]: aviso contextual del alta, 760 × 76, radio 16, con CTA opcional del Botón oficial. [579:481]
+
+| Tipo | Fondo del ícono | CTA de ejemplo |
+|---|---|---|
+| Info | `#E6F2FF`, ícono `#1B5CA7` | «Completar alta» |
+| En revisión | `#F1EBF8`, ícono ciruela | «Ver resumen» |
+| Corrección requerida | `#FFF6DD`, ícono `#7A4A00` | «Corregir ahora» |
+| Aprobado | `#EEFEF5`, ícono `#3C9171` | «Ir a mi portal» |
+| Error | `#FDEEF3`, ícono `#9E1543` | «Reintentar» |
+
+- **Carga de archivo** [579:603]: dropzone para documentación fiscal y de identidad (W-8BEN, W-9, pasaporte o identificación). Vacío (440 × 148): «Arrastra tu documento aquí o haz clic para subir», «PDF, JPG o PNG · Máx. 10 MB», «Seleccionar archivo». Archivo cargado (440 × 72): nombre, «1.4 MB · Cargado correctamente». [579:571]
+- **Buscador · Mobile** [1007:3018]: píldora de 358 × 44. Siempre lleva la lupa (Ícono/Buscar) a la izquierda, en `text/secondary` (`text/disabled` si está deshabilitado), y el botón de limpiar cuando hay texto. Estados Default, Focus, Filled, Error, Success y Disabled. [1007:3018]
+
+## Tooltips y avisos del menú
+
+- **Tooltip de menú** [51:289]: en el menú contraído, cada ícono muestra su nombre al pasar el cursor, a la derecha del ítem y centrado en alto. Fondo oscuro, borde blanco 14 %, 12,5/600, radio 8, padding 7/11.
+- **Aviso de ítem bloqueado** [51:291]: al pasar por un ítem bloqueado (contrato sin firmar) explica por qué está cerrado, en el mismo globo que el tooltip. El ítem no navega. Texto: «Disponible al terminar tu alta».
+- El tooltip se abre también con foco de teclado y se asocia con `aria-describedby`.
+
+## Estados vacíos y de carga
+
+- **Tabla vacía** [34:429]: centrada, con aire; título 16/700, una línea que sugiere qué cambiar y, si hay filtros, «Limpiar filtros» (secundario).
+- **Tabla cargando** [51:1511]: el encabezado real y seis filas esqueleto con barras en el ancho aproximado de cada columna, que se desvanecen hacia abajo. La píldora de estado y las acciones conservan su forma. Sin spinner: el esqueleto ya dice dónde va cada dato.
+- **Pipeline sin registros** [20:173]: «Sin cotizaciones» dentro de la columna.
+- **Buscador sin resultados** [1098:746]: «No encontramos resultados para …».
+- **Avisos** (Ejemplos de uso, en construcción) [118:295]: «No tienes más avisos · Te avisaremos cuando haya novedades.» [119:373]
+- Un vacío dice qué pasó y qué hacer; no culpa a la persona.
+
+## Patrones gráficos, módulos y documentos
+
+- Tramas Rayos y Cortes: `patrones-graficos.md` [339:8739].
+- Módulos de la Home (comisiones, progreso semanal, carruseles, novedades) y de Comisiones: `modulos-home-y-comisiones.md` [4:34].
+- PDFs (kit de póliza, factura, recibo de comisiones): `documentos-pdf.md`.

@@ -27,6 +27,10 @@ Al crear o revisar una pantalla del portal, el alta, el login, el cotizador, un 
 | El menú del portal | `references/navegacion.md`, más `references/components/MenuLateral.md` o `references/components/MenuMobile.md` |
 | Animación | `references/movimiento.md` |
 | Fotografía | `references/fotografia.md` y `references/fotografia-usos.md` |
+| Módulos de la Home y de Comisiones (carruseles, progreso semanal, ciclo actual) | `references/modulos-home-y-comisiones.md` |
+| Tramas de marca Rayos y Cortes | `references/patrones-graficos.md` |
+| PDFs: kit de póliza, factura, recibo de comisiones | `references/documentos-pdf.md` |
+| Banners, primitivos del alta, tooltips y estados vacíos | `references/guias-de-uso.md` |
 | Login, contraseña, verificación y recupero | `references/flujo-de-login.md` |
 | Invitación con QR | `references/flujo-de-qr.md` |
 | Un componente | `references/components/<Nombre>.md`, contrastado con `references/guias-de-uso.md` |
