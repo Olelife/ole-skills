@@ -83,6 +83,16 @@ Feature Map: `advisor-portfolio`. Playwright: cartera, período de gracia, notas
 
 Dueño: `ole-api-policy`. Cotización y solicitud previas en quotation y client. El runner de policy también deja en S3Mock el PDF de certificado de póliza, sintético y sin PII.
 
+## Mi cartera
+
+Feature Map: `advisor-portfolio`. GROWTH-253. `GET /api-advisor-portal/v1/portfolio` en `ole-api-advisorportal`.
+
+- Solo INT. 404 si el país no es INT o si `/growth/<env>/int/portfolio` no es `true`. Fuera de prod, `GROWTH_INT_PORTFOLIO_ENABLED=true` prende esa flag sin SSM.
+- Seed: `db/goose-seed/20261229130000_portfolio_casuisticas.sql`. Leads, solicitudes y pólizas sintéticas de `seed.int.agent`, con emails `@example.test`.
+- `required_action`: `contact`, `continue_quote`, `complete_application`, `sign_application`, `respond_requirement`, `collect_payment`. El query `required_action` filtra en el servidor.
+
+Dueño: `ole-api-advisorportal`. La póliza listada sigue necesitando el seed de policy cuando el journey lee `ole-api-policy`.
+
 ## Pagos y checkout
 
 Feature Map: `payments-checkout`. Playwright: pagos BR, primer pago INT, e2e Nomad + pago.
