@@ -1,38 +1,65 @@
 # SelectorIdioma
 
-> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+Fuente: Figma, Navegación · 04 Selector de idioma, **Selector de idioma** [10:186], **Menú de idiomas** [10:187], compacto [51:296] y **Lista de idiomas · compacta** [51:303].
 
-La píldora con la bandera y el nombre del idioma que permite cambiar el idioma del portal desde el pie del login.
+El selector para cambiar el idioma del portal (ES / EN / PT).
 
 ## Anatomía
 
-- **Cerrado:** un `<details>` cuyo `<summary>` es una píldora de 40px de alto, `radius-full`, fondo `papel`, `borde` de 1px y `sombra-tarjeta`. Adentro, la bandera (22×15, esquinas de 3px y un filo de 1px en `sombra` al 10%), el nombre del idioma en 14px y peso 600 y una flecha hacia abajo en `texto-2`. El `summary` lleva `aria-label="Idioma: Español"`.
-- **Abierto:** una lista de 188px de ancho mínimo que abre **hacia arriba** (el selector vive al pie de la pantalla), con `radius-lg`, `borde` y `sombra-panel`. Un ítem por idioma: bandera, nombre en su propio idioma y, en el activo, fondo `fondo-2` y un tilde en `tipo-4`.
-
-## Idiomas y banderas
-
-| Idioma | Se escribe | Bandera |
-|---|---|---|
-| Español | Español | España |
-| Inglés | English | Estados Unidos |
-| Portugués | Português | Brasil |
-
-Cada idioma se nombra en su propio idioma (`lang="en"`, `lang="pt"`), para que quien no lee español encuentre el suyo.
+- Píldora de 40 px con bandera, nombre del idioma y chevron. [10:186]
+- Menú de idiomas con radio 16, que se abre hacia arriba; el actual con fondo `#E8F3FF` y tilde. [10:187]
+- Compacto: solo el código («ES») con chevron. [51:296]
+- Lista compacta: cada idioma escrito en su propio idioma; el activo en negrita con tilde. [51:303]
 
 ## Reglas
 
-- Va a la derecha de "¿Ya tienes cuenta? Inicia sesión", en escritorio y en mobile.
-- Las banderas son SVG dibujados, nunca emoji, y son lo único con color fuera de la paleta además de la G de Google.
-- Sobre `ink` (login oscuro) la píldora pasa a vidrio: fondo blanco al 8%, borde blanco al 16%, texto blanco.
+- Pendiente: las banderas representan países, no idiomas; falta definir si se mantienen. [54:135]
+- En el login, el selector va al pie. [54:18]
 
-## Variante compacta (cotizador cliente)
+## Accesibilidad
 
-En la `CabeceraCotizacion` el selector va arriba a la derecha, sobre `ink`, y abre **hacia abajo**.
+- `aria-label` «Idioma», `aria-haspopup="listbox"` y `aria-expanded`.
+- Cada opción con `lang` del idioma que nombra.
 
-- **Cerrado:** píldora de vidrio de 40px (fondo blanco al 6%, borde blanco al 22%, texto blanco 13,5px en 600) con un globo de 17px, el código del idioma (ES, EN, PT) y la flecha. Hover: fondo blanco al 12%. Sin bandera: el espacio es chico y el código alcanza.
-- **Abierto:** lista clara de 180px alineada a la derecha, radio 14px, `sombra-panel`, con los idiomas escritos en su propio idioma; el activo con tilde.
-- `aria-label="Idioma: Español"`, lista `role="listbox"`.
+## Responsive
+
+Normal en escritorio; compacto en espacios chicos y en mobile.
+
+## Ejemplo
+
+```tsx
+const idiomas = [{ code: "es", nombre: "Español" }, { code: "en", nombre: "English" }, { code: "pt", nombre: "Português" }];
+
+export function SelectorIdioma({ valor, onChange, compacto }: { valor: string; onChange: (c: string) => void; compacto?: boolean }) {
+  const [abierto, setAbierto] = React.useState(false);
+  const actual = idiomas.find((i) => i.code === valor)!;
+  return (
+    <div className="ole-idioma">
+      <button type="button" aria-label="Idioma" aria-haspopup="listbox" aria-expanded={abierto} className="ole-idioma__boton" onClick={() => setAbierto(!abierto)}>
+        {compacto ? actual.code.toUpperCase() : actual.nombre} <span aria-hidden="true">⌄</span>
+      </button>
+      {abierto && (
+        <ul role="listbox" className="ole-idioma__menu">
+          {idiomas.map((i) => (
+            <li key={i.code} role="option" lang={i.code} aria-selected={i.code === valor} onClick={() => { onChange(i.code); setAbierto(false); }}>{i.nombre}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+```
+
+```css
+.ole-idioma { position: relative; display: inline-block; }
+.ole-idioma__boton { height: 40px; padding: 0 14px; display: inline-flex; align-items: center; gap: var(--space-8);
+  border-radius: var(--radius-pill); background: var(--surface-base); border: 1px solid var(--border-default); font: var(--type-label); }
+.ole-idioma__menu { position: absolute; bottom: 44px; right: 0; margin: 0; padding: 6px; list-style: none; min-width: 160px;
+  background: var(--surface-base); border: 1px solid var(--border-default); border-radius: var(--radius-block); box-shadow: var(--shadow-raised); }
+.ole-idioma__menu li { height: 40px; display: flex; align-items: center; padding: 0 12px; border-radius: var(--radius-fantasma-md); cursor: pointer; }
+.ole-idioma__menu li[aria-selected="true"] { background: var(--action-indigo-tint); }
+```
 
 ## Tokens
 
-`papel`, `borde`, `texto`, `texto-2`, `fondo-2`, `tipo-4`, `sombra`, `sombra-tarjeta`, `sombra-panel`, `radius-full`, `radius-lg`.
+`--surface-base`, `--border-default`, `--action-indigo-tint`, `--radius-pill`, `--radius-block`, `--shadow-raised`, `--type-label`.

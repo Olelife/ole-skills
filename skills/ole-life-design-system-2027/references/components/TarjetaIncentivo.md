@@ -1,52 +1,88 @@
 # TarjetaIncentivo
 
-> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+Fuente: Figma, Incentivos: **Tarjeta de incentivo** [30:95], **Marcador de meta** [23:9] y **Booster** [182:171]. Las exploraciones [409:293], [428:231] y [447:830] no son finales.
 
-La card de un incentivo en las listas de Incentivos: qué se puede ganar, cuánto lleva la persona y qué le falta para la próxima meta.
+La tarjeta de un incentivo con sus metas y el avance del asesor.
 
-Se usa en la vista asesor, en "Mis incentivos" de la vista agencia y en sus versiones mobile. Está dibujada en el canvas, página "[Handoff] Incentivos", con su documentación en el frame "6 · Reglas de diseño de la card de incentivo".
+## Anatomía
 
-## Estructura
+- Tarjeta de 360 px de ancho, radio 16, fondo blanco, borde. [30:95]
+- Foto de 168 px con velo; encima, el booster, la volanta y el título en blanco. [30:95]
+- «Llevas acumulando» y el chip «Meta 1 de 5». [30:95]
+- Barra de progreso con degradado de `#1F0B38` a `#2C90FF`, con un marcador por meta ubicado por monto. [30:95]
 
-De arriba abajo:
+## Variantes
 
-1. **Foto de 168px** con un velo de `ink`. Arriba a la izquierda, la píldora de booster si la hay. Abajo, sobre el velo, el tipo y el periodo y el nombre del incentivo.
-2. **Cuerpo**, con 18px de padding arriba y 20px a los lados y abajo, y 16px entre bloques:
-   - lo acumulado (etiqueta y valor) con el chip de estado a la derecha;
-   - la barra de metas con un marcador por meta;
-   - debajo de cada marcador, el monto y el premio.
+- Metas: 5 o 3. [30:95]
 
-No lleva flecha ni botones: **toda la card es el enlace al detalle**.
+## Marcador de meta
 
-## Medidas y tokens
-
-| Parte | Regla |
+| Estado | Aspecto |
 |---|---|
-| Contenedor | `papel`, `borde` de 1px, `radius-lg`, `sombra-tarjeta`, overflow oculto. Hover: sube 2px y pasa a `sombra-panel` (200ms). |
-| Foto | 168px de alto, `object-fit: cover`, `object-position: 50% 40%`, fondo `fondo-1` mientras carga. |
-| Velo | Gradiente de `ink` de 0% (hasta el 30% del alto) a 78% abajo. |
-| Booster | Píldora de 26px, `radius-full`, fondo `ink`, texto `acento` 12px/700, rayo de 13px; a 16px del borde superior e izquierdo. |
-| Tipo y periodo | `volanta-chica`, tracking 0,14em, blanco al 82%: "Viaje · 01/Jul – 31/Dic". |
-| Nombre | 20px/700, interlineado 1,15, tracking −0,02em, blanco; máximo dos líneas. A 18px de los lados y 14px del borde inferior de la foto. |
-| Acumulado | Etiqueta en `etiqueta` / `texto-2`; valor en 22px/700 / `texto`, sin cortar. |
-| Chip de estado | 28px, `radius-full`, aro de 1px en `borde`, 12px/700, `texto`. |
-| Barra | Pista de 6px en `fondo-1`; relleno de `tipo-2` a `tipo-5` hasta el valor actual. |
-| Marcadores | 18px, uno por meta y ubicado por monto. Alcanzada: `tipo-2` con tilde blanco. Siguiente: `papel`, aro de 1px en `texto` y halo de 3px de `marca-1` al 22%, con el número. Pendiente: `papel`, aro en `borde`, número en `texto-2`. |
-| Metas y premios | Alineados a la derecha bajo cada marcador. Monto 11px/600 en `texto-2` ("US$ 25K"). Premio 11px/700: `texto` si la meta está alcanzada o es la siguiente, `texto-2` si no. |
+| Alcanzada | círculo negro con tilde blanco [23:9] |
+| Siguiente | blanco, aro negro y halo de 3 px índigo, con el número [23:9] |
+| Pendiente | blanco, aro `#E0E1DC`, número en negro al 75 % [23:9] |
+
+Marcadores de 18 px. [30:95]
+
+## Booster
+
+Destacado: menta. Oscuro: ciruela. [182:171]
 
 ## Reglas
 
-- **El lima solo vive en la píldora de booster, sobre `ink`.** Es la única excepción a "las tarjetas no usan ni oscuro ni lima" y se sostiene porque la píldora es una superficie oscura propia. No se pinta nada más en lima.
-- **Nunca texto sobre la foto sin el velo.** El velo es lo que garantiza el contraste del blanco sobre cualquier foto.
-- **El booster se resume en una línea:** "Booster ×N · hasta dd/Mmm". Fechas, condiciones y estados (activo, muy pronto, finalizado) van en el detalle. Sin booster no hay píldora ni espacio reservado.
-- **El periodo se escribe dd/Mmm – dd/Mmm.** El año va solo en el detalle.
-- **La etiqueta del acumulado depende de la métrica:** prima ("Llevas acumulando" / "Acumulaste"), pólizas ("Llevas" / "Vendiste"), persistencia ("Persistencia actual" / "final"), subasesores ("Calificaron").
-- **El chip dice el estado en palabras:** "Meta N de M", "En curso", "Próximo", "Ganado" (con tilde) o "Finalizado". Nunca solo un color.
-- **Premios cortos**, de una o dos palabras ("2 cupos", "US$ 500", "ROYAL"). Si no entra, se resume y el detalle lo explica.
-- **En la grilla:** dos columnas con 24px de separación y un mínimo de 330px por card; una columna en mobile. Todas las cards miden lo mismo hasta la barra.
-- **En el tema gris** la foto va con `filter: grayscale(1)`.
-- **No se mezcla con `TarjetaAcceso`:** esa no usa oscuro ni lima y su foto mide 104px.
+- Las barras de progreso van en índigo. [1282:182]
+
+## Accesibilidad
+
+- La barra con `role="progressbar"`, `aria-valuenow`, `aria-valuemin` y `aria-valuemax`.
+- El estado de cada meta en texto oculto.
+
+## Responsive
+
+En mobile la tarjeta ocupa el ancho disponible.
+
+## Ejemplo
+
+```tsx
+export function TarjetaIncentivo({ foto, titulo, acumulado, metaActual, metas }: {
+  foto: string; titulo: string; acumulado: string; metaActual: number; metas: number;
+}) {
+  return (
+    <article className="ole-incentivo">
+      <div className="ole-incentivo__foto" style={{ backgroundImage: `url(${foto})` }}>
+        <h3>{titulo}</h3>
+      </div>
+      <div className="ole-incentivo__cuerpo">
+        <span>Llevas acumulando</span><strong>{acumulado}</strong>
+        <span className="ole-incentivo__chip">Meta {metaActual} de {metas}</span>
+        <div className="ole-incentivo__barra" role="progressbar" aria-valuenow={metaActual} aria-valuemin={0} aria-valuemax={metas}>
+          {Array.from({ length: metas }, (_, i) => (
+            <span key={i} className={`ole-incentivo__meta ${i + 1 < metaActual ? "alcanzada" : i + 1 === metaActual ? "siguiente" : ""}`}>{i + 1}</span>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+```
+
+```css
+.ole-incentivo { width: 360px; max-width: 100%; overflow: hidden; background: var(--surface-base);
+  border: 1px solid var(--border-default); border-radius: var(--radius-block); }
+.ole-incentivo__foto { height: 168px; padding: var(--space-16); display: flex; align-items: flex-end; background-size: cover;
+  color: var(--text-inverse); background-color: var(--brand-plum); }
+.ole-incentivo__foto h3 { margin: 0; font: var(--type-card-title); }
+.ole-incentivo__cuerpo { padding: var(--space-16); display: grid; gap: 6px; font: var(--type-small); }
+.ole-incentivo__chip { justify-self: start; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--surface-section); font: var(--type-label); }
+.ole-incentivo__barra { position: relative; display: flex; justify-content: space-between; align-items: center; height: 8px; margin-top: 12px;
+  border-radius: 4px; background: linear-gradient(90deg, #1f0b38, var(--brand-indigo)); }
+.ole-incentivo__meta { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-base);
+  border: 1px solid var(--border-default); font: 600 10px/1 var(--font-sans); }
+.ole-incentivo__meta.alcanzada { background: var(--brand-black); color: var(--brand-white); border-color: var(--brand-black); }
+.ole-incentivo__meta.siguiente { border-color: var(--brand-black); box-shadow: 0 0 0 3px rgba(44,144,255,.22); }
+```
 
 ## Tokens
 
-`papel`, `borde`, `ink`, `acento`, `texto`, `texto-2`, `fondo-1`, `tipo-2`, `tipo-5`, `marca-1`, `radius-lg`, `radius-full`, `sombra-tarjeta`, `sombra-panel`, y los estilos `volanta-chica` y `etiqueta`.
+`--surface-base`, `--surface-section`, `--border-default`, `--brand-indigo`, `--brand-black`, `--brand-plum`, `--radius-block`, `--radius-pill`.

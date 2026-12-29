@@ -34,7 +34,7 @@ Al crear o revisar una pantalla del portal, el alta, el login, el cotizador, un 
 
 Componentes: BarraEdicion, BotonPrimario, CabeceraCotizacion, CampoCodigo, CampoFormulario, CampoMonto, CargaRedireccion, ChipInvitacion, CodigoQR, CompartirCotizacion, Desplegable, EmailTransaccional, Filtros, MenuLateral, MenuMobile, Modal, ModuloAlta, PasoCotizador, RequisitosContrasena, ResumenCotizacion, ResumenPrima, RielPasos, SelectorCodigoPais, SelectorColumnas, SelectorIdioma, SelectorSegmentado, SelectorVista, Tabla, TablaDatos, TarjetaAcceso, TarjetaCobertura, TarjetaIncentivo, Toast, Tour.
 
-Los archivos de `components/`, `navegacion.md`, `movimiento.md` y los flujos conservan medidas y comportamientos del sistema anterior al rebranding. Sus colores, tipografía, logo y variantes se leen contra `guias-de-uso.md` y `tokens.css`: si hay diferencia, mandan estos dos.
+Los archivos de `components/`, `navegacion.md`, `movimiento.md`, los flujos y `fotografia-usos.md` están reescritos contra el Figma del rebranding, con el nodo citado en cada dato. Lo que no existe en ese Figma está marcado «sin fuente en Figma». Si hay diferencia con `guias-de-uso.md` o `tokens.css`, mandan estos dos.
 
 ## Fundamentos en una línea cada uno
 

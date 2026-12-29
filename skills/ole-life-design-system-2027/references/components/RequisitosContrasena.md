@@ -1,30 +1,67 @@
 # RequisitosContrasena
 
-> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+Fuente: Figma, Forms · 03 Contraseña e invitación, **Requisito de contraseña** [6:89]. Flujo: Guías 04 [54:12].
 
-La lista que acompaña a "Crea tu contraseña" y dice, mientras la persona escribe, qué le falta a la contraseña.
+La lista que acompaña a «Crea tu contraseña» y dice, mientras la persona escribe, qué le falta a la contraseña. «Crear cuenta» se habilita al cumplir los tres requisitos. [54:12]
 
 ## Anatomía
 
-- Una `<ul aria-label="Requisitos de la contraseña">` debajo de los dos campos, con 14px por 16px de padding, `radius-md`, fondo papel al 70% y `borde` de 1px.
-- Tres ítems fijos, en este orden: **Mínimo 8 caracteres**, **Al menos un número**, **Las contraseñas coinciden**. 12,5px.
-- A la izquierda de cada ítem, un círculo de 18px que dice el estado. El estado también se dice en texto para lectores de pantalla (" · Pendiente", " · Cumplida", " · No cumplida", oculto a la vista).
+- Lista debajo de los dos campos de contraseña, dentro de un contenedor blanco con borde 1 px `#E0E1DC`, radio 12 y padding 14/16. [6:89]
+- Cada ítem: indicador circular de 18 px + texto Geist Regular 12/16 (`Olé v1/Helper`), con 10 px de separación y 9 px entre ítems. [6:76]
+- Ítems del flujo: «Mínimo 8 caracteres» [6:78], «Al menos un número» y «Las contraseñas coinciden».
 
 ## Estados de cada ítem
 
-| Estado | Círculo | Texto |
+| Estado | Indicador | Texto |
 |---|---|---|
-| **Pendiente** | Aro de 1,5px en `marca-2`, vacío | `texto-2`, peso 500 |
-| **En progreso** | Igual que pendiente | Suma el conteo en `texto` y peso 700: "Mínimo 8 caracteres · 6/8" |
-| **Cumplida** | Relleno `tipo-2` con un tilde blanco | `texto`, peso 600 |
-| **No cumplida** | Aro de 2px en `error` con una cruz en `error` | `error`, peso 700 |
+| Pendiente | aro de 1,5 px `#E0E1DC`, vacío | negro [6:76] |
+| Cumplida | círculo relleno `#3C9171` con tilde | negro [6:79] |
+| No cumplida | aro de 2 px `#C41E56` con cruz | `#C41E56` [6:84] |
 
 ## Reglas
 
-- La lista se evalúa en vivo, a diferencia de los campos, que se validan al salir. Un ítem solo pasa a "No cumplida" después de que la persona salió del campo; mientras escribe, queda pendiente.
-- Con los tres cumplidos, "Crear cuenta" se habilita.
-- El ítem no cumplido va acompañado del mensaje de error en el campo correspondiente: "Agrega al menos un número." o "Las contraseñas no coinciden."
+- La lista se evalúa en vivo; los campos se validan al salir.
+- El ítem no cumplido va acompañado del mensaje del campo: «Agrega al menos un número.» [5:24]
+- Si se valida que la contraseña nueva no sea igual a la anterior, falta definir cómo se muestra (pendiente del Figma). [54:143]
+
+## Accesibilidad
+
+- `<ul aria-label="Requisitos de la contraseña">`.
+- El estado se dice también en texto para lectores de pantalla («Pendiente», «Cumplida», «No cumplida»), oculto a la vista: no depende solo del color ni del ícono.
+
+## Responsive
+
+Sin variante propia en Figma; la lista ocupa el ancho del formulario (máximo 384 px en escritorio). [54:18]
+
+## Ejemplo
+
+```tsx
+const textos = { pendiente: "Pendiente", cumplida: "Cumplida", "no-cumplida": "No cumplida" } as const;
+
+export function RequisitosContrasena({ items }: { items: { texto: string; estado: keyof typeof textos }[] }) {
+  return (
+    <ul className="ole-requisitos" aria-label="Requisitos de la contraseña">
+      {items.map((it) => (
+        <li key={it.texto} className={`ole-requisito ole-requisito--${it.estado}`}>
+          <span className="ole-requisito__indicador" aria-hidden="true" />
+          {it.texto}<span className="sr-only"> · {textos[it.estado]}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+```css
+.ole-requisitos { list-style: none; margin: 0; padding: 14px 16px; display: grid; gap: 9px;
+  background: var(--surface-base); border: 1px solid var(--border-default); border-radius: var(--radius-fantasma-md); }
+.ole-requisito { display: flex; align-items: center; gap: 10px; font: var(--type-helper); color: var(--text-primary); }
+.ole-requisito__indicador { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border-default); }
+.ole-requisito--cumplida .ole-requisito__indicador { background: var(--ui-success-icon); border: 0; }
+.ole-requisito--no-cumplida { color: var(--ui-error); }
+.ole-requisito--no-cumplida .ole-requisito__indicador { border: 2px solid var(--ui-error); }
+```
 
 ## Tokens
 
-`papel`, `borde`, `texto`, `texto-2`, `tipo-2`, `marca-2`, `error`, `radius-md`.
+`--surface-base`, `--border-default`, `--ui-success-icon`, `--ui-error`, `--radius-fantasma-md`, `--type-helper`.

@@ -1,22 +1,64 @@
 # TarjetaAcceso
 
-> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+Fuente: Figma, Home · Tarjeta de acceso, **Tarjeta de acceso** [8:32].
 
-Un acceso a algo que se puede hacer hoy, sin esperar el alta. Van de a tres, bajo el encabezado "Mientras tanto".
+La tarjeta de la Home que lleva a una sección del portal.
 
-## Estructura
+## Anatomía
 
-Foto de 104px de alto arriba, y debajo: volanta, título, una descripción y un enlace con flecha. Fondo `papel`, `borde` de 1px, `radius-md` y `sombra-tarjeta`.
+- Tarjeta de 260×252, radio 12, fondo blanco, borde 1 px `#E0E1DC`. [8:32]
+- Foto de 104 px de alto arriba. [8:32]
+- Volanta, título, descripción y enlace «Cotizar ahora →» en `#0A5BC0`. [8:32]
+
+## Variantes
+
+Cotizador, Academia y Comisiones; cambian la foto, la volanta, el título, la descripción y el enlace. [8:32]
 
 ## Reglas
 
-- **No usan ni oscuro ni lima.** Esos dos están reservados al módulo y ahí se sostiene la jerarquía. Las tarjetas se diferencian con la foto y con el velo de marca.
-- **Cada foto lleva un velo de color propio**, que va de más fuerte arriba a casi nada abajo: `velo-1` al 22% en la de cotizador, `velo-2` al 24% en la de la Academia, `velo-3` al 20% en la de comisiones.
-- **El encuadre de la foto es 50% 24%.** Las fotos son 16:9 y la tarjeta es mucho más apaisada, así que el recorte es solo vertical y hay que anclarlo para que la cara entre completa.
-- **En el tema gris, la foto va con `filter: grayscale(1)`.** No es un token porque no es un color.
-- Mismo borde, mismo padding y misma altura de foto en las tres. Cuando se repite, se alinea.
-- En mobile las tres pasan a un carrusel: apiladas medirían 690px contra 210.
+- Un solo enlace por tarjeta.
+- La foto sigue `fotografia.md` (Imaginario [70:6]).
+
+## Accesibilidad
+
+- El título es un encabezado; el enlace con texto que diga a dónde lleva.
+- La foto decorativa con `alt=""`.
+
+## Responsive
+
+En mobile las tarjetas pueden ir en carrusel horizontal o apilarse.
+
+## Ejemplo
+
+```tsx
+export function TarjetaAcceso({ foto, volanta, titulo, descripcion, enlace, href }: {
+  foto: string; volanta: string; titulo: string; descripcion: string; enlace: string; href: string;
+}) {
+  return (
+    <article className="ole-acceso">
+      <img src={foto} alt="" className="ole-acceso__foto" />
+      <div className="ole-acceso__cuerpo">
+        <span className="ole-acceso__volanta">{volanta}</span>
+        <h3>{titulo}</h3>
+        <p>{descripcion}</p>
+        <a href={href}>{enlace} →</a>
+      </div>
+    </article>
+  );
+}
+```
+
+```css
+.ole-acceso { width: 260px; min-height: 252px; overflow: hidden; background: var(--surface-base);
+  border: 1px solid var(--border-default); border-radius: var(--radius-fantasma-md); }
+.ole-acceso__foto { width: 100%; height: 104px; object-fit: cover; }
+.ole-acceso__cuerpo { padding: var(--space-16); display: grid; gap: 6px; }
+.ole-acceso__volanta { font: var(--type-eyebrow); letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); }
+.ole-acceso h3 { margin: 0; font: 500 18px/24px var(--font-sans); }
+.ole-acceso p { margin: 0; font: var(--type-small); color: var(--text-secondary); }
+.ole-acceso a { font: var(--type-label); color: var(--text-link); text-decoration: none; }
+```
 
 ## Tokens
 
-`papel`, `borde`, `volanta`, `texto`, `texto-2`, `enlace`, `velo-1`, `velo-2`, `velo-3`, `radius-md`, `sombra-tarjeta`, y los estilos `titulo-4`, `cuerpo-chico` y `volanta-chica`.
+`--surface-base`, `--border-default`, `--radius-fantasma-md`, `--text-link`, `--text-secondary`, `--type-eyebrow`.

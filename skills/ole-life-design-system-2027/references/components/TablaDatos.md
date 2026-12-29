@@ -1,19 +1,62 @@
 # TablaDatos
 
-> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+Fuente: Figma, Forms · 04 Revisión de datos del documento: **Tabla de datos** [7:48] y **Fila de dato** [7:45]. Flujo: Guías 04 [54:15].
 
-La lista de datos que el proveedor de identidad leyó del documento, para que la persona los revise antes de seguir.
+La lista de datos que el proveedor de identidad leyó del documento, para revisarlos antes de seguir. [7:48]
+
+## Anatomía
+
+- Contenedor blanco de 520 px, borde 1 px `#E0E1DC`, radio 16, sombra suave `0 2px 8px rgba(0,0,0,.12)`. [7:48]
+- Filas de 47 px, padding horizontal 20, con línea inferior `#E0E1DC` salvo la última. [7:45]
+- Etiqueta a la izquierda, Geist Regular 14/19 (`Olé v1/Small`) en negro al 75 %; valor a la derecha, Geist Medium 14/19 en negro. [7:46] [7:47]
+
+## Filas del ejemplo
+
+Nombre · Fecha de nacimiento · Nacionalidad · Documento (enmascarado `****3071`) · Vigencia. [7:49] [7:58]
+
+## Acciones debajo
+
+«Sí, es correcta» (Botón Principal · fondo claro) y «Volver a escanear mi documento» (Secundaria). [7:48]
 
 ## Reglas
 
-- **Etiqueta a la izquierda, valor en negrita a la derecha.** Se lee de un vistazo.
-- **Mide 560px como máximo, no todo el ancho.** Con la etiqueta en una punta y el valor en la otra, a 1100px el ojo tiene que cruzar la pantalla para unirlos.
-- **Cinco filas, ni una más.** Nombre, fecha de nacimiento, nacionalidad, documento y vigencia. El número de documento va enmascarado: alcanza para que se reconozca y no lo expone entero.
-- **El chip de arriba es un chip, no una pantalla de festejo.** La persona no terminó: está a mitad del paso 1.
-- **El botón secundario dice qué cuesta**: "Volver a escanear mi documento". Y debajo se aclara que corregir después obliga a mandar el documento de nuevo. Es el momento más barato para encontrar un error.
-- **En mobile la etiqueta va arriba del valor**, porque un nombre completo no entra al lado de su etiqueta en 390px.
-- Si se rehace la lectura, el esqueleto tiene las mismas cinco filas que el resultado, para que la tabla no salte al llegar.
+- El documento se muestra enmascarado, con solo los últimos dígitos. [7:58]
+- Es de solo lectura: no tiene filas editables ni hover.
+
+## Accesibilidad
+
+Marcar como lista de descripción (`<dl>`) con `<dt>` etiqueta y `<dd>` valor.
+
+## Responsive
+
+En mobile la tabla ocupa el ancho disponible con 16 px de margen; el Figma no define otra disposición.
+
+## Ejemplo
+
+```tsx
+export function TablaDatos({ datos }: { datos: { etiqueta: string; valor: string }[] }) {
+  return (
+    <dl className="ole-tabla-datos">
+      {datos.map((d) => (
+        <div key={d.etiqueta} className="ole-tabla-datos__fila">
+          <dt>{d.etiqueta}</dt><dd>{d.valor}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+```
+
+```css
+.ole-tabla-datos { margin: 0; max-width: 520px; background: var(--surface-base); border: 1px solid var(--border-default);
+  border-radius: var(--radius-block); box-shadow: var(--shadow-soft); overflow: hidden; }
+.ole-tabla-datos__fila { display: flex; justify-content: space-between; align-items: center; min-height: 47px; padding: 0 20px;
+  border-bottom: 1px solid var(--border-default); }
+.ole-tabla-datos__fila:last-child { border-bottom: 0; }
+.ole-tabla-datos dt { font: var(--type-small); color: var(--text-secondary); }
+.ole-tabla-datos dd { margin: 0; font: 500 14px/19px var(--font-sans); color: var(--text-primary); }
+```
 
 ## Tokens
 
-`papel`, `borde`, `texto`, `texto-2`, `tipo-2`, `radius-lg`, `radius-md`, `sombra-tarjeta`, y el estilo `dato`.
+`--surface-base`, `--border-default`, `--radius-block`, `--shadow-soft`, `--type-small`, `--text-secondary`, `--text-primary`.

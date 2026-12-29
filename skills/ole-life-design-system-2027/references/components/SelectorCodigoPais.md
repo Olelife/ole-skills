@@ -1,28 +1,80 @@
 # SelectorCodigoPais
 
-> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+Fuente: Figma, Cotizador · 03 Código de país: **Botón de código de país** [38:204], **Lista de códigos de país** [38:205] y **Bandera** [38:187].
 
-El código de país del celular, con bandera, a la izquierda del campo de número. Se usa al compartir una cotización por WhatsApp.
-
-Está dibujado en el canvas de "New Onboarding flow — Petra": páginas "[Handoff] Mi Cartera" (frames "Cotizador · escritorio" y sus estados) y "[Handoff] Cotizador cliente".
+El selector de código telefónico que va a la izquierda del campo de teléfono.
 
 ## Anatomía
 
-| Pieza | Regla |
+- Botón de 46 px de alto, radio 16, fondo blanco, borde 1 px `#E0E1DC`: bandera de 22×15, código («+52») y chevron. [38:204]
+- Lista de 260 px, radio 16, fondo blanco, borde, sombra elevada, alto máximo 280 px con scroll. [38:205]
+- Opción: bandera, país y código en negro al 75 %. [38:205]
+- Banderas: México, Colombia, Perú, Chile, Argentina, Guatemala, Ecuador, Panamá, Costa Rica, Estados Unidos y España. [38:187]
+
+## Estados
+
+| Estado | Aspecto |
 |---|---|
-| Botón | 46px, borde `borde`, radio 12px: bandera de 22 × 15px (radio 3px), código en 14,5px 700 y flecha. |
-| Lista | 240px de ancho, radio 14px, `sombra-panel`, alto para siete países con scroll. Cada fila: bandera, nombre del país en 14px y código alineado a la derecha en `texto-2`; el elegido con fondo `fondo-2` y tilde. |
-| Campo | A la derecha, ocupa el resto del ancho con 10px de separación. |
+| Cerrado | borde `#E0E1DC` [38:204] |
+| Abierto | borde índigo + anillo `Olé v1/Foco`, chevron hacia arriba [38:204] |
+| Opción elegida | fondo `#E8F3FF` [38:205] |
 
-## Países
-
-México +52 (por defecto), Colombia +57, Perú +51, Chile +56, Argentina +54, Guatemala +502, Ecuador +593, Panamá +507, Costa Rica +506, Estados Unidos +1, España +34.
+La descripción de la lista dice «radio 14» y «elegida en fondo-2 con tilde» [38:205]; el componente dibujado tiene radio 16 y la elegida en `#E8F3FF`. Manda el componente.
 
 ## Reglas
 
-- Las banderas se dibujan con CSS o SVG, nunca con emoji.
-- Si el número tiene menos de 8 dígitos al enviar: "Escribe un celular de al menos 8 dígitos."
+- La bandera representa al país del código telefónico, no al idioma.
 
 ## Accesibilidad
 
-Botón con `aria-haspopup="listbox"` y `aria-label="Código de país: México +52"`; lista `role="listbox"` con `aria-selected`.
+- El botón lleva `aria-label` con el país y el código («México, +52») y `aria-expanded`.
+- La lista con `role="listbox"`; teclado igual que Desplegable.
+
+## Responsive
+
+Mismo tamaño en mobile; la lista no supera el ancho de la pantalla.
+
+## Ejemplo
+
+```tsx
+export function SelectorCodigoPais({ paises, valor, onChange }: {
+  paises: { pais: string; codigo: string; bandera: string }[]; valor: string; onChange: (c: string) => void;
+}) {
+  const [abierto, setAbierto] = React.useState(false);
+  const actual = paises.find((p) => p.codigo === valor)!;
+  return (
+    <div className="ole-pais">
+      <button type="button" aria-haspopup="listbox" aria-expanded={abierto} aria-label={`${actual.pais}, ${actual.codigo}`}
+        className={`ole-pais__boton ${abierto ? "es-abierto" : ""}`} onClick={() => setAbierto(!abierto)}>
+        <img src={actual.bandera} alt="" width={22} height={15} /> {actual.codigo} <span aria-hidden="true">⌄</span>
+      </button>
+      {abierto && (
+        <ul role="listbox" className="ole-pais__lista">
+          {paises.map((p) => (
+            <li key={p.codigo} role="option" aria-selected={p.codigo === valor} className="ole-pais__opcion"
+              onClick={() => { onChange(p.codigo); setAbierto(false); }}>
+              <img src={p.bandera} alt="" width={22} height={15} /> <span>{p.pais}</span> <span className="ole-pais__codigo">{p.codigo}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+```
+
+```css
+.ole-pais { position: relative; }
+.ole-pais__boton { height: 46px; padding: 0 12px; display: inline-flex; align-items: center; gap: var(--space-8);
+  border-radius: var(--radius-block); background: var(--surface-base); border: 1px solid var(--border-default); font: var(--type-body); }
+.ole-pais__boton.es-abierto { border-color: var(--border-focus); box-shadow: var(--focus-ring); }
+.ole-pais__lista { position: absolute; top: 50px; left: 0; width: 260px; max-height: 280px; overflow: auto; margin: 0; padding: 6px;
+  list-style: none; background: var(--surface-base); border: 1px solid var(--border-default); border-radius: var(--radius-block); box-shadow: var(--shadow-raised); }
+.ole-pais__opcion { display: flex; align-items: center; gap: var(--space-8); height: 40px; padding: 0 10px; border-radius: var(--radius-fantasma-md); cursor: pointer; }
+.ole-pais__opcion[aria-selected="true"] { background: var(--action-indigo-tint); }
+.ole-pais__codigo { margin-left: auto; color: var(--text-secondary); }
+```
+
+## Tokens
+
+`--surface-base`, `--border-default`, `--border-focus`, `--focus-ring`, `--action-indigo-tint`, `--radius-block`, `--shadow-raised`.

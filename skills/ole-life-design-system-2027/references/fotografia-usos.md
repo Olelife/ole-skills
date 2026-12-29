@@ -1,18 +1,32 @@
-# Fotografía
+# Fotografía · usos
 
-> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+Fuente: Figma, · Fotografía [70:6], Imaginario de ocho líneas. Prompts en `fotografia.md`.
 
-Imágenes generadas con los prompts de `fotografia.md`, **sin personas reales**. Antes de usarlas en producción conviene que alguien del equipo confirme que está bien para una aseguradora.
+La fotografía pone a las personas en el centro: gestos, vínculos y momentos cotidianos. La naturaleza es el escenario, nunca la protagonista. [77:6]
 
-| Archivo | Modo | Dónde se usa |
-|---|---|---|
-| `modo-d-mujer-ladera.jpg` | D, vitalidad | Login y tarjeta "Crea tu primer prospecto" |
-| `modo-d-hombre-baranda.jpg` | D, vitalidad | Tarjeta "Ingresa a la Academia Olé" |
-| `modo-d-hombre-terraza.jpg` | D, vitalidad | Sin asignar |
-| `modo-a-ladera-flores.jpg` | A, paisaje | Sin asignar |
-| `modo-a-llanura.jpg` | A, paisaje | Sin asignar |
-| `modo-c-destellos-mar.jpg` | C, destellos | Tarjeta "Simula tus comisiones" |
+## Qué línea usar
 
-Todas están reducidas a 1600px de ancho y comprimidas para la web. Los originales de 2048px los tiene quien generó las imágenes.
+| Línea | Cuándo |
+|---|---|
+| 01 Close to life | Texturas y detalles vistos de cerca, fondos abstractos [77:72] |
+| 02 Feeling alive | Retratos cercanos con emoción espontánea [77:95] |
+| 03 Touches of life | Manos y gestos de conexión, sin rostros completos [77:118] |
+| 04 Life in bloom | Horizontes, campos y cielos [77:140] |
+| 05 Life together | Vínculos y momentos compartidos [77:162] |
+| 06 Sparks of life | Destellos, eco de la spark de la marca [77:184] |
+| 07 Life untamed | Vida libre y en movimiento [77:206] |
+| 08 Human scale | Detalles muy cercanos de una persona [77:228] |
 
-Ojo con la mirada: en el Modo D la cara se ve pero los ojos van cerrados o fuera de cuadro. Una persona que mira a cámara y sonríe con dientes es el "posed stock-photo smile" que el prompt negativo busca evitar.
+## Formatos
+
+Vertical 3:4 para portadas y momentos; vertical 4:5 para retratos; horizontal 3:2 para paisajes, recortado a vertical al maquetar. [77:58]
+
+## Dónde aparece en el portal
+
+- Tarjeta de acceso: foto de 104 px arriba. [8:32]
+- Tarjeta de incentivo: foto de 168 px con velo. [30:95]
+- Tarjeta de novedades, fondo «Foto completa» con scrim. [408:860]
+
+## Sin fuente en Figma
+
+La asignación anterior de imágenes por modo (A–D) a pantallas concretas (login, tarjetas de la Home) no tiene fuente en el Figma rebrandeado. Las imágenes `modo-*.jpg` quedan como material anterior; una imagen nueva se pide con las ocho líneas del Imaginario.

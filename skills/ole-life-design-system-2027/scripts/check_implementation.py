@@ -264,8 +264,11 @@ def self_test():
     base, status, email_only = load_allowlists()
     if "#2c90ff" not in base or "#c41e56" not in base:
         raise SystemExit("self-test: tokens.css no cargó índigo ni error")
-    if "#efeafb" not in status or "#7fb0ff" not in email_only:
-        raise SystemExit("self-test: faltan literales de estado o de correo")
+    # Tras el rebranding, los colores de estado y de correo están en tokens.css,
+    # así que status y email_only pueden quedar vacíos. Se verifica que los archivos carguen.
+    for name in ("components/Tabla.md", "components/SelectorVista.md", "components/EmailTransaccional.md"):
+        if not (skill_root() / "references").joinpath(name).read_text(encoding="utf-8").strip():
+            raise SystemExit("self-test: " + name + " está vacío")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(
@@ -275,7 +278,7 @@ def self_test():
             "transition:opacity .2s}"
             "@media (prefers-reduced-motion:reduce){button{transition:none}}",
         )
-        write_fixture(root, "chip.tsx", "export const chip = { background: '#efeafb' }\n")
+        write_fixture(root, "chip.tsx", "export const chip = { background: '#f1ebf8' }\n")
         write_fixture(
             root,
             "email/otp.tsx",

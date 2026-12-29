@@ -56,4 +56,4 @@ Huecos del sistema, no del producto. Los pendientes de cada pantalla están en s
 - **Small:** Fundamentos indica 14/19 [75:322] y el estilo `Olé v1/Small` 14/16.
 - **Tipos de input** [1098:750] y las secciones «Exploración» de Cards e Indicadores son propuestas, no componentes finales.
 - **Menú:** la guía de navegación no lista Reportes [53:20], pero el menú lateral actual lo incluye [1088:1717].
-- Los archivos de `components/` todavía describen colores del sistema anterior; mandan `guias-de-uso.md` y `tokens.css`. Falta reescribirlos uno por uno contra el Figma.
+- Los archivos de `components/` están reescritos contra el Figma. Quedan sin fuente en el Figma rebrandeado: las animaciones de ambiente (malla, pulso, lectura), el riel oscuro de pasos, el módulo oscuro del alta, el login sobre oscuro y la asignación de fotos por modo A–D.

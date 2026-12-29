@@ -1,66 +1,97 @@
 # Tabla
 
-> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+Fuente: Figma, Mi cartera · Tabla: **Tabla** [34:191], **Encabezado de tabla** [32:187], fila [32:277], **Menú de acciones** [32:278], **Pie de tabla** [32:295], **Tarjeta de tabla · mobile** [34:460], vacío [34:429], carga [51:1511], **Paginador numérico** [1006:1864], totales [1281:1060], **Tarjeta de movimiento · Mobile** [1290:1152], Pipeline [20:173] [20:142], badges [20:141]. Reglas [1282:186].
 
-La tabla de listados de Mi cartera (Cotizaciones, Prospectos y Pólizas): una fila por registro, con lo necesario para decidir a qué entrar, y el detalle a un clic.
-
-Está dibujada en el canvas de "New Onboarding flow — Petra", página "[Handoff] Mi Cartera": frames "Cotizaciones · escritorio", "Pólizas · escritorio", "Prospectos · escritorio" y la documentación "Cotizaciones · Columnas" y "Cotizaciones · Vista". Se usa junto con `Filtros`, `SelectorColumnas` y `SelectorVista`.
+La tabla de listados de Mi cartera (Cotizaciones, Prospectos, Pólizas). Se usa con Filtros, Selector de columnas y Selector de vista. [34:191]
 
 ## Anatomía
 
-| Pieza | Regla |
+- Contenedor blanco, borde 1 px `#E0E1DC`, radio 16, sombra suave. [34:191]
+- Encabezado negro con texto blanco de 13 px y radio superior 13. [32:187] [1282:186]
+- Filas de 68 px como mínimo; hover `#E8F3FF`. [32:277]
+- Columna de identificación fija; acciones ⋮ al final. [34:191]
+- 20 px de padding lateral y 14 px entre columnas; si no caben, la tabla se desplaza en horizontal y nunca se aprieta el texto. [34:191]
+- Pie: paginación, «Mostrando N de M …» y «Por página» (10, 25, 50). [32:295]
+
+## Menú de acciones
+
+Se abre debajo del ⋮, alineado a la derecha: mínimo 180 px, opciones de 40 px con ícono de 18 px: Ver, Descargar, Compartir. Detiene el clic de la fila. [32:278]
+
+## Paginador numérico
+
+«<» página anterior, página activa en negro (Principal · fondo claro), páginas inactivas blancas con borde (Secundaria) y «>» página siguiente; botones circulares, Chico en escritorio y Mediano en mobile. Escritorio: «Mostrando 1–8 de 12» a la izquierda y paginador a la derecha. Mobile: paginador centrado con el contador debajo. [1006:1864]
+
+## Estados
+
+| Estado | Qué muestra |
 |---|---|
-| Contenedor | Fondo `papel`, borde 1px `borde`, radio `radius-lg` (14px), `sombra-tarjeta`. La zona con scroll horizontal lleva el radio arriba. |
-| Grilla | CSS grid con columnas definidas por la pantalla (`--cols`) y un ancho mínimo (`--minw`). Separación entre columnas 14px y padding lateral 20px. Si las columnas no caben, la tabla se desplaza en horizontal: nunca se aprieta el texto. |
-| Encabezado | 52px de alto, fondo `tipo-2` (#01172c), texto blanco 13px en 600, sin cortes de línea. Las columnas ordenables llevan una flecha de 14px a la derecha del nombre. |
-| Fila | 68px de alto mínimo, línea superior 1px `borde`, texto 14px. Toda la fila es clicable y abre el detalle. Hover y fila con menú abierto: fondo `fondo-3` (#f9ffee). |
-| Columna de identificación | La primera, fija: avatar de 40px con iniciales (degradé `marca-1` → `marca-2`), nombre en 14,5px / 700 subrayado (1px, offset 3px) y debajo el dato secundario (correo o número) en 12,5px `texto-2`. Es la que no se puede ocultar con `SelectorColumnas`. |
-| Número + fecha | Número en 14px / 700 `texto`; debajo "Creada el 12 nov 2026" en 12,5px `texto-2`. Etiquetas cortas (p. ej. PRUEBA) en una píldora de 18px, fondo `fondo-1`, texto `volanta` 10px / 700 con tracking 0,08em. |
-| Estado | Chip de 26px, radio 999px, 12,5px / 700, con un punto de 6px y un borde interior de 1px al 30%. Las alertas van debajo del chip en 11,5px / 700 `error` con ícono (p. ej. "Corrección requerida"). |
-| Montos | Valor en 700 `texto`; la unidad ("/ mes") en 12,5px `texto-2`. |
-| Datos secundarios | 14px `texto-2` (origen, asesor, término). |
-| Acciones | Última columna, sin título visible (solo para lectores de pantalla). Botón ⋮ de 40px, radio 10px; hover y abierto con fondo `fondo-2`. El menú se abre debajo, alineado a la derecha: 180px mínimo, radio 14px, `sombra-panel`, opciones de 40px con ícono de 18px. |
-| Pie | Padding 14 / 20px y línea superior `borde`. Paginación a la izquierda (botones de 36px, radio 10px; página actual con fondo `tipo-2` y texto blanco; flechas con borde), luego "Mostrando 10 de 204 cotizaciones" en 12,5px `texto-2`, y a la derecha el selector "Por página" (10, 25, 50). |
+| Vacío | «No encontramos cotizaciones», «Prueba con otro nombre o número, cambia el estado o limpia los filtros.» y «Limpiar filtros» [34:429] |
+| Carga | barras esqueleto `#F6F6F3` que se desvanecen [51:1511] |
+| Totales | fila de totales en piedra `#E0E1DC`, nunca negra [1281:1060] [1282:186] |
 
-## Estados del chip
+## Badges de estado
 
-| Estado | Fondo | Texto | Punto |
-|---|---|---|---|
-| En curso · cotización | #efeafb | #5a3fa8 | #8a6fdc |
-| En curso · solicitud | #e7f0fb | `tipo-4` #0351a0 | `enlace` #0565c5 |
-| Esperando revisión | #fff4d1 | #7a5300 | #e3a600 |
-| Aprobada / vigente | `acento` al 62% sobre blanco | #2c5a0a | #5c9f1c |
-| Rechazada / cancelada | `error-fondo` #fcecef | `error` #b3213f | `error` |
+Píldora de 26 px. [20:141]
 
-Lila y azul son estados en curso, amarillo es espera, verde es éxito y rojo es cierre negativo. El estado nunca depende solo del color: el chip siempre lleva el texto.
-
-## Comportamiento
-
-- Clic en la fila abre el detalle; el menú ⋮ detiene el clic para no abrirlo.
-- Las filas entran con un fade de 240ms escalonado (20ms por fila). Respeta `prefers-reduced-motion`.
-- Orden por defecto: lo más reciente primero. Al ordenar por una columna, la flecha indica el sentido.
-- **Vacío:** dentro de la tabla, centrado y con 48px de aire: título "No encontramos cotizaciones" en 16px / 700, una línea que sugiere qué cambiar y, si hay filtros, el botón secundario "Limpiar filtros".
-- **Cargando:** esqueleto con el mismo número de filas y columnas que el resultado, para que la tabla no salte.
-- Copiar datos (correo, teléfono) se hace en el detalle, no en la fila.
+| Estado | Fondo | Texto |
+|---|---|---|
+| En cotización | `#F1EBF8` | `#53268F` |
+| En solicitud | `#E6F2FF` | `#0A5BC0` |
+| En evaluación | `#FFF6DD` | `#7A4A00` |
+| Aprobada | `#EEFEF5` | `#3C9171` |
+| Rechazada | `#FDEEF3` | `#C41E56` |
+| Depositado | `#E7FDF1`, tilde `#16A34A` | negro en negrita |
 
 ## Mobile
 
-La tabla pasa a tarjetas (`q-mcard`): fondo `papel`, borde `borde`, radio 14px, padding 16px y 12px entre tarjetas.
-- Arriba: avatar, nombre y dato secundario (abre el detalle) y el menú ⋮ a la derecha.
-- Debajo: una lista de pares dato / valor con un juego fijo de datos (número y fecha, estado, monto principal, prima, origen). No hay selector de columnas.
-- La paginación se reemplaza por "Ver más" al final de la lista.
+En mobile la tabla pasa a tarjetas: blancas, borde, radio 14, padding 16, 12 px entre tarjetas. Arriba: avatar, nombre y dato secundario (abre el detalle) y el ⋮. Debajo, pares dato / valor fijos. Sin selector de columnas; la paginación pasa a «Ver más». [34:460] La tarjeta de movimiento de Comisiones usa filas clave-valor y un pie de total en piedra. [1290:1152]
+
+## Pipeline
+
+Tarjeta de pipeline, de mayor a menor peso: nombre subrayado (15 px), número de cotización en negrita con la fecha, la prima como dato más grande (18 px) con «/mes», el asesor y «Ver cotización →». Marcas opcionales: PRUEBA y «Corrección requerida». Hover: sube 2 px, oscurece el borde y gana sombra. Menú ⋮ arriba a la derecha. [20:142]
 
 ## Accesibilidad
 
-- El contenedor lleva `aria-label` con el nombre del listado ("Cotizaciones").
-- Los encabezados ordenables son botones con `aria-sort`.
-- El botón ⋮ lleva `aria-haspopup="menu"`, `aria-expanded` y `aria-label="Acciones de Q-INT0000481"`; las opciones, `role="menuitem"`.
-- La página actual lleva `aria-current="page"`; las flechas, `aria-label` ("Página anterior", "Página siguiente").
+- `<table>` con `<caption>` oculto y `<th scope="col">`.
+- El ⋮ con `aria-label` «Acciones de <nombre>» y `aria-haspopup="menu"`.
+- El badge dice el estado en texto.
+- La fila clicable también se activa con Enter.
 
-## Lo que provee quien la usa
+## Responsive
 
-Las columnas (nombre, ancho, si es ordenable, si va por defecto), la columna de identificación, los estados posibles con su tono, las acciones del menú por fila y los textos del estado vacío.
+Escritorio: tabla. Mobile: tarjetas y «Ver más». [34:460]
+
+## Ejemplo
+
+```tsx
+export function Tabla({ columnas, filas }: { columnas: string[]; filas: { id: string; celdas: React.ReactNode[] }[] }) {
+  return (
+    <div className="ole-tabla">
+      <table>
+        <thead><tr>{columnas.map((c) => <th key={c} scope="col">{c}</th>)}<th scope="col"><span className="sr-only">Acciones</span></th></tr></thead>
+        <tbody>
+          {filas.map((f) => (
+            <tr key={f.id}>{f.celdas.map((c, i) => <td key={i}>{c}</td>)}
+              <td><button type="button" aria-label="Acciones" aria-haspopup="menu">⋮</button></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+```
+
+```css
+.ole-tabla { overflow-x: auto; background: var(--surface-base); border: 1px solid var(--border-default);
+  border-radius: var(--radius-block); box-shadow: var(--shadow-soft); }
+.ole-tabla table { width: 100%; border-collapse: collapse; }
+.ole-tabla th { height: 52px; padding: 0 20px; text-align: left; background: var(--surface-deep-black); color: var(--text-inverse);
+  font: 500 13px/18px var(--font-sans); }
+.ole-tabla td { height: 68px; padding: 0 20px; border-bottom: 1px solid var(--border-default); font: var(--type-small); }
+.ole-tabla tbody tr:hover { background: var(--action-indigo-tint); }
+.ole-tabla tfoot td { background: var(--surface-block); }
+```
 
 ## Tokens
 
-`papel`, `borde`, `tipo-2`, `tipo-4`, `texto`, `texto-2`, `fondo-1`, `fondo-2`, `fondo-3`, `marca-1`, `marca-2`, `acento`, `volanta`, `enlace`, `error`, `error-fondo`, `radius-lg`, `sombra-tarjeta`, `sombra-panel`.
+`--surface-base`, `--surface-deep-black`, `--surface-block`, `--border-default`, `--action-indigo-tint`, `--text-inverse`, `--radius-block`, `--shadow-soft`.

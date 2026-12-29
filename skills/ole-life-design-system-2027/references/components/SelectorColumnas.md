@@ -1,51 +1,62 @@
 # SelectorColumnas
 
-> **Rebranding Olé v1 (diciembre 2026).** Este archivo conserva medidas y comportamiento, pero sus colores, tipografía, logo y variantes pueden ser anteriores al rebranding. Si contradice `guias-de-uso.md` o `tokens.css`, mandan esos dos. Fuentes: `fuentes.md`.
+Fuente: Figma, Mi cartera · Columnas: **Menú de columnas** [19:180] y **Opción de columna** [19:179].
 
-Deja elegir qué columnas muestra una tabla: las que vienen por defecto cubren lo necesario para decidir, y las opcionales suman datos cuando hacen falta.
+El menú para mostrar u ocultar columnas de la tabla.
 
-El primer uso es la vista Tabla de Mi cartera › Cotizaciones. Está dibujado en el canvas de "New Onboarding flow — Petra": página "[WIP] Mi Cartera", frame "Documentación · Cotizaciones · Columnas".
+## Anatomía
 
-## Piezas
+- Se abre debajo del botón Columnas: mínimo 220 px, radio 16, sombra elevada. [19:180]
+- Opción de 44 px, casilla de 18 px y el nombre. [19:179]
 
-| Pieza | Regla |
+## Estados de la opción
+
+| Estado | Aspecto |
 |---|---|
-| Botón | Píldora blanca de 46px con el ícono de columnas y el texto "Columnas", a la izquierda de `SelectorVista`. Sin flecha. |
-| Menú | Debajo del botón, 220px de ancho mínimo, radio 14px, fondo `papel`, borde `borde` y sombra de panel. Título "Columnas visibles" en volanta. |
-| Opción | 44px de alto, casilla de 18px y el nombre de la columna. Marcada: casilla `tipo-2` con tilde blanco. |
-| Columna fija | La que identifica la fila (en Cotizaciones, "Prospecto") va marcada y bloqueada: casilla atenuada, no se puede desmarcar. |
-
-## Columnas de Cotizaciones
-
-| Columna | Por defecto |
-|---|---|
-| Prospecto | Siempre (fija) |
-| Cotización, Estado, Origen, Asesor | Sí |
-| C. principal, Término, Prima | No |
-
-La columna de acciones (⋮) no aparece en el menú y no se puede ocultar.
-
-## Comportamiento
-
-- Marcar o desmarcar cambia la tabla al instante; el menú sigue abierto para elegir varias. Se cierra tocando fuera.
-- Las columnas mantienen el orden fijo de la tabla: elegir no reordena.
-- La grilla se recalcula con cada cambio. Cada columna tiene un ancho mínimo; si no caben, la tabla se desplaza en horizontal en vez de apretar el texto.
-- La elección se mantiene al cambiar de estado, buscar, filtrar o pasar a Pipeline y volver.
-- **En Pipeline** el botón queda apagado (`aria-disabled`, opacidad 45%) y debajo de la barra aparece la nota: "En la vista pipeline no se pueden agregar columnas. Cambia a tabla para verlas."
-- **En mobile no existe**: la tabla pasa a tarjetas con un juego fijo de datos.
-- El menú entra con un pop de 160ms.
+| Marcada | casilla negra con tilde blanco [19:179] |
+| Sin marcar | casilla blanca con borde [19:179] |
+| Fija | la columna que identifica la fila, marcada y atenuada al 40 %, no se puede desmarcar [19:179] |
 
 ## Reglas
 
-- Siempre queda al menos una columna que identifica la fila, y es la que abre el detalle.
-- Las opcionales son datos que se consultan a veces; lo que se necesita para decidir va por defecto.
-- El estado de una casilla no depende solo del color: la marcada lleva tilde.
+- Marcar o desmarcar cambia la tabla al instante y el menú sigue abierto. [19:180]
+- Las columnas mantienen su orden fijo. [19:180]
+- La columna de acciones (⋮) no aparece. [19:180]
+- En Pipeline el botón se apaga; en mobile no existe. [19:180]
 
 ## Accesibilidad
 
-- Botón: `aria-haspopup="menu"` y `aria-expanded`.
-- Opciones: `role="menuitemcheckbox"` con `aria-checked`; la fija con `aria-disabled="true"`.
+- El botón con `aria-haspopup="true"` y `aria-expanded`.
+- Cada opción es un `checkbox` con su nombre; la fija con `disabled`.
 
-## Lo que provee quien lo usa
+## Responsive
 
-La lista de columnas con su nombre, si va por defecto y cuál es la fija, y el ancho mínimo de cada una.
+Solo escritorio. [19:180]
+
+## Ejemplo
+
+```tsx
+export function SelectorColumnas({ columnas, onToggle }: { columnas: { id: string; nombre: string; visible: boolean; fija?: boolean }[]; onToggle: (id: string) => void }) {
+  return (
+    <ul className="ole-columnas" aria-label="Columnas">
+      {columnas.map((c) => (
+        <li key={c.id} className={c.fija ? "es-fija" : ""}>
+          <label><input type="checkbox" checked={c.visible} disabled={c.fija} onChange={() => onToggle(c.id)} /> {c.nombre}</label>
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+```css
+.ole-columnas { min-width: 220px; margin: 0; padding: 6px; list-style: none; background: var(--surface-base);
+  border: 1px solid var(--border-default); border-radius: var(--radius-block); box-shadow: var(--shadow-raised); }
+.ole-columnas li { height: 44px; display: flex; align-items: center; padding: 0 12px; font: var(--type-small); }
+.ole-columnas li.es-fija { opacity: .4; }
+.ole-columnas input { width: 18px; height: 18px; accent-color: var(--brand-black); }
+```
+
+## Tokens
+
+`--surface-base`, `--border-default`, `--brand-black`, `--radius-block`, `--shadow-raised`, `--type-small`.
