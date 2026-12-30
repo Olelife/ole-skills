@@ -1,6 +1,6 @@
 # Filtros
 
-Fuente: Figma, **Panel de filtros** [51:1368], filtros aplicados [19:148], **Píldora de filtro** [18:84], chip [18:85] y **Botón de lista** [18:77].
+Origen de extracción: Figma, **Panel de filtros** [51:1368], filtros aplicados [19:148], **Píldora de filtro** [18:84], chip [18:85] y **Botón de lista** [18:77].
 
 Los controles para filtrar una tabla o un pipeline: el botón que abre el panel, el panel y los filtros aplicados.
 

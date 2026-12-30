@@ -1,6 +1,6 @@
 # Toast
 
-Fuente: Figma, Popups · 02 Toast, **Toast** [7:89]. Reglas [1282:143].
+Origen de extracción: Figma, Popups · 02 Toast, **Toast** [7:89]. Reglas [1282:143].
 
 El aviso breve que confirma una acción o informa un error.
 
@@ -42,7 +42,7 @@ export function Toast({ tipo, titulo, detalle, onClose }: { tipo: "exito" | "err
     <div className={`ole-toast ole-toast--${tipo}`} role={tipo === "error" ? "alert" : "status"}>
       <span className="ole-toast__icono" aria-hidden="true">{tipo === "exito" ? "✓" : "!"}</span>
       <div><p className="ole-toast__titulo">{titulo}</p>{detalle && <p className="ole-toast__detalle">{detalle}</p>}</div>
-      <button type="button" aria-label="Cerrar aviso" className="ole-toast__cerrar" onClick={onClose}>✕</button>
+      <button type="button" aria-label="Cerrar aviso" className="ole-toast__cerrar" onClick={onClose}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#icono-cerrar" /></svg></button>
     </div>
   );
 }

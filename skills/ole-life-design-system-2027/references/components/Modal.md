@@ -1,6 +1,6 @@
 # Modal
 
-Fuente: Figma, Popups · 01 Modal: **Modal · Escritorio** [10:2] y **Hoja inferior · Mobile** [10:128]; reglas de navegación [1282:143].
+Origen de extracción: Figma, Popups · 01 Modal: **Modal · Escritorio** [10:2] y **Hoja inferior · Mobile** [10:128]; reglas de navegación [1282:143].
 
 El patrón para cualquier ventana sobre la pantalla: un formulario corto, una confirmación, una elección. En mobile se convierte en Hoja inferior. [10:2]
 
@@ -15,7 +15,8 @@ El patrón para cualquier ventana sobre la pantalla: un formulario corto, una co
 
 ## Hoja inferior · Mobile
 
-- Sube desde abajo, a todo el ancho, con radio de 24 px arriba; alto máximo 780 px; el contenido hace scroll. [10:128]
+- Sube desde abajo, a todo el ancho, con radio de 24 px arriba (`--radius-sheet`); alto máximo 780 px; el contenido hace scroll. [10:128]
+- Las hojas nuevas traen una línea de agarre de 36 × 4 px, piedra, centrada, con margen 10 arriba y 12 abajo [1290:1797]; la guía anterior decía «sin línea de agarre» [54:103]. Ver «Pendientes de decisión».
 - La opción elegida va en negro con tilde. [10:128]
 
 ## Variantes
@@ -28,6 +29,11 @@ El patrón para cualquier ventana sobre la pantalla: un formulario corto, una co
 ## Reglas
 
 - Un solo botón principal por ventana. [135:116]
+- El botón cerrar usa el ícono X en SVG (`assets/icons/formulario-cerrar.svg`), nunca el carácter «✕».
+- Variante ancha: el modal con formulario y resultado mide 480 px [1290:1698] (ver «Pendientes de decisión»).
+- Todos los modales abren y cierran con animación suave (`--motion-slow`, `--ease-out`); en mobile son hoja inferior con `vaul`. Un solo componente base de modal.
+- Mientras el modal está abierto, el scroll del fondo queda bloqueado y se restaura al cerrar, también con modales anidados.
+- Modal con datos asincrónicos: skeleton con la forma del contenido mientras carga y entrada animada del contenido; nunca aparece de golpe. Ver [estados-de-carga.md](../estados-de-carga.md).
 - En mobile, siempre hoja inferior en lugar de modal centrado. [1282:143]
 - Los títulos de modal, hoja y paneles usan Modal title 32/36. [1282:151]
 
@@ -48,7 +54,7 @@ export function Modal({ titulo, descripcion, onClose, children }: { titulo: stri
   return (
     <div className="ole-modal__fondo" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="modal-titulo" className="ole-modal" onClick={(e) => e.stopPropagation()}>
-        <button type="button" aria-label="Cerrar" className="ole-boton ole-boton--fantasma ole-modal__cerrar" onClick={onClose}>✕</button>
+        <button type="button" aria-label="Cerrar" className="ole-boton ole-boton--fantasma ole-modal__cerrar" onClick={onClose}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#icono-cerrar" /></svg></button>
         <h2 id="modal-titulo">{titulo}</h2>
         {descripcion && <p className="ole-modal__desc">{descripcion}</p>}
         {children}

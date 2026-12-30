@@ -1,6 +1,6 @@
 # ChipPersona
 
-Fuente: Figma, Forms, **Chip de persona** [7:44].
+Origen de extracción: Figma, Forms, **Chip de persona** [7:44].
 
 La píldora que identifica a una persona con su nombre y un avatar. Sirve para mostrar a quién corresponde o quién está asociado a un contenido.
 

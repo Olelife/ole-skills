@@ -1,6 +1,6 @@
 # MenuMobile
 
-Fuente: Figma, Navegación · 02 Menú mobile, **Hoja Más · Mobile** [1088:1940], **Barra inferior · Light** [347:2197] y **Top bar · Mobile** [1005:5910]; reglas [1282:127].
+Origen de extracción: Figma, Navegación · 02 Menú mobile, **Hoja Más · Mobile** [1088:1940], **Barra inferior · Light** [347:2197] y **Top bar · Mobile** [1005:5910]; reglas [1282:127].
 
 La navegación del portal en mobile: barra superior, barra inferior y la hoja «Más».
 

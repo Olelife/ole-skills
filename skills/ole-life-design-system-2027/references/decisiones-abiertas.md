@@ -1,6 +1,6 @@
 # Lo que el sistema todavía no resuelve
 
-Huecos del sistema, no del producto. Los pendientes de cada pantalla están en su handoff de Figma. Cada punto dice qué cambia según la respuesta.
+Huecos del sistema, no del producto. Los pendientes de cada pantalla están en el diseño de esa pantalla (handoff). Cada punto dice qué cambia según la respuesta.
 
 ## Color
 
@@ -43,4 +43,24 @@ Huecos del sistema, no del producto. Los pendientes de cada pantalla están en s
 - **Breadcrumb:** la descripción dice separador «>» con Icon/Chevron right [1006:1881].
 - **Documentos:** algunos documentos existentes conservan textos en Plus Jakarta Sans y los estilos de color `N-600` `#506878` y `A-300` `#2E88B5`, anteriores al rebranding.
 - **Variables:** no se pudieron leer por API (falta el permiso `file_variables:read`); los nombres de variables salen de Fundamentos y de las descripciones de componentes.
-- **Documentación anterior al rebranding:** la documentación de [1311:1804] y [1070:3493] todavía nombra lima, periwinkle, Plus Jakarta Sans y el tema gris. Para esos componentes vale la página Cards y `tokens.css`.
+- **Documentación anterior al rebranding:** la documentación de [1311:1804] y [1070:3493] todavía nombra lima, periwinkle, Plus Jakarta Sans y el tema gris. Para esos componentes valen las fichas de `components/` y `tokens.css`.
+
+## Pendientes de decisión · relevamiento del 30/12/2026
+
+Cada pendiente tiene la recomendación de esta skill, que se aplica como default provisorio hasta que diseño decida.
+
+| Pendiente | Qué falta | Recomendación |
+| --- | --- | --- |
+| Editorial Today | No hay archivo de fuente ni licencia. La sección «Contornos Editorial Today» [1451:463] son títulos convertidos a vectores, no un archivo de fuente. Mientras tanto se usa Geist como reemplazo. | Pedir el archivo woff2 y la licencia a diseño. Mientras tanto, mantener Geist con el fallback declarado en `--font-display`. |
+| Título de cabecera | Componentes 42/48 y 26/29,12; pantallas aprobadas 32. | 32 px en escritorio y 28 px en mobile. |
+| Acciones índigo de cabecera | Las pantallas usan acciones índigo con texto blanco y secundarias de contorno `#0A5BC0`. | Tratarlas como variantes de la cabecera y confirmar con diseño. |
+| Blanco sobre índigo | 3,21:1; el default provisorio usa texto negro, las pantallas usan blanco. | Mantener el default provisorio de texto negro hasta que diseño confirme; si diseño aprueba el blanco de las pantallas, actualizar el default. |
+| Radio 14 | Pantallas 14, componente Tabla 16. | `--radius-portal` 14 px. |
+| Esquinas de tabla | Primero se pidieron esquinas rectas y después seguir el Figma exacto. | Seguir el Figma: esquinas redondeadas del contenedor, con el pie adentro. |
+| Tabs de sección | Componente 48/15; pantallas 52/17. | 52 px y 17 px. |
+| Modal de 480 px | Contra 440 px del modal base. | 480 px como variante ancha. |
+| Línea de agarre | Hojas nuevas con línea [1290:1797]; guía anterior sin línea [54:103]. | Mostrarla donde el diseño de la hoja la trae; confirmar. |
+| Popover de columnas | Componente radio 16 y opciones de 44; pantalla radio 12 y opciones de 34. | Usar el de la pantalla. |
+| Campo con prefijo | Radio 12 en el Figma [1290:1691]. | Radio 16 del Campo. |
+| Botón flotante de ayuda | Sin componente en el sistema. | Usar la ficha [BotonFlotanteAyuda.md](components/BotonFlotanteAyuda.md) y pedir el componente a diseño. |
+| Pendientes por resolver del Figma [1099:598] | Son del sistema anterior: color de éxito, error de servidor, login oscuro, tour, recupero, invitación y fotos. | El color de éxito ya existe en Olé v1. Mantener los demás como abiertos de producto, sin bloquear el portal. |

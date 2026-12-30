@@ -1,6 +1,6 @@
 # SelectorColumnas
 
-Fuente: Figma, **Menú de columnas** [19:180] y **Opción de columna** [19:179].
+Origen de extracción: Figma, **Menú de columnas** [19:180] y **Opción de columna** [19:179].
 
 El menú para mostrar u ocultar columnas de la tabla.
 
@@ -16,6 +16,11 @@ El menú para mostrar u ocultar columnas de la tabla.
 | Marcada | casilla negra con tilde blanco [19:179] |
 | Sin marcar | casilla blanca con borde [19:179] |
 | Fija | la columna que identifica la fila, marcada y atenuada al 40 %, no se puede desmarcar [19:179] |
+
+## Comportamiento
+
+- Es un [Popover](Popover.md): flota fuera del flujo y abrirlo no cambia el alto del encabezado de la tabla. Abre y cierra con fade + escala (`--motion-base`).
+- En las pantallas del portal el popover mide 292 px, radio 12 (`--radius-popover`), sombra `--shadow-popover`, opciones de 34 px y casilla índigo [683:12939] (ver «Pendientes de decisión»).
 
 ## Reglas
 

@@ -1,6 +1,6 @@
 # FilaNavegable
 
-Fuente: Figma, Modules, **Fila navegable de historial** [1289:2494].
+Origen de extracción: Figma, Modules, **Fila navegable de historial** [1289:2494].
 
 La fila de una lista que abre el detalle de un registro. Se usa para una lista o historial con pocos datos por registro; cuando hacen falta varias columnas, orden o selección, se usa `Tabla.md`.
 

@@ -1,6 +1,6 @@
 # PasoAcordeon
 
-Fuente: Figma, **Paso de formulario** [39:307].
+Origen de extracción: Figma, **Paso de formulario** [39:307].
 
 Los bloques numerados de un formulario dividido en pasos. Para solo indicar en qué paso está la persona se usa `RielPasos.md`. **Un solo paso abierto a la vez.** [39:307]
 

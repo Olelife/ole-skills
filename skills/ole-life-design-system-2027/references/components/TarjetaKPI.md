@@ -1,6 +1,6 @@
 # TarjetaKPI
 
-Fuente: Figma, Cards, **Resumen de métricas** [1290:482]; Indicadores [379:1468]; StatBlock [96:643].
+Origen de extracción: Figma, Cards, **Resumen de métricas** [1290:482]; Indicadores [379:1468]; StatBlock [96:643].
 
 El conjunto de indicadores numéricos de un mismo periodo o contexto. Se usa para dar una lectura rápida antes del detalle; los indicadores no reemplazan a la tabla o al desglose.
 

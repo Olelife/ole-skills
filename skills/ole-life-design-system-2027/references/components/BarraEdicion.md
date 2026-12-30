@@ -1,6 +1,6 @@
 # BarraEdicion
 
-Fuente: Figma, **Barra de edición** [42:19].
+Origen de extracción: Figma, **Barra de edición** [42:19].
 
 La barra que avisa que la persona está editando un contenido y ofrece cancelar o guardar.
 

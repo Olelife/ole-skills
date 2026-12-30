@@ -1,12 +1,13 @@
 # SelectorIdioma
 
-Fuente: Figma, Navegación · 04 Selector de idioma, **Selector de idioma** [10:186], **Menú de idiomas** [10:187], compacto [51:296] y **Lista de idiomas · compacta** [51:303].
+Origen de extracción: Figma, Navegación · 04 Selector de idioma, **Selector de idioma** [10:186], **Menú de idiomas** [10:187], compacto [51:296] y **Lista de idiomas · compacta** [51:303].
 
 El selector para cambiar el idioma del portal (ES / EN / PT).
 
 ## Anatomía
 
 - Píldora de 40 px con bandera, nombre del idioma y chevron. [10:186]
+- Banderas de 22 × 15 px con radio 3 px: Español usa `assets/banderas/es.svg`, English `assets/banderas/us.svg` y Português `assets/banderas/br.svg`. [10:187]
 - Menú de idiomas con radio 16, que se abre hacia arriba; el actual con fondo `#E8F3FF` y tilde. [10:187]
 - Compacto: solo el código («ES») con chevron. [51:296]
 - Lista compacta: cada idioma escrito en su propio idioma; el activo en negrita con tilde. [51:303]

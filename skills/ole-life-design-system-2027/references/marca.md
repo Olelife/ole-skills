@@ -48,7 +48,7 @@ Ancho mínimo en pantalla propuesto: 80 px (propuesta a validar con Marca). [96:
 
 Sí [1379:11028]:
 - Elegir la variante según el fondo.
-- Usar siempre el componente oficial Logo de la página Íconos.
+- Usar siempre uno de los SVG oficiales de `assets/` (tabla de variantes).
 - Escalar en proporción 120:60,5.
 - Dejar un área de respiro de media altura del logo por todos los lados.
 - Sobre fondos de color donde la spark Indigo no contrasta, usar MonoBlack.

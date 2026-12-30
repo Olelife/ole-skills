@@ -1,8 +1,9 @@
 /*
   Olé Life · Sistema de diseño 2027 · rebranding «Olé v1» (diciembre 2026)
-  Fuente: Figma «Olé Life New Design System 2027» (GAJ4L2QX88FOk5fQSaioNp).
-  Cada bloque cita el nodo de donde sale el valor.
-  Los nombres con prefijo de Figma (brand, surface, text, action, ui...) son los tokens vigentes.
+  Tokens oficiales de esta skill, que es la fuente de verdad del sistema.
+  Origen de extracción, en construcción: Figma «Olé Life New Design System 2027» (GAJ4L2QX88FOk5fQSaioNp).
+  Cada bloque cita temporalmente el nodo de donde salió el valor; las citas se quitarán cuando se cierren las decisiones abiertas.
+  Los nombres con prefijo semántico (brand, surface, text, action, ui...) son los tokens vigentes.
   Los nombres anteriores al rebranding quedan como alias al final, solo para no romper código existente.
 */
 
@@ -42,7 +43,7 @@
   --ui-success-icon: #3c9171;   /* check e ícono de éxito en campos [163:118] */
   --ui-error-icon-toast: #d4234b; /* círculo de error del Toast [7:77] */
   --ui-link: #0a5bc0;           /* text/link: activo de la barra mobile, links de texto [1282:127] [615:13432] */
-  --ui-indigo-ink: #1b5ca7;     /* brand/indigo-ink: texto del ítem activo del menú [53:32] */
+  --ui-indigo-ink: #1b5ca7;     /* info/700. El ítem activo del menú usa #0A5BC0 (--text-menu-active) [347:1555] */
   --ui-depositado-bg: #e7fdf1;  /* badge Depositado [1282:89] */
   --ui-depositado-check: #16a34a;
 
@@ -57,6 +58,8 @@
   --text-inverse-body: rgba(255, 255, 255, 0.70);
   --text-inverse-tertiary: rgba(255, 255, 255, 0.45); /* copyright; 4,23:1 sobre ciruela */
   --text-link: var(--ui-link);
+  --text-menu-active: var(--ui-link); /* texto del ítem activo del menú lateral Light [347:1555] [347:1568] */
+  --text-outline-brand: var(--ui-link); /* texto y borde de acciones secundarias de contorno azul [512:4782] [1249:2691] */
 
   /* ---- Capa semántica · Fundamentos [75:95] · los componentes usan estos nombres ---- */
   --surface-base: var(--brand-white);
@@ -122,6 +125,9 @@
   --radius-pill: 999px;   /* botones y círculos */
   --radius-fantasma-md: 12px; /* Botón Fantasma Grande y Mediano [154:274] */
   --radius-fantasma-sm: 10px; /* Botón Fantasma Chico [154:290] */
+  --radius-portal: 14px;      /* tablas, secciones y tarjetas del portal [512:4828] [521:1778] [1290:459] [1290:1152] */
+  --radius-popover: 12px;     /* popover de columnas de las pantallas [683:12939] */
+  --radius-sheet: 24px;       /* esquinas superiores de la hoja inferior mobile [10:128] */
 
   --space-4: 4px;
   --space-8: 8px;
@@ -131,6 +137,15 @@
   --space-32: 32px;
   --space-40: 40px;
   --button-lg-pad-x: 30px;
+
+  /* Layout del shell del portal · pantallas 1440 y 390 [512:4774] [521:2339] [1288:2202] */
+  --shell-sidebar: 248px;
+  --shell-sidebar-collapsed: 76px;
+  --page-gutter: 40px;        /* margen lateral del área de trabajo en escritorio */
+  --page-gutter-mobile: 16px;
+  --page-pad-top: 24px;
+  --page-pad-bottom: 48px;
+  --page-header-pad-y: 26px;  /* cabecera de página, franja blanca [886:11838] */
 
   /* Grilla de escritorio sobre lienzo de 1920 [75:412] */
   --grid-columns: 12;
@@ -146,12 +161,31 @@
   --shadow-text-on-photo: 0 1px 10px rgba(10, 15, 23, 0.55);            /* [182:189] */
   --focus-ring: 0 0 0 3px rgba(44, 144, 255, 0.35);                     /* Olé v1/Foco [101:49] */
   --focus-ring-error: 0 0 0 1px #b3213f;                                /* Olé v1/Foco error [101:50] · ver decisiones abiertas */
+  --shadow-portal: 0 1px 3px rgba(24, 37, 44, 0.05);                    /* tablas, secciones y tarjetas del portal [521:1778] [1290:459] */
+  --shadow-modal: 0 14px 40px rgba(24, 37, 44, 0.12);                   /* modales y hojas [1290:1698] */
+  --shadow-popover: 0 8px 20px rgba(24, 37, 44, 0.18);                  /* popover de columnas [683:12939] */
+
+  /* Movimiento · feedback de Ale (30/12) y Guías 02 [53:76] */
+  --motion-fast: 150ms;       /* hover, feedback, fade */
+  --motion-base: 200ms;       /* popovers, tabs, contenido tras skeleton */
+  --motion-slow: 250ms;       /* modales, hojas, cambio de pantalla, sidebar */
+  --motion-menu: 320ms;       /* menú lateral y toast, duración del Figma [53:78] [53:81] */
+  --ease-out: cubic-bezier(.2, .8, .2, 1); /* [53:78] */
+
+  /* Tipografía de cabeceras del portal · pantallas [512:4780] [521:2352] */
+  --type-page-title: 600 32px/36.57px var(--font-display);    /* −1 % · cabecera de sección, escritorio */
+  --type-detail-title: 700 32px/35.84px var(--font-display);  /* −3 % · cabecera de detalle, escritorio */
+  --type-page-title-mobile: 700 28px/31.36px var(--font-display); /* −3 % · cabeceras mobile */
+  --tracking-page-title: -0.01em;
+
+  /* Skeleton [51:1511] */
+  --skeleton-base: var(--surface-section);
 }
 
 /* ---------------------------------------------------------------------------
    Alias anteriores al rebranding. No usarlos en pantallas nuevas.
    Apuntan al token vigente más cercano para que el código viejo no quede sin valor.
-   El tema gris anterior [data-theme="gris"] ya no existe en el Figma.
+   El tema gris anterior [data-theme="gris"] ya no forma parte del sistema.
 --------------------------------------------------------------------------- */
 :root {
   --marca-1: var(--brand-indigo);

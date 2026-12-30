@@ -1,6 +1,6 @@
 # Navegación del portal
 
-Fuente: Figma «Olé Life New Design System 2027», Guías 01 · Navegación [1099:593], guía del menú [53:32], cabeceras [1281:1329] [1288:2211] y reglas [1282:112]. Medidas y estados en `components/MenuLateral.md` y `components/MenuMobile.md`.
+Origen de extracción: Figma «Olé Life New Design System 2027», Guías 01 · Navegación [1099:593], guía del menú [53:32], cabeceras [1281:1329] [1288:2211] y reglas [1282:112]. Medidas y estados en `components/MenuLateral.md` y `components/MenuMobile.md`.
 
 Un solo menú para todo el portal: el mismo logo, los mismos íconos, el mismo orden y el mismo comportamiento en todas las pantallas, en escritorio y en mobile.
 
@@ -19,7 +19,7 @@ Un solo menú para todo el portal: el mismo logo, los mismos íconos, el mismo o
 
 ## El contenido, en orden
 
-Los destinos y su orden se toman del handoff de Figma y se repiten en todas las pantallas.
+Los destinos y su orden se toman del diseño de la pantalla (handoff) y se repiten en todas las pantallas.
 
 Una acción principal global no es una sección. En escritorio va abajo del menú lateral, en índigo, 46 px, en las dos variantes. En mobile es el botón central de la barra, índigo de 50×50. [347:1602] [347:2197]
 
@@ -48,4 +48,4 @@ Una acción principal global no es una sección. En escritorio va abajo del men�
 
 ## Iconografía
 
-Los íconos del menú son de línea, en `currentColor`. El Figma rebrandeado no redefine los trazados; se mantienen los de la versión anterior, con un ícono por sección, el mismo en escritorio y en mobile. «Más» usa tres puntos y un ítem bloqueado usa candado.
+Los íconos del menú son de línea, en `currentColor`. El Figma rebrandeado no redefine los trazados; se mantienen los de la versión anterior, con un ícono por sección, el mismo en escritorio y en mobile. «Más» usa tres puntos y un ítem bloqueado usa candado. Usar los archivos `assets/icons/nav-*.svg` de [iconos.md](iconos.md).

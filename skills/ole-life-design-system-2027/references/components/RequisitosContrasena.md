@@ -1,6 +1,6 @@
 # RequisitosContrasena
 
-Fuente: Figma, Forms, **Requisito de contraseña** [6:89].
+Origen de extracción: Figma, Forms, **Requisito de contraseña** [6:89].
 
 La lista que acompaña a los campos de una contraseña nueva y dice, mientras la persona escribe, qué requisitos cumple. La acción de enviar se habilita al cumplir todos los requisitos. [6:89]
 

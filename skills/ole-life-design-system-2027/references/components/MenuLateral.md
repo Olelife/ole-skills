@@ -1,6 +1,6 @@
 # MenuLateral
 
-Fuente: Figma, Navegación · 01 Menú lateral, **Menú lateral · Light** [347:1602], **Ítem de menú · Light** [347:1547] y **Menú de cuenta · Escritorio** [1088:1753]; guía del menú [53:32].
+Origen de extracción: Figma, Navegación · 01 Menú lateral, **Menú lateral · Light** [347:1602], **Ítem de menú · Light** [347:1547] y **Menú de cuenta · Escritorio** [1088:1753]; guía del menú [53:32].
 
 El menú del portal en escritorio. Es uno solo y va en todas las pantallas nuevas del portal. Versión Light, sobre fondo blanco. [347:1602]
 
@@ -27,7 +27,7 @@ El menú del portal en escritorio. Es uno solo y va en todas las pantallas nueva
 - **Acceso completo**: una sola lista de secciones. [347:1602]
 - **Acceso limitado**: dos grupos con etiqueta, uno con las secciones disponibles y otro con las bloqueadas. [347:1602]
 
-Los destinos y su orden salen del handoff de Figma y son los mismos en todas las pantallas.
+Los destinos y su orden salen del diseño de la pantalla (handoff) y son los mismos en todas las pantallas.
 
 ## Menú de cuenta
 

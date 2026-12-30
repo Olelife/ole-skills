@@ -1,6 +1,6 @@
 # Documentos impresos y PDF
 
-Fuente: Figma, estilo de texto **Tittles-Documents** [1352:46209] y elementos comunes de los documentos [1352:30349] [1352:40775] [1352:40132]. El Figma no tiene una guía escrita para documentos: estas reglas comunes salen de las piezas. El layout de cada documento se toma de su handoff de Figma.
+Origen de extracción: Figma, estilo de texto **Tittles-Documents** [1352:46209] y elementos comunes de los documentos [1352:30349] [1352:40775] [1352:40132]. El Figma no tiene una guía escrita para documentos: estas reglas comunes salen de las piezas. El layout de cada documento se toma del diseño del documento (handoff).
 
 ## Formato y grilla
 

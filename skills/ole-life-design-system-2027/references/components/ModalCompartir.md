@@ -1,6 +1,6 @@
 # ModalCompartir
 
-Fuente: Figma, Popups, **Modal para compartir** [45:112].
+Origen de extracción: Figma, Popups, **Modal para compartir** [45:112].
 
 El modal para compartir un contenido por correo, por WhatsApp o copiando el link. Se usa cuando hay que elegir un solo canal y configurar su envío.
 
@@ -38,7 +38,7 @@ export function ModalCompartir({ onClose }: { onClose: () => void }) {
     <div role="dialog" aria-modal="true" aria-labelledby="compartir-titulo" className="ole-compartir">
       <header>
         <h2 id="compartir-titulo">Compartir</h2>
-        <button type="button" aria-label="Cerrar" className="ole-boton ole-boton--fantasma" onClick={onClose}>✕</button>
+        <button type="button" aria-label="Cerrar" className="ole-boton ole-boton--fantasma" onClick={onClose}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="#icono-cerrar" /></svg></button>
       </header>
       <SelectorSegmentado label="Canal" opciones={["E-mail", "WhatsApp", "Copiar link"]} valor={canal} onChange={setCanal} />
       <footer>

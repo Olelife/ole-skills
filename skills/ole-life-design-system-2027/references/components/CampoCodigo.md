@@ -1,6 +1,6 @@
 # CampoCodigo
 
-Fuente: Figma, Forms, **Campo de código** [6:75] y **Casilla de código** [6:14].
+Origen de extracción: Figma, Forms, **Campo de código** [6:75] y **Casilla de código** [6:14].
 
 Las seis casillas donde la persona escribe un código de verificación de un solo uso. [6:75]
 

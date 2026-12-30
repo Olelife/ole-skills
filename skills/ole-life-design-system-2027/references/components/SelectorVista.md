@@ -1,6 +1,6 @@
 # SelectorVista
 
-Fuente: Figma, **Selector de vista** [19:261]. Pipeline [20:173] [20:142].
+Origen de extracción: Figma, **Selector de vista** [19:261]. Pipeline [20:173] [20:142].
 
 El control para cambiar la presentación de una misma colección entre la vista Tabla y la vista Pipeline.
 

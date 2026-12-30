@@ -1,6 +1,6 @@
 # Tour
 
-Fuente: Figma, Popups · 03 Tour, **Tarjeta de tour** [21:115].
+Origen de extracción: Figma, Popups · 03 Tour, **Tarjeta de tour** [21:115].
 
 El recorrido guiado de una pantalla. **Máximo siete paradas.** [21:115]
 
