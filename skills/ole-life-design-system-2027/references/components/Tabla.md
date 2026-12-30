@@ -6,9 +6,15 @@ La tabla para listar una colección de registros con las mismas columnas. Se usa
 
 ## Anatomía
 
-- Contenedor blanco, borde 1 px `#E0E1DC`, radio 16, sombra suave. [34:191]
-- Encabezado negro con texto blanco de 13 px y radio superior 13. [32:187] [1282:186]
-- Filas de 68 px como mínimo; hover `#E8F3FF`. [32:277]
+- Contenedor blanco, borde 1 px `#E0E1DC`, radio 14 (`--radius-portal`) en las pantallas del portal (16 en el componente [34:191]), sombra `--shadow-portal`, `overflow: hidden` para que el encabezado y el pie respeten el radio. [512:4828] [521:1778]
+- **El pie (totales o paginación) es parte de la tabla**: mismo contenedor, mismo borde y esquinas inferiores siguiendo el radio del contenedor. Nunca un bloque aparte.
+- Encabezados en formato oración. Códigos e identificadores con [BotonCopiar](BotonCopiar.md).
+- Montos y números alineados a la derecha; textos a la izquierda. Celdas centradas en vertical.
+- Montos con el formateador del DS: [formato-numeros.md](../formato-numeros.md).
+- Tabla de listado: encabezado negro `#000000` de 44 px (52 en el componente), texto blanco Geist 700 11,5. [1557:1382] [32:187] [1282:186]
+- Tabla de detalle: encabezado claro de 46 px, padding 16/24/12/24, texto Geist 600 12/16,8 negro 75 %, borde inferior 1 px. [521:1794]
+- Filas de listado de 68 px como mínimo, padding vertical 12 y horizontal 20; filas de detalle de 65 px, padding 14/24; hover `#E8F3FF`. [32:277] [521:1805]
+- Scroll horizontal con indicador propio: pista de 6 px piedra, radio 3, dentro del contenedor. [1557:2273]
 - Columna de identificación fija; acciones ⋮ al final. [34:191]
 - 20 px de padding lateral y 14 px entre columnas; si no caben, la tabla se desplaza en horizontal y nunca se aprieta el texto. [34:191]
 - Pie: paginación, «Mostrando N de M …» y «Por página» (10, 25, 50). [32:295]
@@ -27,7 +33,7 @@ Se abre debajo del ⋮, alineado a la derecha: mínimo 180 px, opciones de 40 px
 |---|---|
 | Vacío | «No encontramos resultados», «Prueba con otro nombre o número, cambia el estado o limpia los filtros.» y «Limpiar filtros» [34:429] |
 | Carga | barras esqueleto `#F6F6F3` que se desvanecen [51:1511] |
-| Totales | fila de totales en piedra `#E0E1DC`, nunca negra [1281:1060] [1282:186] |
+| Totales | fila de totales en piedra `#E0E1DC`, nunca negra; alto 52–53 px en escritorio y 47–48 px en mobile; padding 14/24 (12/16 mobile); etiqueta Geist 600 14/20, monto Geist 700 15/20 [1281:1054] [1281:1057] [1282:186] |
 
 ## Badges de estado
 

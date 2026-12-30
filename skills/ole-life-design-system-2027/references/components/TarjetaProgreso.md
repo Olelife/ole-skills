@@ -7,7 +7,9 @@ La tarjeta que muestra el avance hacia metas sucesivas y lleva al detalle. Se us
 ## Anatomía
 
 - Tarjeta de 360 px de ancho, radio 16, fondo blanco, borde. [30:95]
-- Foto de 168 px con velo; encima, un destacado opcional, la volanta y el título en blanco. [30:95]
+- Foto de 168 px con velo y una spark blanca lateral de 210 × 210 px; encima, un destacado opcional, primero el periodo (volanta) y debajo el nombre, en blanco. [30:95] [447:613]
+- Pill verde de estado ganado: fondo `#E7FDF1`, tilde `#16A34A`, texto negro. [1281:442]
+- Respeta el ancho del componente (360 px, mínimo 330 px).
 - La etiqueta del valor acumulado y el chip «Meta 1 de 5». [30:95]
 - Barra de progreso con degradado de `#1F0B38` a `#2C90FF`, con un marcador por meta ubicado por monto. [30:95]
 

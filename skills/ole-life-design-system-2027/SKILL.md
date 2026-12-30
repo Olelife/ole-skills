@@ -38,7 +38,9 @@ Si se encuentra una contradicción dentro de la skill, anotarla y corregirla en 
 
 1. **Usar siempre tokens semánticos.** Los componentes referencian `--surface-*`, `--text-*`, `--action-*` y `--border-*`, nunca valores sueltos ni primitivas de marca [75:7] [75:96].
 2. **Una base neutra y el color con significado.** Página arena, contenido blanco, una sola acción principal por pantalla o ventana. Cada producto conserva su color [1282:181] [135:116] [96:588].
-3. **Reutilizar antes de crear.** Usar los componentes, estilos de texto, íconos y logos oficiales; no dibujar variantes locales ni menús a medida [1282:164] [53:14] [1379:10771].
+3. **Reutilizar antes de crear.** Usar los componentes, estilos de texto, íconos y logos oficiales; no dibujar variantes locales ni menús a medida [1282:164] [53:14] [1379:10771]. Las pantallas usan los componentes del DS (Botón, Pill, Tabs, Input, Table, Modal…), nunca HTML o estilos sueltos; si falta un componente, se crea primero en el DS.
+7. **Corregir en lo compartido.** Cada corrección visual se resuelve en el componente o token compartido. Un problema visto en una pantalla se asume global hasta comprobar lo contrario.
+8. **Analizar antes de implementar.** Antes de implementar una pantalla nueva o con muchas diferencias, hacer un análisis visual: inventario de elementos, tokens, SVG y brechas contra esta skill.
 4. **Todo estado se lee sin depender del color.** Un error, un badge o un cambio de estado lleva texto e ícono cuando corresponde [54:67] [5:6] [53:68].
 5. **Mobile adapta el componente, no lo reduce.** Usar la variante mobile oficial de navegación, tablas y ventanas [53:25] [34:460] [1282:143].
 6. **El movimiento informa.** Acompaña una acción o una espera; no decora ni distrae mientras se completa un formulario [1099:594].
@@ -82,7 +84,9 @@ Fuente: [75:5]. Un solo tema. Ya no existen lima, periwinkle, `ink` azulado ni t
 | `--text-inverse-secondary` / `--text-inverse-body` | blanco 75 % / 70 % | Textos secundarios en piezas de marca oscuras, como enlaces del footer y volanta oscura |
 | `--text-inverse-tertiary` | blanco 45 % | Copyright del footer; contraste insuficiente (sección 6) |
 | `--text-link` | `#0A5BC0` | Enlaces de texto y destino activo de la barra mobile |
-| `--ui-indigo-ink` | `#1B5CA7` | Texto del ítem activo del menú lateral |
+| `--text-menu-active` | `#0A5BC0` | Texto e ícono del ítem activo del menú lateral Light [347:1555] [347:1568] |
+| `--text-outline-brand` | `#0A5BC0` | Texto y borde de acciones secundarias de contorno azul [512:4782] [1249:2691] |
+| `--ui-indigo-ink` | `#1B5CA7` | Texto informativo (`--ui-info-text`); no es el texto del menú activo |
 
 **Estados** [136:180]: el texto de un aviso usa siempre el tono `-text`.
 
@@ -131,13 +135,17 @@ font: var(--type-body);
 | `--type-eyebrow` | Geist | 12 / 16 | 500 | +8 % | Volanta en MAYÚSCULAS, de 1 a 3 palabras, antes de un título [96:548] |
 | `--type-otp` | Geist Mono | 40 / 48 | 600 | 12 px | Código de verificación [239:4295] |
 
-Las cabeceras del portal usan Editorial Today con medidas propias. No copiar el tamaño de 150 px a una cabecera compacta.
+La familia y la escala se aplican igual en todo el sitio, desde los tokens `--type-*` y `--font-*`; ninguna pantalla define su propia familia o tamaño.
+
+Las cabeceras del portal usan Editorial Today con medidas propias. No copiar el tamaño de 150 px a una cabecera compacta. Ficha: [CabeceraPagina.md](references/components/CabeceraPagina.md).
 
 | Cabecera | Estilo del título | Padding (arriba / lateral / abajo) |
 | --- | --- | --- |
-| Escritorio, sección [1281:1329] | Editorial Today 42/48, peso 600, tracking −1 % | 32 / 40 / 28 px |
-| Escritorio, detalle simple o con acciones [1288:2165] [1288:2190] | Editorial Today 26/29,12 (112 %), peso 700, tracking −3 % | 32 / 40 / 28 px |
-| Mobile, principal con acción o detalle [1288:2202] [1288:2210] | Editorial Today 26/29,12 (112 %), peso 700, tracking −3 % | 16 / 16 / 16 px |
+| Escritorio, sección [512:4780] [1249:2674] | `--type-page-title`: Editorial Today 32/36,57, peso 600, tracking −1 % | 26 / 40 / 26 px |
+| Escritorio, detalle simple o con acciones [521:2352] | `--type-detail-title`: Editorial Today 32/35,84, peso 700, tracking −3 % | 26 / 40 / 26 px |
+| Mobile, principal con acción o detalle | `--type-page-title-mobile`: Editorial Today 28/31,36, peso 700, tracking −3 % | 16 / 16 / 16 px |
+
+La cabecera de página es una **franja blanca a todo el ancho del área de trabajo**, pegada arriba, sin radio, sin sombra y sin margen: no es una tarjeta blanca flotante. Los componentes de cabecera [1281:1320] y [1288:2164] muestran 42/48 y 26/29,12; las pantallas aprobadas usan 32 (ver sección 6).
 
 La descripción opcional de la cabecera de detalle va debajo del título, separada por 10 px, en Geist 14,5/22,48, peso 400. El título y las acciones de escritorio se separan 24 px; en mobile la acción ocupa todo el ancho.
 
@@ -155,6 +163,9 @@ Fuente: [75:340].
 | `--radius-block` | 16 px | Fotos, StatBlock, campos, tablas y toast |
 | `--radius-pill` | 999 px | Botones con fondo, chips, badges y círculos |
 | `--radius-fantasma-md` / `--radius-fantasma-sm` | 12 px / 10 px | Botón Fantasma Grande y Mediano / Chico [154:274] |
+| `--radius-portal` | 14 px | Tablas, secciones y tarjetas de métricas del portal [512:4828] [521:1778] [1290:459] |
+| `--radius-popover` | 12 px | Popover de columnas [683:12939] |
+| `--radius-sheet` | 24 px | Esquinas superiores de la hoja inferior mobile [10:128] |
 
 En general, las superficies se separan con cambios de fondo y bordes de 1 px. Usar sombras **solo** donde el componente oficial las tiene (sección 6).
 
@@ -165,15 +176,20 @@ En general, las superficies se separan con cambios de fondo y bordes de 1 px. Us
 | Suave | `--shadow-soft` | `0 2px 8px` negro 12 % | Tarjetas y tablas [101:47] |
 | Editorial | `--shadow-editorial` | `0 1px 3px` y `0 12px 32px -6px` | Módulos editoriales destacados [1155:1840] |
 | Elevado | `--shadow-raised` | `0 16px 40px` negro 12 % | Modales, hojas, desplegables y toasts [101:48] |
+| Portal | `--shadow-portal` | `0 1px 3px rgba(24, 37, 44, 0.05)` | Tablas, secciones y tarjetas del portal [521:1778] [1290:459] |
+| Modal del portal | `--shadow-modal` | `0 14px 40px rgba(24, 37, 44, 0.12)` | Modales y hojas [1290:1698] |
+| Popover | `--shadow-popover` | `0 8px 20px rgba(24, 37, 44, 0.18)` | Popover de columnas [683:12939] |
 | Sobre foto | `--shadow-text-on-photo` | `0 1px 10px` 55 % | Texto sobre fotografía [182:189] |
 | Foco | `--focus-ring` | anillo 3 px índigo 35 % | Control con foco [101:49] |
 | Foco con error | `--focus-ring-error` | anillo 1 px `#B3213F` | Campo inválido; usar `#C41E56` de forma provisoria [101:50] |
+
+**Shell del portal** [512:4774] [521:2339]: en escritorio, menú lateral de 248 px (76 px contraído) y área de trabajo; margen lateral del contenido `--page-gutter` 40 px, igual en la cabecera y en el contenido; en mobile, 16 px. El margen y la alineación los define el shell, no cada página. El fondo llega hasta el borde superior del viewport, no hay overscroll y el menú lateral no se mueve con el scroll. Detalle: [shell-y-layout.md](references/shell-y-layout.md).
 
 **Grilla** [75:412]: escritorio sobre lienzo de 1920 px, `--grid-columns` 12, `--grid-column` 118 px, `--grid-gutter` 24 px y `--grid-margin` 120 px. Tres columnas miden 402 px, el ancho de ProductCard. En anchos menores, seguir el handoff y mantener el margen y la separación dentro de la escala.
 
 ### 3.4 Iconografía
 
-Fuente: [Iconografía](references/guias-de-uso.md#iconografía). Usar el set propio incluido en la skill, con todos los SVG en [iconos.md](references/iconos.md) [1279:28125]: generales [1098:3979], formulario [1098:747], navegación Light [1088:1719] y lista [1098:3978]. Son íconos de línea sobre una grilla de 24, con puntas y uniones redondeadas, en `currentColor`. No mezclar otras familias ni usar emoji [53:42].
+Fuente: [Iconografía](references/guias-de-uso.md#iconografía). Usar el set propio incluido en la skill, con todos los SVG en [iconos.md](references/iconos.md) [1279:28125]: generales [1098:3979], formulario [1098:747], navegación Light [1088:1719] y lista [1098:3978]. Son íconos de línea sobre una grilla de 24, con puntas y uniones redondeadas, en `currentColor`. No mezclar otras familias ni usar emoji [53:42]. Desde el 30/12 existe el catálogo unificado «Iconografía» [1730:242]: grilla de 24 × 24, trazo 1,5 px, con 39 íconos nuevos `Ícono/*` [1730:16] (sección 05 de [iconos.md](references/iconos.md)). **Los íconos son siempre SVG del DS**, nunca caracteres de texto (✕, ‹, →, ···). La flecha de los indicadores es `icon/arrow-up-right`, diagonal ascendente hacia la derecha [886:1394].
 
 | Uso | Tamaño | Trazo |
 | --- | --- | --- |
@@ -213,6 +229,8 @@ Fuente: [movimiento.md](references/movimiento.md) [53:76]. Máximo **320 ms**. L
 | Filas de tabla | fade de 240 ms escalonado [34:191] |
 
 Las implementaciones nuevas usan `motion` y `vaul` para transiciones y hojas. No usar las animaciones de ambiente anteriores (malla, pulso, lectura).
+
+**Transiciones de interfaz nuevas: 150–250 ms con easing de salida** (`--ease-out`): `--motion-fast` 150 ms para hover y feedback, `--motion-base` 200 ms para popovers, tabs y contenido que reemplaza a un skeleton, `--motion-slow` 250 ms para modales, hojas, cambio de pantalla y sidebar. Las duraciones del Figma de arriba (hasta 320 ms) se conservan para esas piezas. Se anima: apertura y cierre de modales y hojas, cambio de pantalla (sin remontar; los cambios de query como `?tab` no disparan la transición), colapso del sidebar e indicador activo, drawer mobile, popovers, indicador de tabs, hover, entrada del contenido después de un skeleton y feedback de copiado. No se anima nada decorativo que distraiga. Detalle: [movimiento.md](references/movimiento.md).
 
 ### 3.7 Fotografía y tramas
 
@@ -254,7 +272,8 @@ Leer primero la sección correspondiente de [guias-de-uso.md](references/guias-d
 | --- | --- |
 | [MenuLateral](references/components/MenuLateral.md) y [navegacion.md](references/navegacion.md) | Navegación principal del portal en escritorio, expandida o contraída |
 | [MenuMobile](references/components/MenuMobile.md) | Navegación del portal en mobile: barra superior, barra inferior y hoja «Más» |
-| [Tabs](references/guias-de-uso.md#tabs-paginador-y-breadcrumb) | Alternar entre contenidos del mismo nivel dentro de una vista |
+| [Tabs](references/components/Tabs.md) y [guía](references/guias-de-uso.md#tabs-paginador-y-breadcrumb) | Alternar entre contenidos del mismo nivel dentro de una vista |
+| [CabeceraPagina](references/components/CabeceraPagina.md) y [shell-y-layout.md](references/shell-y-layout.md) | Abrir una vista del portal con el título y sus acciones; variantes sección, detalle y perfil |
 | [Breadcrumb](references/guias-de-uso.md#tabs-paginador-y-breadcrumb) | Mostrar la ruta de una vista de detalle en escritorio |
 | [Paginador](references/guias-de-uso.md#tabs-paginador-y-breadcrumb) | Recorrer por páginas una colección larga en escritorio |
 | [RielPasos](references/components/RielPasos.md) y [Stepper](references/guias-de-uso.md#primitivos-de-formulario-y-banners) | Indicar en qué paso está la persona, sin incluir el contenido del paso |
@@ -270,6 +289,8 @@ Leer primero la sección correspondiente de [guias-de-uso.md](references/guias-d
 | [Tabla](references/components/Tabla.md) | Listar y comparar registros con las mismas columnas |
 | [TablaDatos](references/components/TablaDatos.md) | Mostrar pares etiqueta-valor de solo lectura |
 | [ResumenImportes](references/components/ResumenImportes.md) | Mostrar un importe, su desglose y la acción para continuar antes de confirmar |
+| [TarjetaIndicador](references/components/TarjetaIndicador.md) | Mostrar un indicador con su dato complementario y el acceso al detalle con flecha diagonal |
+| [BotonCopiar](references/components/BotonCopiar.md) | Copiar un código, identificador o dato de contacto, con feedback |
 | [TarjetaKPI](references/components/TarjetaKPI.md) y [StatBlock](references/guias-de-uso.md#tarjetas-y-bloques) | Dar una lectura rápida de indicadores numéricos antes del detalle |
 | [TarjetaAcceso](references/components/TarjetaAcceso.md) | Ofrecer un acceso directo con foto a otra sección o recurso |
 | [TarjetaDestacada](references/components/TarjetaDestacada.md) | Destacar un único contenido editorial o promocional con una acción |
@@ -290,7 +311,7 @@ Leer primero la sección correspondiente de [guias-de-uso.md](references/guias-d
 | --- | --- |
 | [Toast](references/components/Toast.md) | Confirmar de forma breve el resultado de una acción |
 | [Banner de estado](references/guias-de-uso.md#primitivos-de-formulario-y-banners) | Mantener un aviso contextual dentro del contenido, con una acción opcional |
-| [Estados vacíos y de carga](references/guias-de-uso.md#estados-vacíos-y-de-carga) | Explicar que no hay datos, o mostrar un esqueleto mientras se cargan |
+| [Estados vacíos y de carga](references/guias-de-uso.md#estados-vacíos-y-de-carga) y [estados-de-carga.md](references/estados-de-carga.md) | Explicar que no hay datos, o mostrar un skeleton con la forma del contenido mientras se carga |
 | [CargaRedireccion](references/components/CargaRedireccion.md) | Informar la espera mientras el sistema lleva a la persona a otro destino |
 
 ### Overlays
@@ -300,6 +321,8 @@ Leer primero la sección correspondiente de [guias-de-uso.md](references/guias-d
 | [Modal](references/components/Modal.md) | Pedir atención para un formulario corto, una confirmación o una elección; en mobile es una hoja inferior |
 | [ModalCompartir](references/components/ModalCompartir.md) | Elegir y configurar un solo canal para compartir: correo, WhatsApp o link |
 | [Tooltip y aviso de ítem bloqueado](references/guias-de-uso.md#tooltips-y-avisos-del-menú) | Nombrar un ícono del menú contraído o explicar qué falta para habilitar un ítem |
+| [Popover](references/components/Popover.md) | Mostrar opciones desde un botón (columnas, filtros, menús) en un panel flotante que no cambia el tamaño del contenedor |
+| [BotonFlotanteAyuda](references/components/BotonFlotanteAyuda.md) | Abrir la ayuda desde cualquier pantalla del portal, sin tapar contenido |
 | [Tour](references/components/Tour.md) | Guiar un recorrido por la interfaz, con un máximo de siete paradas |
 
 ### Marca y canales
@@ -325,7 +348,8 @@ Leer primero la sección correspondiente de [guias-de-uso.md](references/guias-d
 | Error | Campo con fondo `--ui-error-bg`, borde `--ui-error`, anillo de error y mensaje con ícono de alerta que dice cómo corregirlo [5:85]. También aplica a selectores. |
 | Éxito | Campo con borde `--ui-success-border` `#4AAB87` de 1,5 px y check [163:109]. Los demás avisos usan la rampa de éxito y un texto que confirma el resultado. |
 | Seleccionado | Selectores y opciones elegidas en negro con texto blanco [1282:145]; tarjeta seleccionable con borde y control índigo [579:446]; menú activo con fondo `--action-indigo-tint` y barra índigo de 3 px [53:32]. |
-| Carga y vacío | Tablas con esqueleto, sin spinner [51:1511]. El vacío dice qué pasó y qué hacer [34:429]. |
+| Carga y vacío | Skeleton con la forma del contenido en toda la web, sin spinner [51:1511]. El vacío dice qué pasó y qué hacer [34:429]. Ver [estados-de-carga.md](references/estados-de-carga.md). |
+| Autocompletado | El fondo del autocompletado del navegador se neutraliza; el campo autocompletado se marca en todo su contenedor con un token del DS, nunca con el celeste del navegador. |
 
 ### Accesibilidad
 
@@ -367,10 +391,13 @@ Leer primero la sección correspondiente de [guias-de-uso.md](references/guias-d
 - Las etiquetas de campo siempre se ven arriba; el placeholder es solo un ejemplo [5:85]. Lo obligatorio lleva `*`.
 - Los errores y vacíos explican qué pasó y cómo seguir, sin culpar: «Escribe un correo válido, por ejemplo nombre@correo.com.» [165:131].
 - Volantas de 1 a 3 palabras, en mayúsculas, sin información crítica [96:553].
+- Encabezados de tabla y etiquetas en formato oración: solo la primera letra en mayúscula.
+- Los textos accesibles (`aria-label` de skeleton, copiar, cerrar) se traducen a ES, EN y PT.
+- **Números y montos (INT):** formato en-US, coma de miles y punto decimal («US$ 250,000», «US$ 52,840.00», «88.4%»), con un solo formateador del DS. Ver [formato-numeros.md](references/formato-numeros.md).
 
 Más ejemplos en [readme.md](references/readme.md#voz-y-contenido).
 
-## 6. Decisiones abiertas
+## 6. Decisiones abiertas y pendientes de decisión
 
 Detalle en [decisiones-abiertas.md](references/decisiones-abiertas.md). Los siguientes defaults son **decisiones provisorias de esta skill, todavía sin cierre definitivo**. Aplicarlos, anotar en la verificación cuáles se usaron y reemplazarlos cuando diseño decida. No cambiar los tokens compartidos hasta entonces.
 
@@ -388,6 +415,15 @@ Detalle en [decisiones-abiertas.md](references/decisiones-abiertas.md). Los sigu
 | Textos de bajo contraste | Volanta Light con negro 50 % (3,98:1) [96:571] y copyright con blanco 45 % (4,23:1) [96:770]. | **Provisorio:** volanta con `--text-tertiary` y copyright con `--text-inverse-body`. |
 | Otras diferencias | Sombras negadas en Fundamentos pero presentes en componentes [75:441]; Small es 14/19 en Fundamentos [75:322] y 14/16 en el estilo oficial; separador de breadcrumb con dos descripciones [1006:1881]. | **Provisorio:** sombras solo donde las tiene el componente; Small 14/16; breadcrumb con Icon/Chevron right. |
 | Errores generales | No hay un diseño para un error que no pertenece a un campo. | **Provisorio:** usar el banner de estado de tipo Error [579:480] con una acción para reintentar. |
+| Título de cabecera de página | Los componentes [1281:1320] y [1288:2164] muestran 42/48 (sección) y 26/29,12 (detalle); las pantallas aprobadas usan 32. | **Provisorio:** 32 px en escritorio (sección 600, detalle 700) y 28 px en mobile, como las pantallas aprobadas. |
+| Acciones de cabecera índigo | Las pantallas usan acciones índigo `#2C90FF` con texto blanco [852:11157] [521:2356] y secundarias de contorno `#0A5BC0` [512:4782], contra «primario negro sobre claro». | **Provisorio:** documentarlas como variantes de la cabecera de página (primaria índigo, secundaria de contorno azul) y confirmar con diseño. Fuera de la cabecera sigue la regla del Botón. |
+| Radio de tablas del portal | Las pantallas usan 14 [512:4828]; el componente Tabla, 16 [34:191]. | **Provisorio:** `--radius-portal` 14 px en tablas y secciones del portal. |
+| Tabs de sección | El componente [1007:1822] mide 48 px con texto 15; las pantallas [512:4793], 52 px con texto 17. | **Provisorio:** 52 px y 17 px para tabs de sección. |
+| Modal ancho | El modal con formulario y resultado mide 480 px [1290:1698]; el modal base, 440 px. | **Provisorio:** 440 px por defecto; 480 px como variante ancha para formularios con resultado. |
+| Línea de agarre | Las hojas mobile nuevas traen una línea de agarre de 36 × 4 px piedra [1290:1797]; la guía anterior dice «sin línea de agarre» [54:103]. | **Provisorio:** mostrar la línea solo en las hojas que la traen en su diseño; confirmar con diseño. |
+| Popover de columnas | Componente [19:180]: radio 16 y opciones de 44; pantalla [683:12939]: radio 12 y opciones de 34. | **Provisorio:** usar el de la pantalla (radio 12, opciones de 34) para el selector de columnas. |
+| Campo con prefijo de moneda | El input con prefijo «US$» tiene radio 12 en el Figma [1290:1691]; el Campo usa 16. | **Provisorio:** radio 16, como el resto de los campos. |
+| Botón flotante de ayuda | No hay componente en el sistema. | **Provisorio:** definirlo con tokens existentes según [BotonFlotanteAyuda.md](references/components/BotonFlotanteAyuda.md) y pedir el componente a diseño. |
 | Piezas sin definición final | Riel oscuro de pasos, animaciones de ambiente, fotos por modo A–D y secciones de propuestas o exploración. | **Provisorio:** no usarlas en implementaciones nuevas; elegir el componente oficial equivalente (por ejemplo, Stepper [579:478]). |
 
 ## 7. Flujo de implementación y verificación
@@ -433,7 +469,14 @@ El script no ve el layout. Revisar sobre la interfaz, en escritorio y en mobile:
 
 **Navegación, overlays y responsive**
 
-- [ ] Menú lateral Light, activo con fondo `#E8F3FF` y barra índigo. [53:32]
+- [ ] Menú lateral Light, activo con fondo `#E8F3FF`, barra índigo y texto `#0A5BC0`. [53:32] [347:1555]
+- [ ] Margen lateral del contenido de 40 px en escritorio y 16 px en mobile; fondo hasta el borde superior; sin overscroll; menú lateral fijo.
+- [ ] La cabecera de página es una franja blanca a todo el ancho, no una tarjeta flotante; título de 32 px en escritorio.
+- [ ] Montos en formato en-US con el formateador del DS.
+- [ ] Skeleton en cada carga, incluidos los modales con datos asincrónicos.
+- [ ] Popovers flotantes que no cambian el tamaño del contenedor, con animación.
+- [ ] Íconos SVG del DS, sin caracteres de texto.
+- [ ] El pie de la tabla está dentro del contenedor de la tabla.
 - [ ] Modal centrado de 440 px en escritorio; hoja inferior en mobile. Toast negro, uno a la vez. [1282:143]
 - [ ] En mobile el menú es la barra inferior, el riel de pasos se acuesta y las tarjetas pueden ir en carrusel.
 

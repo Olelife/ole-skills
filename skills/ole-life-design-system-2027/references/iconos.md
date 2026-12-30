@@ -13,6 +13,7 @@ La spark es un ornamento de marca y está en `assets/ole-spark.svg`.
 | Icon/Arrow right | `assets/icons/general-arrow-right.svg` | [70:14] |
 | Icon/Arrow left | `assets/icons/general-arrow-left.svg` | [151:263] |
 | Icon/Send | `assets/icons/general-send.svg` | [972:2004] |
+| icon/arrow-up-right (flecha diagonal de indicadores, 16 × 16, trazo 1,5) | `assets/icons/general-arrow-up-right.svg` | [404:1938] |
 | Icon/Copy | `assets/icons/general-copy.svg` | [972:2008] |
 | Icon/Chevron left | `assets/icons/general-chevron-left.svg` | [1005:5867] |
 | Icon/Chevron right | `assets/icons/general-chevron-right.svg` | [1005:5869] |
@@ -71,3 +72,49 @@ La spark es un ornamento de marca y está en `assets/ole-spark.svg`.
 | Ícono lista/Puntos verticales | `assets/icons/lista-puntos-verticales.svg` | [18:33] |
 | Ícono lista/Calendario | `assets/icons/lista-calendario.svg` | [18:38] |
 | Ícono lista/Flecha | `assets/icons/lista-flecha.svg` | [18:42] |
+
+## 05 · Iconografía nueva · componentes
+
+Origen: sección «05 · Iconografía nueva · componentes» [1730:16] y lámina «06 · Iconografía» [1730:242], agregadas el 30/12/2026. Íconos de línea en grilla de 24 × 24, trazo de 1,5 px, puntas y uniones redondeadas; la lámina los muestra a 32 px. Grupos de la lámina: Acciones, Navegación, Estados y feedback, Menú, Otros. La lámina reutiliza íconos anteriores para Subir archivo, Copiar, Agregar, Quitar, Enviar, Buscar, Filtrar, Ver, Cerrar, Menú, chevrons, Notificaciones, Salir, Más opciones, Éxito, Advertencia, Bloqueado, Home, secciones del menú, Email, Calendario, Cliente y Documento.
+
+| Ícono | Archivo | Nodo temporal |
+|---|---|---|
+| Ícono/Editar | `assets/icons/nuevo-editar.svg` | [1730:20] |
+| Ícono/Descargar | `assets/icons/nuevo-descargar.svg` | [1730:25] |
+| Ícono/Adjuntar | `assets/icons/nuevo-adjuntar.svg` | [1730:28] |
+| Ícono/Eliminar | `assets/icons/nuevo-eliminar.svg` | [1730:35] |
+| Ícono/Guardar | `assets/icons/nuevo-guardar.svg` | [1730:40] |
+| Ícono/Compartir | `assets/icons/nuevo-compartir.svg` | [1730:47] |
+| Ícono/Comparar | `assets/icons/nuevo-comparar.svg` | [1730:55] |
+| Ícono/Limpiar filtro | `assets/icons/nuevo-limpiar-filtro.svg` | [1730:60] |
+| Ícono/Ordenar | `assets/icons/nuevo-ordenar.svg` | [1730:66] |
+| Ícono/Actualizar | `assets/icons/nuevo-actualizar.svg` | [1730:72] |
+| Ícono/Favorito | `assets/icons/nuevo-favorito.svg` | [1730:75] |
+| Ícono/Ocultar | `assets/icons/nuevo-ocultar.svg` | [1730:81] |
+| Ícono/Perfil | `assets/icons/nuevo-perfil.svg` | [1730:86] |
+| Ícono/Configuración | `assets/icons/nuevo-configuracion.svg` | [1730:90] |
+| Ícono/Enlace externo | `assets/icons/nuevo-enlace-externo.svg` | [1730:95] |
+| Ícono/Expandir | `assets/icons/nuevo-expandir.svg` | [1730:101] |
+| Ícono/Contraer | `assets/icons/nuevo-contraer.svg` | [1730:107] |
+| Ícono/Tooltip | `assets/icons/nuevo-tooltip.svg` | [1730:112] |
+| Ícono/Ayuda | `assets/icons/nuevo-ayuda.svg` | [1730:117] |
+| Ícono/Error | `assets/icons/nuevo-error.svg` | [1730:122] |
+| Ícono/Pendiente | `assets/icons/nuevo-pendiente.svg` | [1730:126] |
+| Ícono/Desbloqueado | `assets/icons/nuevo-desbloqueado.svg` | [1730:130] |
+| Ícono/Verificado | `assets/icons/nuevo-verificado.svg` | [1730:134] |
+| Ícono/Cobranzas | `assets/icons/nuevo-cobranzas.svg` | [1730:139] |
+| Ícono/Cotizador | `assets/icons/nuevo-cotizador.svg` | [1730:146] |
+| Ícono/Teléfono | `assets/icons/nuevo-telefono.svg` | [1730:149] |
+| Ícono/Whatsapp | `assets/icons/nuevo-whatsapp.svg` | [1730:153] |
+| Ícono/Notas | `assets/icons/nuevo-notas.svg` | [1730:161] |
+| Ícono/Cuenta bancaria | `assets/icons/nuevo-cuenta-bancaria.svg` | [1730:169] |
+| Ícono/Tarjeta | `assets/icons/nuevo-tarjeta.svg` | [1730:174] |
+| Ícono/Calculadora | `assets/icons/nuevo-calculadora.svg` | [1730:186] |
+| Ícono/Póliza | `assets/icons/nuevo-poliza.svg` | [1730:191] |
+| Ícono/Equipo | `assets/icons/nuevo-equipo.svg` | [1730:197] |
+| Ícono/Recibo | `assets/icons/nuevo-recibo.svg` | [1730:203] |
+| Ícono/Protección | `assets/icons/nuevo-proteccion.svg` | [1730:206] |
+| Ícono/Reclamo | `assets/icons/nuevo-reclamo.svg` | [1730:211] |
+| Ícono/Certificado | `assets/icons/nuevo-certificado.svg` | [1730:219] |
+| Ícono/Meta | `assets/icons/nuevo-meta.svg` | [1730:224] |
+| Ícono/Premio | `assets/icons/nuevo-premio.svg` | [1730:231] |

@@ -34,6 +34,8 @@ Dos o más opciones excluyentes en un mismo riel. Se usa para elegir entre pocas
 
 Para valores cortos, por ejemplo tres montos: opciones en píldora; la elegida en negro `surface/deep-black` con texto blanco. [1290:1598] [1290:1585]
 
+- Riel arena `#F6F6F3`, radio 999, padding 4; opciones de 44 px. Elegida: negra con texto blanco Geist 700 14/18,2 y sombra `--shadow-portal`. No elegidas: Geist 600 14/18,2 negro 75 %. Etiqueta arriba con `*` en `#9E1543`. [1290:1591] [1290:1594]
+
 ## Responsive
 
 Las opciones se reparten el ancho del riel; en mobile el riel ocupa todo el ancho disponible.

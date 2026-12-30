@@ -39,7 +39,34 @@ Píldora de 358×44, radio 999, lupa a la izquierda y, con texto, botón para li
 - Success: borde `#4AAB87` 1,5 px, «1 resultado encontrado.» en `#3C9171`. [1007:3001]
 - Disabled: fondo `#F6F6F3`, texto al 50 %. [1007:3012]
 
+## Buscador · Escritorio
+
+Píldora de 42–48 px, blanca, borde 1 px `#E0E1DC`, **siempre con la lupa** (Ícono/Buscar) de 16 px a la izquierda, placeholder Geist 13,5 negro 60 %. [513:35806] [521:1785]
+
+## Prefijo o sufijo
+
+Para moneda o unidad: un slot de adornment dentro del Input del DS. El `<input>` ocupa todo el ancho restante y todo el alto; un clic en cualquier parte del campo, prefijo incluido, da foco. Mismos estados que el Campo. Montos con `inputmode="decimal"`. El campo con prefijo «US$» mide 48 px, padding horizontal 14, gap 8; prefijo Geist 600 14,5 negro 75 %. En el Figma tiene radio 12 [1290:1691]; se usa el radio 16 del Campo (ver «Pendientes de decisión»).
+
+## Autocompletado
+
+El navegador pinta de celeste el valor autocompletado, a veces solo una parte del campo. Neutralizarlo en todos los inputs, incluido el que tiene botón de ojo:
+
+```css
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface-base) inset;
+  -webkit-text-fill-color: var(--text-primary);
+  transition: background-color 9999s ease-out;
+}
+.ole-campo:has(input:-webkit-autofill) { background: var(--surface-base); }
+```
+
+El estado autocompletado se marca, si hace falta, en todo el contenedor con un token del DS, nunca con el celeste del navegador.
+
 ## Reglas
+
+- Etiquetas de campo: Geist 600, 12/15,6. No copiar etiquetas en Plus Jakarta Sans ni en `#0A0E16`.
 
 - La etiqueta va arriba y siempre se ve; el placeholder es un ejemplo y nunca reemplaza a la etiqueta. [5:85]
 - Ningún campo vacío queda en blanco: siempre lleva un ejemplo de qué escribir. [54:87]

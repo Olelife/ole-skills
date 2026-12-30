@@ -15,7 +15,7 @@ El botón de acción del portal. Cada variante lleva el nombre del caso en que s
 | Variante | Aspecto | Hover | Cuándo |
 |---|---|---|---|
 | Principal · fondo oscuro | índigo `action/indigo` `#2C90FF`, texto blanco | `#1A7AE6` [615:10776] | Acción principal sobre negro o ciruela. 52 px en formularios. [135:123] |
-| Principal · fondo claro | negro `action/cta` `#000000`, texto blanco | `#2A2A2A` [615:12700] | Acción principal sobre blanco, arena o fondos de color. Mismo peso que el índigo. [135:130] |
+| Principal · fondo claro | negro `action/cta` `#000000`, texto blanco | `var(--action-cta-hover)` ciruela `#2C104D` (provisorio, SKILL §6; el componente muestra `#2A2A2A` [615:12700]) | Acción principal sobre blanco, arena o fondos de color. Mismo peso que el índigo. [135:130] |
 | Principal · no disponible | negro al 40 % | — | Mientras faltan datos o pasos. Misma forma y tamaño que la principal clara para que no salte el layout. [135:137] |
 | Secundaria · salida | blanco, borde 1 px `border/default` `#E0E1DC`, texto negro | fondo `#EAF4FF`, borde índigo [615:12704] | La salida honesta junto a una principal: dice qué cuesta. [135:144] |
 | En espera · cuenta regresiva | borde 2 px negro, opacidad 40 % | — | Mientras corre una cuenta regresiva (reenviar código). Se vuelve Secundaria al terminar. [135:151] |

@@ -38,7 +38,7 @@ Componente **Botón** [4:580]. Cada variante lleva el nombre del caso en que se 
 | Variante | Aspecto | Cuándo |
 |---|---|---|
 | Principal · fondo oscuro | índigo `#2C90FF`, texto blanco; hover `#1A7AE6` | Acción principal sobre ink o ciruela. 52 px en formularios. [135:122] |
-| Principal · fondo claro | negro `#000000`, texto blanco; hover `#2A2A2A` | Acción principal sobre blanco, arena o fondos de color. Mismo peso que el índigo. [135:129] |
+| Principal · fondo claro | negro `#000000`, texto blanco; hover `var(--action-cta-hover)` ciruela `#2C104D` (provisorio, SKILL §6; el componente muestra `#2A2A2A` [615:12700]) | Acción principal sobre blanco, arena o fondos de color. Mismo peso que el índigo. [135:129] |
 | Principal · no disponible | negro al 40 % | Mientras faltan datos o pasos. Misma forma y tamaño que la principal clara para que no salte el layout. [135:136] |
 | Secundaria · salida | blanco, borde 1 px `#E0E1DC`, texto negro; hover fondo `#EAF4FF` y borde índigo | La salida honesta junto a una principal: dice qué cuesta. 46 px. [135:143] |
 | En espera · cuenta regresiva | borde 2 px negro al 40 % | Mientras corre una cuenta regresiva (reenviar código). Se vuelve Secundaria al terminar. [135:150] |
@@ -172,7 +172,7 @@ Fuente: Modules 06 y 07 [1098:3716] [1098:3717].
 - Título siempre en `Olé v1/Modal title` (Editorial Today SemiBold 32/36). [1282:144]
 - Selectores y opciones elegidas: fondo negro con texto blanco. [1282:145]
 - Botones secundarios dentro del modal: blanco + borde 1 px `border/default`. [1282:146]
-- Cerrar: botón Fantasma 44×44, radio 12. [158:218] Las hojas mobile se cierran con la X, el velo o Escape; sin línea de agarre. [54:103]
+- Cerrar: botón Fantasma 44×44, radio 12. [158:218] Las hojas mobile se cierran con la X, el velo o Escape. La guía decía «sin línea de agarre» [54:103], pero las hojas nuevas traen una línea de agarre de 36 × 4 px piedra [1290:1797]: ver «Pendientes de decisión» en `SKILL.md`.
 - Varias acciones de salida se ven desde el principio (Copiar link, Enviar por mail, Enviar por WhatsApp). [10:118]
 
 **Tarjeta de tour** [1098:3722]: «PASO 3 DE 7», «Omitir tour», título Title S Medium, «Atrás» secundaria y «Siguiente» principal; último paso «Entendido». Bienvenida con «Empezar tour» y «Ahora no».
@@ -185,10 +185,10 @@ Fuente: Guías 01 · Navegación [1099:593], Sidebar / Nav bar [4:36], Reglas 03
 - **Acceso completo**: una sola lista de secciones. [53:20]
 - La acción principal global, distinta de las secciones, va abajo del menú lateral y como botón central en mobile. [53:22]
 - Barra mobile: hasta cinco posiciones, con la acción principal al centro y «Más» al final. Nunca muestra algo bloqueado. La hoja Más muestra solo lo que no está en la barra y al final Cerrar sesión. [53:25]
-- Escritorio: ampliado 248 px, contraído 76 px; el modo se mantiene al navegar. **Menú Light**: fondo blanco, radio 0, borde 1 px `border/default`. Activo: fondo `brand/indigo-tint` `#E8F3FF`, barra izquierda 3 px `action/indigo`, texto `brand/indigo-ink`. Hover `#F6F6F3`. [53:32] [347:1602]
+- Escritorio: ampliado 248 px, contraído 76 px; el modo se mantiene al navegar. **Menú Light**: fondo blanco, radio 0, borde 1 px `border/default`. Activo: fondo `brand/indigo-tint` `#E8F3FF`, barra izquierda 3 px `action/indigo`, texto `#0A5BC0` (`--text-menu-active`) [347:1555]. Hover `#F6F6F3`. [53:32] [347:1602]
 - Bloqueado: visible, no navega, explica cuándo se habilita; en contraído lleva candado. [53:33]
 - Logo: en el menú ampliado, logo Black de 96 × 48,4 px; contraído, spark de 31 × 31 px. En mobile el logo no va en la barra. [1379:10965] [1379:10867]
-- Cabecera de página · Escritorio: blanca a todo ancho, título en Editorial Today, spark azul solo dentro de la cabecera. [1282:125]
+- Cabecera de página · Escritorio: franja blanca a todo el ancho del área de trabajo, pegada arriba, sin radio ni sombra (no es una tarjeta flotante), título en Editorial Today de 32 px, spark azul solo dentro de la cabecera. [1282:125] [886:11838] Ver [CabeceraPagina.md](components/CabeceraPagina.md).
 - Mobile sección: «Top bar · Mobile» Nivel=Sección, blanca 390×68, + barra inferior Light con ítem activo en `text/link`. Mobile detalle: Nivel=Sub-sección, negra 390×70 con flecha «‹». [1282:127]
 
 ## Iconografía
@@ -204,6 +204,7 @@ Fuente: página Íconos [1279:28125], Guías 01 [53:40]. Todos los SVG están en
 - Icon/Spark [70:10]: ornamento de marca (cierres, portadas, fondos oscuros), no ícono de interfaz: no sirve como botón ni como viñeta. Decorativo (`aria-hidden`). [70:10]
 - Ícono/Alerta [5:6]: siempre acompaña al mensaje de error; el color solo no alcanza.
 - Ícono lista/Puntos verticales [18:33]: el Figma lo marca «OBSOLETO en tablas y filas: las acciones van visibles con instancias de Botón (sin menú de tres puntos)». Choca con la regla de tablas [1282:87] y con el Menú de acciones [32:278]; ver `decisiones-abiertas.md`.
+- Catálogo unificado «Iconografía» [1730:242]: íconos de línea en grilla de 24 × 24, trazo 1,5 px, puntas y uniones redondeadas, mostrados a 32 px. Suma 39 íconos `Ícono/*` [1730:16], listados en [iconos.md](iconos.md). Los íconos son siempre SVG del DS, nunca caracteres de texto.
 - Icon/Arrow right [96:347]: 20×20, trazo blanco, siempre dentro de un contenedor oscuro. Decorativa si acompaña texto; si va sola, el control necesita nombre accesible («Conoce más sobre Vida»). No rotarla para otra dirección.
 
 ## Footer y cierre
@@ -269,6 +270,7 @@ Fuente: Forms 08 · Primitivos [1098:748].
 ## Estados vacíos y de carga
 
 - **Tabla vacía** [34:429]: centrada, con aire; título 16/700, una línea que sugiere qué cambiar y, si hay filtros, «Limpiar filtros» (secundario).
+- **Skeleton en toda la web**, con la forma del contenido real; ver [estados-de-carga.md](estados-de-carga.md).
 - **Tabla cargando** [51:1511]: el encabezado real y seis filas esqueleto con barras en el ancho aproximado de cada columna, que se desvanecen hacia abajo. La píldora de estado y las acciones conservan su forma. Sin spinner: el esqueleto ya dice dónde va cada dato.
 - **Pipeline sin registros** [20:173]: «Sin registros» dentro de la columna.
 - **Buscador sin resultados** [1098:746]: «No encontramos resultados para …».
