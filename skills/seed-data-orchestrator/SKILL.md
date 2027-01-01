@@ -34,7 +34,7 @@ Los tres frontends no tienen seed propio: `ole-web-internalportal`, `ole-web-adv
 | Orden | Repo | Base del PR | Skill del repo |
 | --- | --- | --- | --- |
 | 1 | `ole-api-auth-server` | `main` (Release Please) | `.cursor/skills/seed-data/SKILL.md` |
-| 2 | `ole-api-quotation` | `develop` | `.cursor/skills/seed-data/SKILL.md` |
+| 2 | `ole-api-quotation` | `main` | `.cursor/skills/seed-data/SKILL.md` |
 | 3 | `ole-api-advisorportal` | `develop` | `.cursor/skills/seed-data/SKILL.md` |
 | 4 | `ole-api-client` | `develop` | `.cursor/skills/seed-data/SKILL.md` |
 | 5 | `ole-api-policy` | `develop` | `.cursor/skills/seed-data/SKILL.md` |
