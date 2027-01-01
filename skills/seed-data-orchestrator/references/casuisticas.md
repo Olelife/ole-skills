@@ -35,6 +35,7 @@ Feature Map: `advisor-quotation`. Playwright: nueva cotización, cotizador, filt
 - MX: frecuencia, término, riders (`adb`, cáncer, críticas).
 - BR: protección a 5 años, riders de accidente (`ad`, `tpd`), tope de cobertura. Nomad es un origen BR.
 - INT: términos 10/15/20/30, sin selector de frecuencia. `country_origin` = `US`.
+- INT calculadora: release vigente e historial en `quotation.calculator_release`. El seed no crea un draft. Un admin o revenue clona una versión, la guarda en draft y la publica. Publicar aplica solo a cotizaciones nuevas. `SEED-INT-QUOTE` queda abierta y conserva la versión con la que se creó. `SEED-INT-ACTIVE` queda convertida y conserva la versión y la prima con las que se emitió. Usuarios: `demo.admin` y `demo.revenue` pueden ver, crear draft y publicar; `demo.ops` no.
 - Cotización de prueba versus cotización compartible. El link del cliente usa el token, no el número.
 
 Dueño: `ole-api-quotation`. El prospecto asociado vive en advisorportal.
